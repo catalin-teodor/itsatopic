@@ -11,7 +11,7 @@ class Firebase {
             app.initializeApp(config);
         }
 
-        this.appName = app.app().name;
+        this.appName = JSON.stringify(app.app().options);
     }
 
 }
