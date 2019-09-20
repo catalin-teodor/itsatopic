@@ -2,7 +2,7 @@
 const isProd = process.env.NOW_GITHUB_COMMIT_REF === "master";
 module.exports = {
     env: {
-        repo: process.env.NOW_GITHUB_REPO,
+        repo: process.env.NOW_GITHUB_COMMIT_REF,
         firebaseConfig: isProd ? process.env.prodFirebaseConfig : process.env.devFirebaseConfig
     },
 }
