@@ -1,5 +1,5 @@
 module.exports = {
     env: {
-        a: provess.env.a,
+        a: process.env.a,
     },
 }
