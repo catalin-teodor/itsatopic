@@ -14,7 +14,9 @@
             "dest": "frontend/$1"
         }
     ],
-    "env": {
-        "a": "@a"
+    "build": {
+        "env": {
+            "a": "@a"
+        }
     }
 }
