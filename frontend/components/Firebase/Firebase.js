@@ -1,7 +1,7 @@
 import app from 'firebase/app';
 
 // Get the base64 representation of the config from env and parse it to an object
-const base64Config = process.env.devFirebaseConfig
+const base64Config = process.env.firebaseConfig
 const configBuffer = Buffer.from(base64Config, 'base64')
 const config = JSON.parse(configBuffer.toString('ascii'))
 

@@ -15,11 +15,13 @@
         }
     ],
     "env": {
-        "devFirebaseConfig": "@devfirebaseconfig"
+        "devFirebaseConfig": "@devfirebaseconfig",
+        "prodFirebaseConfig": "@prodfirebaseconfig"
     },
     "build": {
         "env": {
-            "devFirebaseConfig": "@devfirebaseconfig"
+            "devFirebaseConfig": "@devfirebaseconfig",
+            "prodFirebaseConfig": "@prodfirebaseconfig"
         }
     }
 }
