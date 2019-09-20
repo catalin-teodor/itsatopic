@@ -16,5 +16,10 @@
     ],
     "env": {
         "devFirebaseConfig": "@devfirebaseconfig"
+    },
+    "build": {
+        "env": {
+            "devFirebaseConfig": "@devfirebaseconfig"
+        }
     }
 }
