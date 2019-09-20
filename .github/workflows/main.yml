@@ -1,0 +1,15 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Call hook for master deploy
+        run: |
+          curl -X POST https://api.zeit.co/v1/integrations/deploy/QmVKpCH7cD5MvyPJM3yxN4jtVrKgYSY3bV6ZA1oqnYMtB8/0doRSt3agW
