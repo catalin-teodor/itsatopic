@@ -1,5 +1,6 @@
 
 const isProd = process.env.NOW_GITHUB_COMMIT_REF === "master";
+const a = 'b';
 
 module.exports = {
     env: {
