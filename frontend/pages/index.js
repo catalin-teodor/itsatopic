@@ -8,7 +8,7 @@ import Firebase, { FirebaseContext } from '../components/Firebase';
 const Home = () => (
   <div>
     <Head>
-      <title>Home</title>
+      <title>It's a Topic</title>
     </Head>
 
     <Nav />
