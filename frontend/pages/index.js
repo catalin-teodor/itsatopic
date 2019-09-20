@@ -15,7 +15,7 @@ const Home = () => (
 
     <FirebaseContext.Consumer>
       {firebase => {
-        <div className='hero'>
+        return <div className='hero'>
           <h1 className='title'>Welcome to {firebase.appName}</h1>
           <p className='description'>
             To get started, edit <code>pages/index.js</code> and save to reload.
@@ -91,7 +91,7 @@ const Home = () => (
   </div>
 )
 
-class ProvidedHome extends React.Component {
+const ProvidedHome = class extends React.Component {
   firebase = new Firebase();
 
   render() {
