@@ -16,7 +16,7 @@ const Home = () => (
     <FirebaseContext.Consumer>
       {firebase => {
         return <div className='hero'>
-          <h1 className='title'>Welcome to {firebase.appName}</h1>
+          <h1 className='title'>Welcome to {process.env.repo}</h1>
           <p className='description'>
             To get started, edit <code>pages/index.js</code> and save to reload.
         </p>
