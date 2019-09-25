@@ -30,10 +30,13 @@ const Home = () => {
                   <p>Learn more about Next.js in the documentation.</p>
                 </div>
               </Link>
-              <a href='https://nextjs.org/learn' className='card'>
-                <h3>Next.js Learn &rarr;</h3>
-                <p>Learn about Next.js by following an interactive tutorial!</p>
-              </a>
+              <Link href="/register">
+                <a className='card'>
+                  <h3>Next.js Learn &rarr;</h3>
+                  <p>Learn about Next.js by following an interactive tutorial!</p>
+                </a>
+              </Link>
+
               <a
                 href='https://github.com/zeit/next.js/tree/master/examples'
                 className='card'
