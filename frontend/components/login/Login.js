@@ -4,6 +4,8 @@ import Firebase, { FirebaseContext } from "../Firebase";
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { isValidEmail, isValidPassword } from './validators'
+import Collection from '../../Collection';
+import User from '../../models/user';
 
 const Login = (props) => {
     const [email, setEmail] = useState("")
@@ -21,11 +23,8 @@ const Login = (props) => {
     const [user] = useAuthState(firebase.auth)
 
     useEffect(() => {
-        if (user) {
-            // User is already logged in
-            router.replace('/')
-        }
-    })
+        checkIfUserExistsInDb()
+    }, [user])
 
     //#region Focus handlers
     const emailFocusHandler = () => {
@@ -37,6 +36,28 @@ const Login = (props) => {
     }
     //#endregion
 
+
+    /**
+     * Checks if the user is logged in. If they are, the function checks if they have an assigned username.
+     * If they do, they are sent to the homepage.
+     * If they are logged in, but they do not have a set username, they will be sent to that page.
+     */
+    const checkIfUserExistsInDb = async () => {
+        if (user) {
+            // User is already logged in
+            const dbResult = await firebase.firestore.collection(Collection.Users).doc(user.uid).get()
+            if (dbResult.exists) {
+                const user = new User(dbResult.data())
+                if (user.username) {
+                    router.replace('/')
+                } else {
+                    router.replace('/setUsername')
+                }
+            } else {
+                router.replace('/setUsername')
+            }
+        }
+    }
 
     /**
      * 
@@ -54,7 +75,6 @@ const Login = (props) => {
 
         try {
             await firebase.auth.signInWithEmailAndPassword(email, password);
-            router.replace('/')
         } catch (e) {
             switch (e.code) {
                 case 'auth/invalid-email':
@@ -76,7 +96,32 @@ const Login = (props) => {
             }
         }
 
-    };
+    }
+
+    const loginWithFacebook = async (event) => {
+        event.preventDefault();
+        const provider = new firebase.FacebookAuthProvider()
+        provider.setCustomParameters({
+            'display': 'popup'
+        })
+
+        try {
+            await firebase.auth.signInWithPopup(provider)
+        } catch (e) {
+            switch (e.code) {
+                case 'auth/account-exists-with-different-credential':
+                    alert('E-mail is used with a different sign in system')
+                    break
+                default:
+                    if (e.message) {
+                        alert(e.message)
+                    } else {
+                        alert("An unknown error has occured");
+                    }
+                    break
+            }
+        }
+    }
 
     return (
         <div>
@@ -108,7 +153,7 @@ const Login = (props) => {
                 <Link href="/forgotPassword" prefetch={false}>
                     <a>Forgot password?</a>
                 </Link>
-
+                <button onClick={loginWithFacebook}>Sign in with Facebook</button>
                 <button type="submit">Sign in</button>
             </form>
         </div>

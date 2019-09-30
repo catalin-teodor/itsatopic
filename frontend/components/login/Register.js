@@ -6,28 +6,27 @@ import { isValidEmail, isValidPassword, isValidUsername } from './validators'
 
 const Register = () => {
 
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [username, setUsername] = useState("");
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+    const [username, setUsername] = useState("")
 
-    const [emailHasBeenFocused, didFocusEmail] = useState(false);
-    const [passwordHasBeenFocused, didFocusPassword] = useState(false);
-    const [usernameHasBeenFocused, didFocusUsername] = useState(false);
+    const [emailHasBeenFocused, didFocusEmail] = useState(false)
+    const [passwordHasBeenFocused, didFocusPassword] = useState(false)
+    const [usernameHasBeenFocused, didFocusUsername] = useState(false)
 
-    const router = useRouter();
+    const router = useRouter()
 
     /**
      * @type {Firebase}
      */
-    const firebase = useContext(FirebaseContext);
+    const firebase = useContext(FirebaseContext)
     const [user] = useAuthState(firebase.auth)
 
     useEffect(() => {
         if (user) {
-            // User is already logged in
-            router.replace('/')
+            performSignUp()
         }
-    })
+    }, [user])
 
     //#region Focus handlers
     const emailFocusHandler = () => {
@@ -43,6 +42,18 @@ const Register = () => {
     }
     //#endregion
 
+    /**
+     * Signs the user up if they have pressed the button, or redirects them to the home page
+     * if they try to access this page while logged in.
+     */
+    const performSignUp = () => {
+        if (username) {
+            await firebase.firestore.collection(Collection.Users).doc(user.uid).set({
+                username: username,
+            }, { merge: true })
+        }
+        router.replace('/')
+    }
 
 
     /**
@@ -54,17 +65,15 @@ const Register = () => {
 
         if (!(isValidEmail(email) && isValidPassword(password) && isValidUsername(username))) {
             // Turn on errors event if the user didn't already click on the fields
-            emailFocusHandler();
-            passwordFocusHandler();
-            usernameFocusHandler();
+            emailFocusHandler()
+            passwordFocusHandler()
+            usernameFocusHandler()
             return
         }
 
         try {
-            firebase.auth.ac
             const authResult = await firebase.auth.createUserWithEmailAndPassword(email, password);
             authResult.user.sendEmailVerification()
-            router.replace('/')
         } catch (e) {
             switch (e.code) {
                 case 'auth/email-already-in-use':
