@@ -46,7 +46,7 @@ const Register = () => {
      * Signs the user up if they have pressed the button, or redirects them to the home page
      * if they try to access this page while logged in.
      */
-    const performSignUp = () => {
+    const performSignUp = async () => {
         if (username) {
             await firebase.firestore.collection(Collection.Users).doc(user.uid).set({
                 username: username,
