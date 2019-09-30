@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
-import Firebase, { FirebaseContext } from "./Firebase";
+import Firebase, { FirebaseContext } from "../Firebase";
+import Link from 'next/link';
 
 const Login = (props) => {
     const [email, setEmail] = useState("");
@@ -23,6 +24,10 @@ const Login = (props) => {
         <div>
             <input type="text" placeholder="Email address" onChange={(event) => setEmail(event.target.value)} />
             <input type="password" placeholder="Password" onChange={(event) => setPassword(event.target.value)} />
+            <Link href="/forgotPassword">
+                <a>Forgot password?</a>
+            </Link>
+
             <input type="submit" onClick={performLogin} />
         </div>
     )

@@ -10,6 +10,10 @@
     ],
     "routes": [
         {
+            "src": "/(.*).html",
+            "dest": "frontend/$1"
+        },
+        {
             "src": "/(.*)",
             "dest": "frontend/$1"
         }

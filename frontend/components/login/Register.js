@@ -1,5 +1,5 @@
 import React, { useState, useContext } from 'react';
-import Firebase, { FirebaseContext } from './Firebase';
+import Firebase, { FirebaseContext } from '../Firebase';
 
 const Register = () => {
 
