@@ -1,4 +1,6 @@
 import app from 'firebase/app';
+import 'firebase/auth';
+import 'firebase/firestore';
 
 // Get the base64 representation of the config from env and parse it to an object
 const base64Config = process.env.firebaseConfig
@@ -11,7 +13,9 @@ class Firebase {
             app.initializeApp(config);
         }
 
-        this.appName = JSON.stringify(app.app().name);
+        this.auth = app.auth();
+        this.firestore = app.firestore();
+
     }
 
 }
