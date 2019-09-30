@@ -12,6 +12,7 @@
     "next": "9.0.6",
     "react": "16.9.0",
     "react-dom": "16.9.0",
+    "react-firebase-hooks": "^2.1.0",
     "validator": "^11.1.0"
   },
   "devDependencies": {

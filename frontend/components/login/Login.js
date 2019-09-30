@@ -1,19 +1,30 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
+import { useAuthState } from 'react-firebase-hooks/auth';
 import Firebase, { FirebaseContext } from "../Firebase";
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { isValidEmail, isValidPassword } from './validators'
+import Collection from '../../Collection';
+import User from '../../models/user';
 
 const Login = (props) => {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
 
-    const [emailHasBeenFocused, didFocusEmail] = useState(false);
-    const [passwordHasBeenFocused, didFocusPassword] = useState(false);
+    const [emailHasBeenFocused, didFocusEmail] = useState(false)
+    const [passwordHasBeenFocused, didFocusPassword] = useState(false)
+
+    const router = useRouter()
 
     /**
      * @type {Firebase}
      */
-    const firebase = useContext(FirebaseContext);
+    const firebase = useContext(FirebaseContext)
+    const [user] = useAuthState(firebase.auth)
+
+    useEffect(() => {
+        checkIfUserExistsInDb()
+    }, [user])
 
     //#region Focus handlers
     const emailFocusHandler = () => {
@@ -27,11 +38,33 @@ const Login = (props) => {
 
 
     /**
-     * 
-     * @param {MouseEvent} e 
+     * Checks if the user is logged in. If they are, the function checks if they have an assigned username.
+     * If they do, they are sent to the homepage.
+     * If they are logged in, but they do not have a set username, they will be sent to that page.
      */
-    const performLogin = async (e) => {
-        e.preventDefault();
+    const checkIfUserExistsInDb = async () => {
+        if (user) {
+            // User is already logged in
+            const dbResult = await firebase.firestore.collection(Collection.Users).doc(user.uid).get()
+            if (dbResult.exists) {
+                const user = new User(dbResult.data())
+                if (user.username) {
+                    router.replace('/')
+                } else {
+                    router.replace('/setUsername')
+                }
+            } else {
+                router.replace('/setUsername')
+            }
+        }
+    }
+
+    /**
+     * 
+     * @param {MouseEvent} event 
+     */
+    const performLogin = async (event) => {
+        event.preventDefault();
 
         if (!(isValidEmail(email) && isValidPassword(password))) {
             // Turn on errors event if the user didn't already click on the fields
@@ -41,7 +74,7 @@ const Login = (props) => {
         }
 
         try {
-            const res = await firebase.auth.signInWithEmailAndPassword(email, password);
+            await firebase.auth.signInWithEmailAndPassword(email, password);
         } catch (e) {
             switch (e.code) {
                 case 'auth/invalid-email':
@@ -63,7 +96,54 @@ const Login = (props) => {
             }
         }
 
-    };
+    }
+
+    const loginWithFacebook = async (event) => {
+        event.preventDefault();
+        const provider = new firebase.FacebookAuthProvider()
+        provider.setCustomParameters({
+            'display': 'popup'
+        })
+
+        try {
+            await firebase.auth.signInWithPopup(provider)
+        } catch (e) {
+            switch (e.code) {
+                case 'auth/account-exists-with-different-credential':
+                    alert('E-mail is used with a different sign in system')
+                    break
+                default:
+                    if (e.message) {
+                        alert(e.message)
+                    } else {
+                        alert("An unknown error has occured");
+                    }
+                    break
+            }
+        }
+    }
+
+    const loginWithTwitter = async (event) => {
+        event.preventDefault();
+        const provider = new firebase.TwitterAuthProvider()
+
+        try {
+            await firebase.auth.signInWithPopup(provider)
+        } catch (e) {
+            switch (e.code) {
+                case 'auth/account-exists-with-different-credential':
+                    alert('E-mail is used with a different sign in system')
+                    break
+                default:
+                    if (e.message) {
+                        alert(e.message)
+                    } else {
+                        alert("An unknown error has occured");
+                    }
+                    break
+            }
+        }
+    }
 
     return (
         <div>
@@ -95,7 +175,8 @@ const Login = (props) => {
                 <Link href="/forgotPassword" prefetch={false}>
                     <a>Forgot password?</a>
                 </Link>
-
+                <button onClick={loginWithFacebook}>Sign in with Facebook</button>
+                <button onClick={loginWithTwitter}>Sign in with Twitter</button>
                 <button type="submit">Sign in</button>
             </form>
         </div>

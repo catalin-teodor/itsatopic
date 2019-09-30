@@ -32,7 +32,6 @@ const ForgotPassword = () => {
         }
 
         try {
-            // TODO: Update url on-the-fly for dev and prod evnironemtns
             await firebase.auth.sendPasswordResetEmail(email);
             alert('Email sent');
         } catch (e) {

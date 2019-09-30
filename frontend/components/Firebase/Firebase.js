@@ -14,6 +14,9 @@ class Firebase {
         }
 
         this.auth = app.auth();
+        this.FacebookAuthProvider = app.auth.FacebookAuthProvider
+        this.TwitterAuthProvider = app.auth.TwitterAuthProvider
+
         this.firestore = app.firestore();
 
     }
