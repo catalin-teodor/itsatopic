@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { useRouter } from 'next/router';
+import { useAuthState } from 'react-firebase-hooks/auth';
 import Firebase, { FirebaseContext } from '../Firebase';
 import { isValidEmail, isValidPassword, isValidUsername } from './validators'
 
@@ -19,6 +20,14 @@ const Register = () => {
      * @type {Firebase}
      */
     const firebase = useContext(FirebaseContext);
+    const [user] = useAuthState(firebase.auth)
+
+    useEffect(() => {
+        if (user) {
+            // User is already logged in
+            router.replace('/')
+        }
+    })
 
     //#region Focus handlers
     const emailFocusHandler = () => {
@@ -52,7 +61,9 @@ const Register = () => {
         }
 
         try {
-            await firebase.auth.createUserWithEmailAndPassword(email, password);
+            firebase.auth.ac
+            const authResult = await firebase.auth.createUserWithEmailAndPassword(email, password);
+            authResult.user.sendEmailVerification()
             router.replace('/')
         } catch (e) {
             switch (e.code) {

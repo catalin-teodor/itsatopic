@@ -1,19 +1,31 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
+import { useAuthState } from 'react-firebase-hooks/auth';
 import Firebase, { FirebaseContext } from "../Firebase";
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { isValidEmail, isValidPassword } from './validators'
 
 const Login = (props) => {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
 
-    const [emailHasBeenFocused, didFocusEmail] = useState(false);
-    const [passwordHasBeenFocused, didFocusPassword] = useState(false);
+    const [emailHasBeenFocused, didFocusEmail] = useState(false)
+    const [passwordHasBeenFocused, didFocusPassword] = useState(false)
+
+    const router = useRouter()
 
     /**
      * @type {Firebase}
      */
-    const firebase = useContext(FirebaseContext);
+    const firebase = useContext(FirebaseContext)
+    const [user] = useAuthState(firebase.auth)
+
+    useEffect(() => {
+        if (user) {
+            // User is already logged in
+            router.replace('/')
+        }
+    })
 
     //#region Focus handlers
     const emailFocusHandler = () => {
@@ -28,10 +40,10 @@ const Login = (props) => {
 
     /**
      * 
-     * @param {MouseEvent} e 
+     * @param {MouseEvent} event 
      */
-    const performLogin = async (e) => {
-        e.preventDefault();
+    const performLogin = async (event) => {
+        event.preventDefault();
 
         if (!(isValidEmail(email) && isValidPassword(password))) {
             // Turn on errors event if the user didn't already click on the fields
@@ -41,7 +53,8 @@ const Login = (props) => {
         }
 
         try {
-            const res = await firebase.auth.signInWithEmailAndPassword(email, password);
+            await firebase.auth.signInWithEmailAndPassword(email, password);
+            router.replace('/')
         } catch (e) {
             switch (e.code) {
                 case 'auth/invalid-email':
