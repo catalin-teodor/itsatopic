@@ -26,13 +26,13 @@ const Home = () => {
               <div className="row">
                 <Link href="/login" className="card">
                   <div>
-                    <h3>Documentation &rarr;</h3>
+                    <h3>Login &rarr;</h3>
                     <p>Learn more about Next.js in the documentation.</p>
                   </div>
                 </Link>
                 <Link href="/register">
                   <a className="card">
-                    <h3>Next.js Learn &rarr;</h3>
+                    <h3>Register &rarr;</h3>
                     <p>
                       Learn about Next.js by following an interactive tutorial!
                     </p>
@@ -102,17 +102,10 @@ const Home = () => {
   );
 };
 
-const ProvidedHome = class extends React.Component {
-  displayName = "It's a Topic";
-  firebase = new Firebase();
-
-  render() {
-    return (
-      <FirebaseContext.Provider value={this.firebase}>
-        <Home />
-      </FirebaseContext.Provider>
-    );
-  }
-};
+const ProvidedHome = () => (
+  <FirebaseContext.Provider value={new Firebase()}>
+    <Home />
+  </FirebaseContext.Provider>
+);
 
 export default ProvidedHome;
