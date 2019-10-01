@@ -14,35 +14,12 @@ const Home = () => {
         {firebase => {
           return (
             <div className="hero">
-              <h1 className="title">Welcome to {firebase.appName}</h1>
-              <p className="description">
-                To get started, edit <code>pages/index.js</code> and save to
-                reload.
-              </p>
+              <h1 className="title">Welcome to It's a Topic</h1>
 
               <div className="row">
-                <Link href="/login">
-                  <div>
-                    <h3>Documentation &rarr;</h3>
-                    <p>Learn more about Next.js in the documentation.</p>
-                  </div>
-                </Link>
-                <Link href="/register">
-                  <a className="card">
-                    <h3>Next.js Learn &rarr;</h3>
-                    <p>
-                      Learn about Next.js by following an interactive tutorial!
-                    </p>
-                  </a>
-                </Link>
-
-                <a
-                  href="https://github.com/zeit/next.js/tree/master/examples"
-                  className="card"
-                >
-                  <h3>Examples &rarr;</h3>
-                  <p>Find other example boilerplates on the Next.js GitHub.</p>
-                </a>
+                <Link href="/login">Login</Link>
+                <Link href="/register">Register</Link>
+                <Link href="/categories">Categories</Link>
               </div>
             </div>
           );
