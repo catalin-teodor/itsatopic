@@ -24,8 +24,8 @@ const Home = () => {
               </p>
 
               <div className="row">
-                <Link href="/login" className="card">
-                  <div>
+                <Link href="/login">
+                  <div className="card">
                     <h3>Login &rarr;</h3>
                     <p>Learn more about Next.js in the documentation.</p>
                   </div>
