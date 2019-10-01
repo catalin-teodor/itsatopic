@@ -11,7 +11,8 @@
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "frontend/$1"
+      "dest": "frontend/$1",
+      "continue": true
     }
   ],
   "env": {
@@ -23,7 +24,7 @@
     "env": {
       "devFirebaseConfig": "@devfirebaseconfig",
       "prodFirebaseConfig": "@prodfirebaseconfig",
-      "cloudinaryCloudName": "@cloudinaryCloudName"
+      "cloudinaryCloudName": "@cloudinarycloudname"
     }
   }
 }
