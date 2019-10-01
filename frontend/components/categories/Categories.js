@@ -1,11 +1,10 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import Firebase, { FirebaseContext } from "../Firebase";
 import { useCollection } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
+import { Image } from "cloudinary-react";
 
 const Categories = () => {
-  const [categories, setCategories] = useState([]);
-
   /**
    * @type {Firebase}
    */
@@ -15,18 +14,13 @@ const Categories = () => {
     firebase.firestore.collection(Collection.Categories)
   );
 
-  const loadCategories = category => {
-    let newCategories = [...categories, category];
-    console.log(newCategories);
-  };
-
   return (
     <div>
       {loading
         ? "loading"
-        : snapshot.docs.map(doc => {
-            loadCategories(doc.data());
-          })}
+        : JSON.stringify(snapshot.docs.map(doc => doc.data()))}
+
+      <Image publicId="categories/Acoustics_avatar_jrfgtq" />
     </div>
   );
 };
