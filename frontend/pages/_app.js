@@ -1,5 +1,6 @@
 import React from "react";
 import App from "next/app";
+import { CloudinaryContext } from "cloudinary-react";
 
 class MyApp extends App {
   // Only uncomment this method if you have blocking data requirements for
@@ -17,7 +18,7 @@ class MyApp extends App {
   render() {
     const { Component, pageProps } = this.props;
     return (
-      <CloudinaryContext cloudName={process.env.cloudName}>
+      <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
         <Component {...pageProps} />
       </CloudinaryContext>
     );
