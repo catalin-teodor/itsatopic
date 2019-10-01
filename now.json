@@ -1,27 +1,27 @@
 {
-    "name": "itsatopic",
-    "version": 2,
-    "scope": "kodingtech",
-    "builds": [
-        {
-            "src": "frontend/package.json",
-            "use": "@now/next"
-        }
-    ],
-    "routes": [
-        {
-            "src": "/(.*)",
-            "dest": "frontend/$1"
-        }
-    ],
-    "env": {
-        "devFirebaseConfig": "@devfirebaseconfig",
-        "prodFirebaseConfig": "@prodfirebaseconfig"
-    },
-    "build": {
-        "env": {
-            "devFirebaseConfig": "@devfirebaseconfig",
-            "prodFirebaseConfig": "@prodfirebaseconfig"
-        }
+  "name": "itsatopic",
+  "version": 2,
+  "scope": "kodingtech",
+  "builds": [
+    {
+      "src": "frontend/package.json",
+      "use": "@now/next"
     }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "frontend/$1"
+    }
+  ],
+  "env": {
+    "devFirebaseConfig": "@devfirebaseconfig",
+    "prodFirebaseConfig": "@prodfirebaseconfig"
+  },
+  "build": {
+    "env": {
+      "devFirebaseConfig": "@devfirebaseconfig",
+      "prodFirebaseConfig": "@prodfirebaseconfig"
+    }
+  }
 }
