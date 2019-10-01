@@ -19,8 +19,6 @@ const Categories = () => {
       {loading
         ? "loading"
         : JSON.stringify(snapshot.docs.map(doc => doc.data()))}
-
-      <Image publicId="categories/Acoustics_avatar_jrfgtq" />
     </div>
   );
 };

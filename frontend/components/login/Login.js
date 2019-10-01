@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { isValidEmail, isValidPassword } from "./validators";
 import Collection from "../../Collection";
-import User from "../../models/User";
 
 const Login = props => {
   const [email, setEmail] = useState("");
@@ -49,7 +48,7 @@ const Login = props => {
         .doc(user.uid)
         .get();
       if (dbResult.exists) {
-        const user = new User(dbResult.data());
+        const user = dbResult.data();
         if (user.username) {
           router.replace("/");
         } else {
