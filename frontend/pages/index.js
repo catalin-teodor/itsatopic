@@ -1,51 +1,54 @@
-import React from 'react'
-import Link from 'next/link';
-import Head from 'next/head'
-import Nav from '../components/nav'
-import Firebase, { FirebaseContext } from '../components/Firebase';
-
-
+import React from "react";
+import Link from "next/link";
+import Head from "next/head";
+import Nav from "../components/nav";
+import Firebase, { FirebaseContext } from "../components/Firebase";
 
 const Home = () => {
   return (
     <div>
       <Head>
-        <title>It's a Topic</title>
+        <title>It&apos;s a Topic</title>
       </Head>
 
       <Nav />
 
       <FirebaseContext.Consumer>
         {firebase => {
-          return <div className='hero'>
-            <h1 className='title'>Welcome to {firebase.appName}</h1>
-            <p className='description'>
-              To get started, edit <code>pages/index.js</code> and save to reload.
-          </p>
+          return (
+            <div className="hero">
+              <h1 className="title">Welcome to {firebase.appName}</h1>
+              <p className="description">
+                To get started, edit <code>pages/index.js</code> and save to
+                reload.
+              </p>
 
-            <div className='row'>
-              <Link href='/login' className='card'>
-                <div>
-                  <h3>Documentation &rarr;</h3>
-                  <p>Learn more about Next.js in the documentation.</p>
-                </div>
-              </Link>
-              <Link href="/register">
-                <a className='card'>
-                  <h3>Next.js Learn &rarr;</h3>
-                  <p>Learn about Next.js by following an interactive tutorial!</p>
+              <div className="row">
+                <Link href="/login" className="card">
+                  <div>
+                    <h3>Documentation &rarr;</h3>
+                    <p>Learn more about Next.js in the documentation.</p>
+                  </div>
+                </Link>
+                <Link href="/register">
+                  <a className="card">
+                    <h3>Next.js Learn &rarr;</h3>
+                    <p>
+                      Learn about Next.js by following an interactive tutorial!
+                    </p>
+                  </a>
+                </Link>
+
+                <a
+                  href="https://github.com/zeit/next.js/tree/master/examples"
+                  className="card"
+                >
+                  <h3>Examples &rarr;</h3>
+                  <p>Find other example boilerplates on the Next.js GitHub.</p>
                 </a>
-              </Link>
-
-              <a
-                href='https://github.com/zeit/next.js/tree/master/examples'
-                className='card'
-              >
-                <h3>Examples &rarr;</h3>
-                <p>Find other example boilerplates on the Next.js GitHub.</p>
-              </a>
+              </div>
             </div>
-          </div>
+          );
         }}
       </FirebaseContext.Consumer>
 
@@ -96,17 +99,20 @@ const Home = () => {
         }
       `}</style>
     </div>
-  )
-}
+  );
+};
 
 const ProvidedHome = class extends React.Component {
+  displayName = "It's a Topic";
   firebase = new Firebase();
 
   render() {
-    return <FirebaseContext.Provider value={this.firebase}>
-      <Home />
-    </FirebaseContext.Provider>
+    return (
+      <FirebaseContext.Provider value={this.firebase}>
+        <Home />
+      </FirebaseContext.Provider>
+    );
   }
-}
+};
 
-export default ProvidedHome
+export default ProvidedHome;

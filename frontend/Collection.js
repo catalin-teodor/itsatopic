@@ -4,7 +4,7 @@
  * @enum {string}
  */
 let Collection = {
-    Users: "users"
-}
+  Users: "users"
+};
 
-export default Object.freeze(Collection)
+export default Object.freeze(Collection);

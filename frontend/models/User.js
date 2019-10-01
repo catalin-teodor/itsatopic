@@ -2,19 +2,19 @@
  * @class
  */
 class User {
-    /**
-     * @type {string}
-     */
-    username
+  /**
+   * @type {string}
+   */
+  username;
 
-    /**
-     * @type {string}
-     */
-    photoUrl
+  /**
+   * @type {string}
+   */
+  photoId;
 
-    constructor(obj) {
-        Object.assign(this, obj)
-    }
+  constructor(obj) {
+    Object.assign(this, obj);
+  }
 }
 
-export default User
+export default User;

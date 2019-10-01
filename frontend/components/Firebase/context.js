@@ -1,5 +1,5 @@
-import React from 'react';
-import Firebase from './Firebase';
+import React from "react";
+import Firebase from "./Firebase";
 
 /**
  * @type {Firebase}
