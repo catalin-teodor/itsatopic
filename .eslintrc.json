@@ -17,7 +17,7 @@
     "ecmaVersion": 2018,
     "sourceType": "module"
   },
-  "plugins": ["react-hooks", "react"],
+  "plugins": ["react-hooks", "react", "jsdoc"],
   "rules": {
     "linebreak-style": ["error", "unix"],
     "quotes": ["error", "double"],
