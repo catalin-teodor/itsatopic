@@ -2,7 +2,6 @@ import React, { useState, useContext, useEffect } from "react";
 import Firebase, { FirebaseContext } from "../Firebase";
 import { useCollection } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
-import { Image } from "cloudinary-react";
 
 const Categories = () => {
   /**
