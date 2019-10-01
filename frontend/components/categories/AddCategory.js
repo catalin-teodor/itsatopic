@@ -47,9 +47,8 @@ const AddCategory = () => {
     <div>
       <style jsx>
         {`
-          .error {
-            border-style: solid;
-            border-color: red;
+          input {
+            margin: 10px;
           }
         `}
       </style>
@@ -60,38 +59,42 @@ const AddCategory = () => {
           id="name"
           onChange={event => setName(event.target.value)}
         ></input>
+        <br />
         <label htmlFor="tagLine">Tag Line</label>
         <input
           type="text"
           id="tagLine"
           onChange={event => setTagLine(event.target.value)}
         ></input>
+        <br />
         <label htmlFor="tags">Tags</label>
         <input
           type="text"
           id="tags"
           onChange={event => handleTags(event.target.value)}
         ></input>
+        <br />
         <label htmlFor="photos">Photo</label>
         <input
           type="text"
           id="tags"
           onChange={event => setPhotoId(event.target.value)}
         ></input>
-
+        <br />
         <label htmlFor="cover">Cover</label>
         <input
           type="text"
           id="cover"
           onChange={event => setCoverId(event.target.value)}
         ></input>
+        <br />
         <label htmlFor="members">Members</label>
         <input
           type="text"
           id="members"
           onChange={event => handleMembers(event.target.value)}
         ></input>
-        <label htmlFor="tags">Tags</label>
+        <br />
         <button type="submit">Add</button>
       </form>
     </div>
