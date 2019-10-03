@@ -15,7 +15,7 @@ const isValidPassword = password => {
 };
 
 const isValidUsername = username => {
-  // TODO:: Decide on username constraint logic
+  // TODO: Filter out obsecene words
   return username.length > 3 && !username.includes(" ");
 };
 

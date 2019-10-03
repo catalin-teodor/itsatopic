@@ -145,6 +145,28 @@ const Login = () => {
     }
   };
 
+  const loginWithGoogle = async event => {
+    event.preventDefault();
+    const provider = new firebase.GoogleAuthProvider();
+
+    try {
+      await firebase.auth.signInWithPopup(provider);
+    } catch (e) {
+      switch (e.code) {
+        case "auth/account-exists-with-different-credential":
+          alert("E-mail is used with a different sign in system");
+          break;
+        default:
+          if (e.message) {
+            alert(e.message);
+          } else {
+            alert("An unknown error has occured");
+          }
+          break;
+      }
+    }
+  };
+
   return (
     <div>
       <style jsx>
@@ -182,6 +204,7 @@ const Login = () => {
         </Link>
         <button onClick={loginWithFacebook}>Sign in with Facebook</button>
         <button onClick={loginWithTwitter}>Sign in with Twitter</button>
+        <button onClick={loginWithGoogle}>Sign in with Google</button>
         <button type="submit">Sign in</button>
       </form>
     </div>
