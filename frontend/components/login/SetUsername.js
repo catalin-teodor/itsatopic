@@ -3,10 +3,7 @@ import Firebase, { FirebaseContext } from "../Firebase";
 import { useRouter } from "next/router";
 import { useAuthState } from "react-firebase-hooks/auth";
 import Collection from "../../Collection";
-<<<<<<< HEAD
-=======
 import axios from "axios";
->>>>>>> action_add
 import { isValidUsername } from "./validators";
 
 const SetUsername = () => {
@@ -26,40 +23,6 @@ const SetUsername = () => {
   useEffect(() => {
     if (!user) {
       return;
-<<<<<<< HEAD
-    }
-    setFullName(user.displayName);
-    setPhotoUrl(user.photoURL);
-  }, [user]);
-
-  //#region Focus handlers
-  const usernameFocusHandler = () => {
-    didFocusUsername(true);
-  };
-  //#endregion
-
-  const start = async () => {
-    if (!isValidUsername(username)) {
-      alert("The user name is not valid");
-      return;
-    }
-    try {
-      await firebase.firestore
-        .collection(Collection.Users)
-        .doc(user.uid)
-        .set(
-          {
-            username: username,
-            photoUrl: user.photoURL
-          },
-          { merge: true }
-        );
-      router.replace("/");
-    } catch (e) {
-      console.error(e);
-      alert(e);
-    }
-=======
     }
     setFullName(user.displayName);
     setPhotoUrl(user.photoURL);
@@ -103,7 +66,6 @@ const SetUsername = () => {
       console.error(e);
       alert(e);
     }
->>>>>>> action_add
   };
 
   if (userLoading) {

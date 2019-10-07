@@ -17,12 +17,6 @@ class Firebase {
     this.FacebookAuthProvider = app.auth.FacebookAuthProvider;
     this.TwitterAuthProvider = app.auth.TwitterAuthProvider;
 
-<<<<<<< HEAD
-    this.firestore = app.firestore();
-  }
-}
-
-=======
     this.auth = app.auth();
     this.FacebookAuthProvider = app.auth.FacebookAuthProvider;
     this.TwitterAuthProvider = app.auth.TwitterAuthProvider;
@@ -32,5 +26,4 @@ class Firebase {
   }
 }
 
->>>>>>> action_add
 export default Firebase;

@@ -11,12 +11,7 @@
   "routes": [
     {
       "src": "/(.*)",
-<<<<<<< HEAD
-      "dest": "frontend/$1",
-      "continue": true
-=======
       "dest": "frontend/$1"
->>>>>>> action_add
     }
   ],
   "env": {

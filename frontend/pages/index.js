@@ -14,7 +14,7 @@ const Home = () => {
         {firebase => {
           return (
             <div className="hero">
-              <h1 className="title">Welcome to It's a Topic</h1>
+              <h1 className="title">Welcome to It&apos;s a Topic</h1>
 
               <div className="row">
                 <Link href="/login">Login</Link>

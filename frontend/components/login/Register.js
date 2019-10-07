@@ -3,19 +3,13 @@ import { useRouter } from "next/router";
 import { useAuthState } from "react-firebase-hooks/auth";
 import Firebase, { FirebaseContext } from "../Firebase";
 import { isValidEmail, isValidPassword, isValidUsername } from "./validators";
-<<<<<<< HEAD
-=======
 import Collection from "../../Collection";
->>>>>>> action_add
 
 const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
-<<<<<<< HEAD
-=======
   const [photoId, setPhotoId] = useState("");
->>>>>>> action_add
 
   const [emailHasBeenFocused, didFocusEmail] = useState(false);
   const [passwordHasBeenFocused, didFocusPassword] = useState(false);
@@ -28,95 +22,6 @@ const Register = () => {
    */
   const firebase = useContext(FirebaseContext);
   const [user] = useAuthState(firebase.auth);
-<<<<<<< HEAD
-
-  useEffect(() => {
-    if (user) {
-      performSignUp();
-    }
-  }, [user]);
-
-  //#region Focus handlers
-  const emailFocusHandler = () => {
-    didFocusEmail(true);
-  };
-
-  const passwordFocusHandler = () => {
-    didFocusPassword(true);
-  };
-
-  const usernameFocusHandler = () => {
-    didFocusUsername(true);
-  };
-  //#endregion
-
-  /**
-   * Signs the user up if they have pressed the button, or redirects them to the home page
-   * if they try to access this page while logged in.
-   */
-  const performSignUp = async () => {
-    if (username) {
-      await firebase.firestore
-        .collection(Collection.Users)
-        .doc(user.uid)
-        .set(
-          {
-            username: username
-          },
-          { merge: true }
-        );
-    }
-    router.replace("/");
-  };
-
-  /**
-   *
-   * @param {MouseEvent} event
-   */
-  const performRegistration = async event => {
-    event.preventDefault();
-
-    if (
-      !(
-        isValidEmail(email) &&
-        isValidPassword(password) &&
-        isValidUsername(username)
-      )
-    ) {
-      // Turn on errors event if the user didn't already click on the fields
-      emailFocusHandler();
-      passwordFocusHandler();
-      usernameFocusHandler();
-      return;
-    }
-
-    try {
-      const authResult = await firebase.auth.createUserWithEmailAndPassword(
-        email,
-        password
-      );
-      authResult.user.sendEmailVerification();
-    } catch (e) {
-      switch (e.code) {
-        case "auth/email-already-in-use":
-          alert("The specified e-mail address is already in use.");
-          break;
-        case "auth/invalid-email":
-          alert("The specified e-mail address is invalid.");
-          break;
-        case "auth/weak-password":
-          alert("The specified password is too weak.");
-          break;
-        default:
-          if (e.message) {
-            alert(e.message);
-          } else {
-            alert("An unknown error has occured");
-          }
-          break;
-      }
-    }
-=======
 
   useEffect(() => {
     /**
@@ -236,7 +141,6 @@ const Register = () => {
           break;
       }
     }
->>>>>>> action_add
   };
 
   return (
@@ -247,13 +151,10 @@ const Register = () => {
             border-style: solid;
             border-color: red;
           }
-<<<<<<< HEAD
-=======
           .uploaded {
             height: 100px;
             width: 100px;
           }
->>>>>>> action_add
         `}
       </style>
       <form onSubmit={performRegistration} noValidate>
@@ -290,11 +191,8 @@ const Register = () => {
         ></input>
         <button type="submit">Register</button>
       </form>
-<<<<<<< HEAD
-=======
       <button onClick={selectProfilePicture}>Profile picture</button>
       <div className="uploaded"></div>
->>>>>>> action_add
     </div>
   );
 };
