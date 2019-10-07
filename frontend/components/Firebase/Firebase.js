@@ -23,6 +23,7 @@ class Firebase {
     this.GoogleAuthProvider = app.auth.GoogleAuthProvider;
 
     this.firestore = app.firestore();
+    this.FieldValue = app.firestore.FieldValue;
   }
 }
 

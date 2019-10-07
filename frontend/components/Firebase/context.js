@@ -1,9 +1,13 @@
-import React from "react";
+import React, { useContext } from "react";
 import Firebase from "./Firebase";
 
-/**
- * @type {Firebase}
- */
 const FirebaseContext = React.createContext(null);
+
+/**
+ * @returns {Firebase}
+ */
+export const useFirebase = () => {
+  return useContext(FirebaseContext);
+};
 
 export default FirebaseContext;
