@@ -6,7 +6,7 @@ import { useRouter } from "next/router";
 import { isValidEmail, isValidPassword } from "./validators";
 import Collection from "../../Collection";
 
-const Login = props => {
+const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -22,8 +22,33 @@ const Login = props => {
   const [user] = useAuthState(firebase.auth);
 
   useEffect(() => {
+    /**
+     * Checks if the user is logged in. If they are, the function checks if they have an assigned username.
+     * If they do, they are sent to the homepage.
+     * If they are logged in, but they do not have a set username, they will be sent to that page.
+     */
+    const checkIfUserExistsInDb = async () => {
+      if (user) {
+        // User is already logged in
+        const dbResult = await firebase.firestore
+          .collection(Collection.Users)
+          .doc(user.uid)
+          .get();
+        if (dbResult.exists) {
+          const user = dbResult.data();
+          if (user.username) {
+            router.replace("/");
+          } else {
+            router.replace("/setUsername");
+          }
+        } else {
+          router.replace("/setUsername");
+        }
+      }
+    };
+
     checkIfUserExistsInDb();
-  }, [user]);
+  }, [user, firebase.firestore, router]);
 
   //#region Focus handlers
   const emailFocusHandler = () => {
@@ -34,31 +59,6 @@ const Login = props => {
     didFocusPassword(true);
   };
   //#endregion
-
-  /**
-   * Checks if the user is logged in. If they are, the function checks if they have an assigned username.
-   * If they do, they are sent to the homepage.
-   * If they are logged in, but they do not have a set username, they will be sent to that page.
-   */
-  const checkIfUserExistsInDb = async () => {
-    if (user) {
-      // User is already logged in
-      const dbResult = await firebase.firestore
-        .collection(Collection.Users)
-        .doc(user.uid)
-        .get();
-      if (dbResult.exists) {
-        const user = dbResult.data();
-        if (user.username) {
-          router.replace("/");
-        } else {
-          router.replace("/setUsername");
-        }
-      } else {
-        router.replace("/setUsername");
-      }
-    }
-  };
 
   /**
    *
@@ -145,6 +145,28 @@ const Login = props => {
     }
   };
 
+  const loginWithGoogle = async event => {
+    event.preventDefault();
+    const provider = new firebase.GoogleAuthProvider();
+
+    try {
+      await firebase.auth.signInWithPopup(provider);
+    } catch (e) {
+      switch (e.code) {
+        case "auth/account-exists-with-different-credential":
+          alert("E-mail is used with a different sign in system");
+          break;
+        default:
+          if (e.message) {
+            alert(e.message);
+          } else {
+            alert("An unknown error has occured");
+          }
+          break;
+      }
+    }
+  };
+
   return (
     <div>
       <style jsx>
@@ -182,6 +204,7 @@ const Login = props => {
         </Link>
         <button onClick={loginWithFacebook}>Sign in with Facebook</button>
         <button onClick={loginWithTwitter}>Sign in with Twitter</button>
+        <button onClick={loginWithGoogle}>Sign in with Google</button>
         <button type="submit">Sign in</button>
       </form>
     </div>

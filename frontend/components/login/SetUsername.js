@@ -3,6 +3,10 @@ import Firebase, { FirebaseContext } from "../Firebase";
 import { useRouter } from "next/router";
 import { useAuthState } from "react-firebase-hooks/auth";
 import Collection from "../../Collection";
+<<<<<<< HEAD
+=======
+import axios from "axios";
+>>>>>>> action_add
 import { isValidUsername } from "./validators";
 
 const SetUsername = () => {
@@ -22,6 +26,7 @@ const SetUsername = () => {
   useEffect(() => {
     if (!user) {
       return;
+<<<<<<< HEAD
     }
     setFullName(user.displayName);
     setPhotoUrl(user.photoURL);
@@ -54,6 +59,51 @@ const SetUsername = () => {
       console.error(e);
       alert(e);
     }
+=======
+    }
+    setFullName(user.displayName);
+    setPhotoUrl(user.photoURL);
+  }, [user]);
+
+  //#region Focus handlers
+  const usernameFocusHandler = () => {
+    didFocusUsername(true);
+  };
+  //#endregion
+
+  const start = async () => {
+    if (!isValidUsername(username)) {
+      alert("The user name is not valid");
+      return;
+    }
+    try {
+      // Upload profile picture from social network to Cloudinary
+      const cloudName = process.env.cloudinaryCloudName;
+      const url = `https://api.cloudinary.com/v1_1/${cloudName}/upload`;
+      const fd = new FormData();
+      fd.append("upload_preset", "profile_pictures");
+      fd.append("tags", "social_profile_pic");
+      fd.append("file", photoUrl);
+
+      const imageResult = await axios.post(url, fd);
+      const imageId = imageResult.data.public_id;
+
+      await firebase.firestore
+        .collection(Collection.Users)
+        .doc(user.uid)
+        .set(
+          {
+            username: username,
+            photoId: imageId
+          },
+          { merge: true }
+        );
+      router.replace("/");
+    } catch (e) {
+      console.error(e);
+      alert(e);
+    }
+>>>>>>> action_add
   };
 
   if (userLoading) {
