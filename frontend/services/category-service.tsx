@@ -6,10 +6,15 @@ import PropType from "prop-types";
 
 const CategoryContext = createContext(null);
 
+interface CategoryServiceHeader {
+  subscribeToCategory: (category: any) => Promise<void>;
+  unsubscribeFromCategory: (category: any) => Promise<void>;
+}
+
 export const CategoryProvider = props => {
   const firebase = useContext(FirebaseContext);
 
-  const value = {
+  const value: CategoryServiceHeader = {
     subscribeToCategory:
       props.subscribeToCategory ||
       (category => subscribeToCategory(firebase, category)),
@@ -31,13 +36,7 @@ CategoryProvider.propTypes = {
   children: PropType.any
 };
 
-/**
- * @returns {({
- *  subscribeToCategory: (category) => Promise,
- *  unsubscribeFromCategory: (category) => Promise
- * })}
- */
-export const useCategory = () => {
+export const useCategory = (): CategoryServiceHeader => {
   return useContext(CategoryContext);
 };
 
@@ -49,7 +48,7 @@ export const useCategory = () => {
  *
  * @returns {Promise}
  */
-const unsubscribeFromCategory = (firebase, category) => {
+const unsubscribeFromCategory = (firebase: Firebase, category) => {
   const currentUser = firebase.auth.currentUser;
   const updateDoc = {};
   updateDoc[`members.${currentUser.uid}`] = firebase.FieldValue.delete();
@@ -67,7 +66,7 @@ const unsubscribeFromCategory = (firebase, category) => {
  *
  * @returns {Promise}
  */
-const subscribeToCategory = (firebase, category) => {
+const subscribeToCategory = (firebase: Firebase, category) => {
   const currentUser = firebase.auth.currentUser;
   const updateDoc = {};
   updateDoc[`members.${currentUser.uid}`] = true;

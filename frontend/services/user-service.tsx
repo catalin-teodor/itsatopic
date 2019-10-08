@@ -6,15 +6,14 @@ import PropType from "prop-types";
 
 const UserContext = createContext(null);
 
-/**
- *
- * @callback currentUserQuery
- * @param {Firebase} firebase
- */
+interface UserProviderHeader {
+  currentUserQuery: () => any;
+}
+
 export const UserProvider = props => {
   const firebase = useContext(FirebaseContext);
 
-  const value = {
+  const value: UserProviderHeader = {
     currentUserQuery:
       props.currentUserQuery || (() => currentUserQuery(firebase))
   };
@@ -29,12 +28,7 @@ UserProvider.propTypes = {
   children: PropType.any
 };
 
-/**
- * @returns {({
- *  currentUserQuery: currentUserQuery
- * })}
- */
-export const useUser = () => {
+export const useUser = (): UserProviderHeader => {
   return useContext(UserContext);
 };
 
@@ -44,7 +38,7 @@ export const useUser = () => {
  * @param {Firebase} firebase
  * @returns {firebase.firestore.DocumentReference}
  */
-const currentUserQuery = firebase => {
+const currentUserQuery = (firebase: Firebase) => {
   const currentUser = firebase.auth.currentUser;
   if (!currentUser) {
     return null;
