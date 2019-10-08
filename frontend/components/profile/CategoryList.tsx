@@ -6,7 +6,7 @@ import { useCategory } from "../../services/category-service";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { useCollection } from "react-firebase-hooks/firestore";
 
-export const CategoryList = () => {
+export const CategoryList: React.FunctionComponent = () => {
   const firebase = useFirebase();
   const categoryProvider = useCategory();
   const [user] = useAuthState(firebase.auth);

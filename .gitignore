@@ -23,3 +23,7 @@
 **/npm-debug.log*
 **/yarn-debug.log*
 **/yarn-error.log*
+
+# keys
+server_access/priv_key.json
+server_access/prod_priv_key.json

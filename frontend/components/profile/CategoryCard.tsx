@@ -1,20 +1,26 @@
 import React from "react";
 import { Image } from "cloudinary-react";
-import PropTypes from "prop-types";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { useFirebase } from "../Firebase/context";
 
-export const CategoryCard = props => {
+interface CategoryCardProps {
+  onClick?: () => any;
+  category: any;
+}
+
+const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
   const firebase = useFirebase();
   const [user] = useAuthState(firebase.auth);
+
+  const borderColor =
+    props.category.members && props.category.members[user.uid]
+      ? "blue"
+      : "none";
 
   return (
     <button onClick={props.onClick}>
       <style jsx>{`
-        border-color: ${props.category.members &&
-        props.category.members[user.uid]
-          ? "blue"
-          : "none"};
+        border-color: ${borderColor};
       `}</style>
 
       <div className="category-card">
@@ -23,11 +29,7 @@ export const CategoryCard = props => {
       </div>
     </button>
   );
-};
-
-CategoryCard.propTypes = {
-  category: PropTypes.object,
-  onClick: PropTypes.func
-};
+});
+CategoryCard.displayName = "Category Card";
 
 export default CategoryCard;

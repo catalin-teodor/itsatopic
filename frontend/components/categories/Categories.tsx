@@ -3,6 +3,7 @@ import { useFirebase } from "../Firebase";
 import { useCollection } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
 import CategoryCard from "../profile/CategoryCard";
+import Link from "next/link";
 
 const Categories = () => {
   const firebase = useFirebase();
@@ -20,7 +21,9 @@ const Categories = () => {
   }
 
   const categoryWidgets = snapshot.docs.map(category => (
-    <CategoryCard category={category.data()} key={category.id}></CategoryCard>
+    <Link key={category.id} href={"categories/" + category.id}>
+      <CategoryCard category={category.data()}></CategoryCard>
+    </Link>
   ));
 
   return (
