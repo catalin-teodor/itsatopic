@@ -1,26 +1,32 @@
-import React, { useState, useContext, useEffect } from "react";
-import Firebase, { FirebaseContext } from "../Firebase";
+import React from "react";
+import { useFirebase } from "../Firebase";
 import { useCollection } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
-import Link from "next/link";
+import CategoryCard from "../profile/CategoryCard";
 
 const Categories = () => {
-  /**
-   * @type {Firebase}
-   */
-  const firebase = useContext(FirebaseContext);
+  const firebase = useFirebase();
 
   const [snapshot, loading, error] = useCollection(
     firebase.firestore.collection(Collection.Categories)
   );
 
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return <div>Error...</div>;
+  }
+
+  const categoryWidgets = snapshot.docs.map(category => (
+    <CategoryCard category={category.data()} key={category.id}></CategoryCard>
+  ));
+
   return (
     <div>
-      {loading
-        ? "loading"
-        : JSON.stringify(snapshot.docs.map(doc => doc.data()))}
-      <br />
-      <Link href="/categories/add">add new category</Link>
+      <h1>Choose your community</h1>
+      <div>{categoryWidgets}</div>
     </div>
   );
 };

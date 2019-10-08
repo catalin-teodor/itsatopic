@@ -39,7 +39,7 @@ export const CategoryList = () => {
 
   const toggleCategory = useCallback(
     category => {
-      if (category.members[user.uid]) {
+      if (category.members && category.members[user.uid]) {
         return removeCategory(category);
       }
       return addCategory(category);

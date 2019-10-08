@@ -11,7 +11,10 @@ export const CategoryCard = props => {
   return (
     <button onClick={props.onClick}>
       <style jsx>{`
-        border-color: ${props.category.members[user.uid] ? "blue" : "none"};
+        border-color: ${props.category.members &&
+        props.category.members[user.uid]
+          ? "blue"
+          : "none"};
       `}</style>
 
       <div className="category-card">
