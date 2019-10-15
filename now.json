@@ -4,10 +4,9 @@
   "scope": "kodingtech",
   "builds": [
     {
-      "src": "frontend/package.json",
+      "src": "frontend/next.config.js",
       "use": "@now/next"
-    },
-    { "src": "frontend/*.html", "use": "@now/static" }
+    }
   ],
   "routes": [
     {
