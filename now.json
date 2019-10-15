@@ -9,7 +9,6 @@
     }
   ],
   "routes": [
-    { "handle": "filesystem" },
     {
       "src": "/categories/([^/]+)",
       "dest": "frontend/categories?id=$1"
