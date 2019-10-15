@@ -21,14 +21,13 @@ const Categories = () => {
   }
 
   const categoryWidgets = snapshot.docs.map(category => (
-    <Link key={category.id} href={"categories/" + category.id}>
-      <CategoryCard category={category.data()}></CategoryCard>
-    </Link>
+    <CategoryCard category={category.data()}></CategoryCard>
   ));
 
   return (
     <div>
       <h1>Choose your community</h1>
+
       <div>{categoryWidgets}</div>
     </div>
   );
