@@ -16,7 +16,8 @@
     {
       "src": "/(.*)",
       "dest": "frontend/$1"
-    }
+    },
+    { "handle": "filesystem" }
   ],
   "env": {
     "devFirebaseConfig": "@devfirebaseconfig",
