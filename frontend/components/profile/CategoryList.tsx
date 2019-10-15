@@ -17,36 +17,6 @@ export const CategoryList: React.FunctionComponent = () => {
     categoriesError
   ] = useCollection(firebase.firestore.collection(Collection.Categories));
 
-  const addCategory = useCallback(
-    category => {
-      categoryProvider
-        .subscribeToCategory(category)
-        .then(() => console.log("success"))
-        .catch(e => alert(e));
-    },
-    [categoryProvider]
-  );
-
-  const removeCategory = useCallback(
-    category => {
-      categoryProvider
-        .unsubscribeFromCategory(category)
-        .then(() => console.log("success"))
-        .catch(e => alert(e));
-    },
-    [categoryProvider]
-  );
-
-  const toggleCategory = useCallback(
-    category => {
-      if (category.members && category.members[user.uid]) {
-        return removeCategory(category);
-      }
-      return addCategory(category);
-    },
-    [user, removeCategory, addCategory]
-  );
-
   if (categoriesAreLoading) {
     return <div>Loading,,,</div>;
   }
@@ -55,13 +25,18 @@ export const CategoryList: React.FunctionComponent = () => {
     return <div>Error...</div>;
   }
 
-  const categoryComponents = categorySnapshot.docs.map(doc => (
-    <CategoryCard
-      category={doc.data()}
-      key={doc.id}
-      onClick={() => toggleCategory(doc.data())}
-    />
-  ));
+  const categoryComponents = categorySnapshot.docs.map(doc => {
+    const category = doc.data();
+    if (category.members && category.members[user.uid]) {
+      return (
+        <CategoryCard
+          category={category}
+          key={doc.id}
+          //onClick={() => toggleCategory(doc.data())}
+        />
+      );
+    }
+  });
 
   return <div>{categoryComponents}</div>;
 };
