@@ -62,7 +62,11 @@ const createPick = async (
   firebase: Firebase,
   data: CreatePickHeader
 ): Promise<string> => {
-  const pickRef = firebase.firestore.collection(data.category).doc();
+  const pickRef = firebase.firestore
+    .collection(Collection.Categories)
+    .doc(data.category)
+    .collection(Collection.Picks)
+    .doc();
   const pickObj: PickModel = {
     name: data.name,
     description: data.description,

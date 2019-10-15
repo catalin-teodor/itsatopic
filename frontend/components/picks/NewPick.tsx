@@ -22,7 +22,7 @@ const NewPick = (props: { category: string }) => {
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
   const [priceCurrency, setPriceCurrency] = useState(Currency.USD);
-  const [priceValue, setPriceValue] = useState(0);
+  const [priceValue, setPriceValue] = useState("0");
   const [name, setName] = useState("");
   const [photos, setPhotos] = useState([] as string[]);
   const [commentsEnabled, enableComments] = useState(true);
@@ -62,7 +62,7 @@ const NewPick = (props: { category: string }) => {
 
   const changePrice = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
-      setPriceValue(event.target.valueAsNumber);
+      setPriceValue(event.target.value);
     },
     [setPriceValue]
   );
@@ -105,7 +105,8 @@ const NewPick = (props: { category: string }) => {
     []
   );
 
-  const submitForm = useCallback(() => {
+  const submitForm = useCallback(event => {
+    event.preventDefault();
     pickService
       .createPick({
         name,
@@ -115,7 +116,7 @@ const NewPick = (props: { category: string }) => {
         startDate,
         endDate,
         currency: priceCurrency,
-        price: priceValue,
+        price: parseFloat(priceValue),
         enableComments: commentsEnabled,
         pictures: photos,
         category: props.category
