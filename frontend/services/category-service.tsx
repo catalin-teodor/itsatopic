@@ -48,7 +48,10 @@ export const useCategory = (): CategoryServiceHeader => {
  *
  * @returns {Promise}
  */
-const unsubscribeFromCategory = (firebase: Firebase, category) => {
+const unsubscribeFromCategory = (
+  firebase: Firebase,
+  category: any
+): Promise<any> => {
   const currentUser = firebase.auth.currentUser;
   const updateDoc = {};
   updateDoc[`members.${currentUser.uid}`] = firebase.FieldValue.delete();
