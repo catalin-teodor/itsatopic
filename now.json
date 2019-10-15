@@ -6,7 +6,8 @@
     {
       "src": "frontend/package.json",
       "use": "@now/next"
-    }
+    },
+    { "src": "frontend/*.html", "use": "@now/static" }
   ],
   "routes": [
     {
