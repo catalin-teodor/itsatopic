@@ -13,11 +13,11 @@
       "src": "/categories/([^/]+)",
       "dest": "frontend/categories?id=$1"
     },
+    { "handle": "filesystem" },
     {
       "src": "/(.*)",
       "dest": "frontend/$1"
-    },
-    { "handle": "filesystem" }
+    }
   ],
   "env": {
     "devFirebaseConfig": "@devfirebaseconfig",
