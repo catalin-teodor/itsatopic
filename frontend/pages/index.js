@@ -7,14 +7,14 @@ const Home = () => {
   return (
     <div>
       <Head>
-        <title>It's a Topic</title>
+        <title>It&apos;s a Topic</title>
       </Head>
 
       <FirebaseContext.Consumer>
         {firebase => {
           return (
             <div className="hero">
-              <h1 className="title">Welcome to It's a Topic</h1>
+              <h1 className="title">Welcome to It&apos;s a Topic</h1>
 
               <div className="row">
                 <Link href="/login">Login</Link>
@@ -76,16 +76,10 @@ const Home = () => {
   );
 };
 
-const ProvidedHome = class extends React.Component {
-  firebase = new Firebase();
-
-  render() {
-    return (
-      <FirebaseContext.Provider value={this.firebase}>
-        <Home />
-      </FirebaseContext.Provider>
-    );
-  }
-};
+const ProvidedHome = () => (
+  <FirebaseContext.Provider value={new Firebase()}>
+    <Home />
+  </FirebaseContext.Provider>
+);
 
 export default ProvidedHome;

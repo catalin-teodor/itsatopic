@@ -8,16 +8,30 @@ const configBuffer = Buffer.from(base64Config, "base64");
 const config = JSON.parse(configBuffer.toString("ascii"));
 
 class Firebase {
+  auth: app.auth.Auth;
+  firestore: app.firestore.Firestore;
+
+  FacebookAuthProvider: typeof app.auth.FacebookAuthProvider;
+  TwitterAuthProvider: typeof app.auth.TwitterAuthProvider;
+  GoogleAuthProvider: typeof app.auth.GoogleAuthProvider;
+  FieldValue: typeof app.firestore.FieldValue;
+
   constructor() {
     if (!app.apps.length) {
       app.initializeApp(config);
     }
-    console.log(process.env.cloudinaryCloudName);
+
     this.auth = app.auth();
     this.FacebookAuthProvider = app.auth.FacebookAuthProvider;
     this.TwitterAuthProvider = app.auth.TwitterAuthProvider;
 
+    this.auth = app.auth();
+    this.FacebookAuthProvider = app.auth.FacebookAuthProvider;
+    this.TwitterAuthProvider = app.auth.TwitterAuthProvider;
+    this.GoogleAuthProvider = app.auth.GoogleAuthProvider;
+
     this.firestore = app.firestore();
+    this.FieldValue = app.firestore.FieldValue;
   }
 }
 

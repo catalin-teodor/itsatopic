@@ -5,7 +5,9 @@
  */
 let Collection = {
   Users: "users",
-  Categories: "categories"
+  Categories: "categories",
+  Picks: "picks",
+  Comments: "comments"
 };
 
 export default Object.freeze(Collection);

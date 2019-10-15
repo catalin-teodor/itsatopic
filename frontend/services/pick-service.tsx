@@ -1,0 +1,84 @@
+import React, { createContext, useContext } from "react";
+
+import Firebase, { FirebaseContext } from "../components/Firebase";
+import Collection from "../Collection";
+import PropType from "prop-types";
+import { PickModel, Currency } from "../models/pick";
+
+const PickContext = createContext(null);
+
+interface PickServiceHeader {
+  createPick: (data: CreatePickHeader) => Promise<void>;
+  getPick: (pickDoc: firebase.firestore.DocumentSnapshot) => PickModel;
+}
+
+export const PickProvider = props => {
+  const firebase = useContext(FirebaseContext);
+
+  const value: PickServiceHeader = {
+    createPick: props.createPick || (data => createPick(firebase, data)),
+    getPick: props.getPick || (data => getPick(data))
+  };
+
+  return (
+    <PickContext.Provider value={value}>{props.children}</PickContext.Provider>
+  );
+};
+
+PickProvider.propTypes = {
+  createPick: PropType.func,
+  children: PropType.any
+};
+
+export const usePick = (): PickServiceHeader => {
+  return useContext(PickContext);
+};
+
+interface CreatePickHeader {
+  category: string;
+  name: string;
+  startDate: Date;
+  endDate: Date;
+  currency: Currency;
+  price: number;
+  enableComments: boolean;
+  pictures: string[];
+  description: string;
+}
+
+const getPick = (pickDoc: firebase.firestore.DocumentSnapshot): PickModel => {
+  const data = pickDoc.data();
+
+  const startDate = data.startDate.toDate();
+  const endDate = data.endDate.toDate();
+
+  const pick = { ...data } as PickModel;
+  pick.startDate = startDate;
+  pick.endDate = endDate;
+  return pick;
+};
+
+const createPick = async (
+  firebase: Firebase,
+  data: CreatePickHeader
+): Promise<string> => {
+  const pickRef = firebase.firestore
+    .collection(Collection.Categories)
+    .doc(data.category)
+    .collection(Collection.Picks)
+    .doc();
+  const pickObj: PickModel = {
+    name: data.name,
+    description: data.description,
+    startDate: data.startDate,
+    endDate: data.endDate,
+    currency: data.currency,
+    price: data.price,
+    enableComments: data.enableComments,
+    pictures: data.pictures,
+    id: pickRef.id,
+    category: data.category
+  };
+  await pickRef.set(pickObj);
+  return pickRef.id;
+};

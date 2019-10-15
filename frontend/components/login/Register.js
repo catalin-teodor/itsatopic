@@ -3,11 +3,13 @@ import { useRouter } from "next/router";
 import { useAuthState } from "react-firebase-hooks/auth";
 import Firebase, { FirebaseContext } from "../Firebase";
 import { isValidEmail, isValidPassword, isValidUsername } from "./validators";
+import Collection from "../../Collection";
 
 const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
+  const [photoId, setPhotoId] = useState("");
 
   const [emailHasBeenFocused, didFocusEmail] = useState(false);
   const [passwordHasBeenFocused, didFocusPassword] = useState(false);
@@ -22,10 +24,30 @@ const Register = () => {
   const [user] = useAuthState(firebase.auth);
 
   useEffect(() => {
+    /**
+     * Signs the user up if they have pressed the button, or redirects them to the home page
+     * if they try to access this page while logged in.
+     */
+    const performSignUp = async () => {
+      if (username) {
+        await firebase.firestore
+          .collection(Collection.Users)
+          .doc(user.uid)
+          .set(
+            {
+              username: username,
+              photoId: photoId
+            },
+            { merge: true }
+          );
+      }
+      router.replace("/");
+    };
+
     if (user) {
       performSignUp();
     }
-  }, [user]);
+  }, [user, firebase.firestore, photoId, router, username]);
 
   //#region Focus handlers
   const emailFocusHandler = () => {
@@ -41,23 +63,35 @@ const Register = () => {
   };
   //#endregion
 
-  /**
-   * Signs the user up if they have pressed the button, or redirects them to the home page
-   * if they try to access this page while logged in.
-   */
-  const performSignUp = async () => {
-    if (username) {
-      await firebase.firestore
-        .collection(Collection.Users)
-        .doc(user.uid)
-        .set(
-          {
-            username: username
-          },
-          { merge: true }
-        );
-    }
-    router.replace("/");
+  const selectProfilePicture = () => {
+    const cloudName = process.env.cloudinaryCloudName;
+    window.cloudinary.openUploadWidget(
+      {
+        cloudName: cloudName,
+        uploadPreset: "profile_pictures",
+        multiple: false,
+        cropping: true,
+        gravity: "faces",
+        croppingAspectRatio: 1,
+        clientAllowedFormats: ["png", "jpg"],
+        maxImageWidth: 512,
+        maxImageHeight: 512,
+        thumbnails: ".uploaded",
+        theme: "minimal",
+        thumbnailTransformation: {
+          width: 100,
+          height: 100,
+          radius: "max",
+          crop: "limit"
+        }
+      },
+      (error, result) => {
+        // Magic strings + JS = love
+        if (result.event === "success") {
+          setPhotoId(result.info.public_id);
+        }
+      }
+    );
   };
 
   /**
@@ -117,6 +151,10 @@ const Register = () => {
             border-style: solid;
             border-color: red;
           }
+          .uploaded {
+            height: 100px;
+            width: 100px;
+          }
         `}
       </style>
       <form onSubmit={performRegistration} noValidate>
@@ -153,6 +191,8 @@ const Register = () => {
         ></input>
         <button type="submit">Register</button>
       </form>
+      <button onClick={selectProfilePicture}>Profile picture</button>
+      <div className="uploaded"></div>
     </div>
   );
 };
