@@ -4,7 +4,7 @@
   "scope": "kodingtech",
   "builds": [
     {
-      "src": "frontend/next.config.js",
+      "src": "frontend/package.json",
       "use": "@now/next"
     }
   ],
