@@ -37,7 +37,6 @@ export const usePick = (): PickServiceHeader => {
 interface CreatePickHeader {
   category: string;
   name: string;
-  startDate: Date;
   endDate: Date;
   currency: Currency;
   price: number;
@@ -49,11 +48,9 @@ interface CreatePickHeader {
 const getPick = (pickDoc: firebase.firestore.DocumentSnapshot): PickModel => {
   const data = pickDoc.data();
 
-  const startDate = data.startDate.toDate();
   const endDate = data.endDate.toDate();
 
   const pick = { ...data } as PickModel;
-  pick.startDate = startDate;
   pick.endDate = endDate;
   return pick;
 };
@@ -70,7 +67,6 @@ const createPick = async (
   const pickObj: PickModel = {
     name: data.name,
     description: data.description,
-    startDate: data.startDate,
     endDate: data.endDate,
     currency: data.currency,
     price: data.price,

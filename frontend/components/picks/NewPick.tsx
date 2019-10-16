@@ -5,7 +5,7 @@ import {
   KeyboardDatePicker
 } from "@material-ui/pickers";
 import MomentUtils from "@date-io/moment";
-import { Moment } from "moment";
+import moment, { Moment } from "moment";
 import {
   Select,
   MenuItem,
@@ -17,9 +17,9 @@ import { EditorState } from "draft-js";
 import MUIRichTextEditor from "mui-rte";
 import { usePick } from "../../services/pick-service";
 import { Currency } from "../../models/pick";
+import { useRouter } from "next/router";
 
 const NewPick = (props: { category: string }) => {
-  const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
   const [priceCurrency, setPriceCurrency] = useState(Currency.USD);
   const [priceValue, setPriceValue] = useState("0");
@@ -30,7 +30,16 @@ const NewPick = (props: { category: string }) => {
     EditorState.createEmpty()
   );
 
+  const [nameHasError, setNameHasError] = useState(false);
+  const [descriptionHasError, setDescriptionHasError] = useState(false);
+  const [priceHasError, setPriceHasError] = useState(false);
+  const [endDateHasError, setEndDateHasError] = useState(false);
+  const [photosHaveError, setPhotosHaveError] = useState(false);
+
   const pickService = usePick();
+  const router = useRouter();
+
+  //#region Change handlers
 
   const changeName = useCallback(
     (data: React.ChangeEvent<HTMLInputElement>) => {
@@ -39,16 +48,24 @@ const NewPick = (props: { category: string }) => {
     [setName]
   );
 
-  const changeStartDate = useCallback(
-    (date: Moment) => {
-      setStartDate(date.toDate());
+  const changeEditorState = useCallback(
+    (state: EditorState) => {
+      setDescriptionEditorState(state);
+      blurDescription();
     },
-    [setStartDate]
+    [descriptionEditorState]
   );
 
   const changeEndDate = useCallback(
     (date: Moment) => {
-      setEndDate(date.toDate());
+      let hasError: boolean = false;
+      if (date) {
+        setEndDate(date.toDate());
+      } else {
+        hasError = true;
+      }
+      setEndDateHasError(hasError);
+      return hasError;
     },
     [setEndDate]
   );
@@ -73,6 +90,51 @@ const NewPick = (props: { category: string }) => {
     },
     [setPriceValue]
   );
+
+  //#endregion
+
+  const blurName = useCallback(() => {
+    let hasError: boolean = false;
+    if (name.trim().length < 3) {
+      hasError = true;
+    }
+
+    setNameHasError(hasError);
+    return hasError;
+  }, [name, setNameHasError]);
+
+  const blurDescription = useCallback(() => {
+    let hasError: boolean = false;
+    if (
+      descriptionEditorState
+        .getCurrentContent()
+        .getPlainText()
+        .trim().length < 20
+    ) {
+      hasError = true;
+    }
+    setDescriptionHasError(hasError);
+    return hasError;
+  }, [descriptionEditorState, setDescriptionHasError]);
+
+  const blurPrice = useCallback(() => {
+    let hasError: boolean = false;
+    const num = Number(priceValue);
+    if (isNaN(num)) {
+      hasError = true;
+    }
+    setPriceHasError(hasError);
+    return hasError;
+  }, [priceValue, setPriceHasError]);
+
+  const displayPhotosError = useCallback(() => {
+    let hasError: boolean = false;
+    if (photos.length === 0) {
+      hasError = true;
+    }
+    setPhotosHaveError(hasError);
+    return hasError;
+  }, [photos, setPhotosHaveError]);
 
   const selectProfilePicture = useCallback(
     (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
@@ -105,24 +167,65 @@ const NewPick = (props: { category: string }) => {
     []
   );
 
-  const submitForm = useCallback(event => {
-    event.preventDefault();
-    pickService
-      .createPick({
-        name,
-        description: descriptionEditorState
-          .getCurrentContent()
-          .getPlainText("\u0001"),
-        startDate,
-        endDate,
-        currency: priceCurrency,
-        price: parseFloat(priceValue),
-        enableComments: commentsEnabled,
-        pictures: photos,
-        category: props.category
-      })
-      .then(pickId => {});
-  }, []);
+  const submitForm = useCallback(
+    event => {
+      event.preventDefault();
+
+      if (
+        blurName() ||
+        blurDescription() ||
+        blurPrice() ||
+        displayPhotosError() ||
+        changeEndDate(moment(endDate))
+      ) {
+        console.log("A");
+        return;
+      }
+
+      pickService
+        .createPick({
+          name,
+          description: descriptionEditorState
+            .getCurrentContent()
+            .getPlainText("\u0001"),
+          endDate,
+          currency: priceCurrency,
+          price: parseFloat(priceValue),
+          enableComments: commentsEnabled,
+          pictures: photos,
+          category: props.category
+        })
+        .then(pickId => {
+          return router.replace(
+            `/categories/${props.category}/picks/${pickId}`
+          );
+        })
+        .catch(e => {
+          alert("There was an error creating the pick.");
+        });
+    },
+    [
+      nameHasError,
+      descriptionHasError,
+      priceHasError,
+      priceCurrency,
+      photosHaveError,
+      endDateHasError,
+      name,
+      descriptionEditorState,
+      endDate,
+      priceValue,
+      enableComments,
+      photos,
+      props,
+      pickService,
+      blurName,
+      blurDescription,
+      blurPrice,
+      displayPhotosError,
+      changeEndDate
+    ]
+  );
 
   return (
     <MuiPickersUtilsProvider utils={MomentUtils}>
@@ -133,26 +236,34 @@ const NewPick = (props: { category: string }) => {
             id="pickName"
             label="Name"
             value={name}
+            required
+            error={nameHasError}
+            helperText={
+              nameHasError ? "Name must be at least 3 characters long." : null
+            }
             onChange={changeName}
+            onBlur={blurName}
           ></TextField>
           <MUIRichTextEditor
-            label="Description"
-            onChange={setDescriptionEditorState}
+            label={
+              descriptionHasError
+                ? "Description must be at least 20 characters long!"
+                : "Description"
+            }
+            error={descriptionHasError}
+            onChange={changeEditorState}
             inlineToolbar={true}
           ></MUIRichTextEditor>
           <KeyboardDatePicker
             margin="normal"
-            id="startDate"
-            label="Start date"
-            value={startDate}
-            onChange={changeStartDate}
-            format="DD/MM/YYYY"
-          ></KeyboardDatePicker>
-          <KeyboardDatePicker
-            margin="normal"
+            required
             id="endDate"
             label="End date"
+            helperText={
+              endDateHasError ? "An end date must be provided." : null
+            }
             value={endDate}
+            error={endDateHasError}
             onChange={changeEndDate}
             format="DD/MM/YYYY"
           ></KeyboardDatePicker>
@@ -165,6 +276,12 @@ const NewPick = (props: { category: string }) => {
             <TextField
               id="priceValueEntry"
               label="Price"
+              required
+              helperText={
+                priceHasError ? "A valid price must be specified." : null
+              }
+              onBlur={blurPrice}
+              error={priceHasError}
               value={priceValue}
               onChange={changePrice}
             ></TextField>
@@ -182,6 +299,13 @@ const NewPick = (props: { category: string }) => {
           </FormGroup>
 
           <button onClick={selectProfilePicture}>Select photos</button>
+          <div>
+            {photosHaveError ? (
+              <p>At least one photo must be provided.</p>
+            ) : (
+              <div></div>
+            )}
+          </div>
           <div className="uploaded"></div>
           <button>Create</button>
         </form>

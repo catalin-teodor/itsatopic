@@ -9,7 +9,6 @@ export interface PickModel {
   name: string;
   description: string;
   currency: Currency;
-  startDate: Date;
   endDate?: Date;
   enableComments: boolean;
   price: number;
