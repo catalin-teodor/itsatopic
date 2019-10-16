@@ -6,13 +6,16 @@
     {
       "src": "frontend/package.json",
       "use": "@now/next"
-    },
-    { "src": "*.html", "use": "@now/static" }
+    }
   ],
   "routes": [
     {
       "src": "/categories/([^/]+)",
       "dest": "frontend/categories?id=$1"
+    },
+    {
+      "src": "/login",
+      "dest": "frontend/login.html"
     },
     {
       "src": "/(.*)",
