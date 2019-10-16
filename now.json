@@ -18,6 +18,22 @@
       "dest": "frontend/login.html"
     },
     {
+      "src": "/forgotPassword",
+      "dest": "frontend/forgotPassword.html"
+    },
+    {
+      "src": "/profile",
+      "dest": "frontend/profile.html"
+    },
+    {
+      "src": "/register",
+      "dest": "frontend/register.html"
+    },
+    {
+      "src": "/setUsername",
+      "dest": "frontend/setUsername.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "frontend/$1"
     }
