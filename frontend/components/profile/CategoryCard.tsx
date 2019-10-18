@@ -1,7 +1,6 @@
 import React, { useCallback } from "react";
 import { Image } from "cloudinary-react";
 import { useAuthState } from "react-firebase-hooks/auth";
-import Collection from "../../Collection";
 import { useFirebase } from "../Firebase/context";
 import Link from "next/link";
 import { useCategory } from "../../services/category-service";

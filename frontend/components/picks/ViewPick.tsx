@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useFirebase } from "../Firebase";
-import { useDocument, useCollection } from "react-firebase-hooks/firestore";
+import { useDocument } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
 import { usePick } from "../../services/pick-service";
 import { PickModel } from "../../models/pick";
+import PickComments from "./PickComments";
 
 interface ViewPickHeader {
   category: string;
@@ -23,7 +24,15 @@ const ViewPick = (props: ViewPickHeader) => {
       .doc(props.id)
   );
 
-  if (loadingPick) {
+  useEffect(() => {
+    if (loadingPick || pickError) {
+      return;
+    }
+    const pick = pickService.getPick(pickDoc);
+    setPick(pick);
+  }, [pickDoc]);
+
+  if (loadingPick || !pick) {
     return <p>Loading...</p>;
   }
 
@@ -31,43 +40,10 @@ const ViewPick = (props: ViewPickHeader) => {
     return <p>Error loading pick!</p>;
   }
 
-  useEffect(() => {
-    const pick = pickService.getPick(pickDoc);
-    setPick(pick);
-  }, [pickDoc]);
-
-  const [commentCollection, loadingComments, commentError] = useCollection(
-    firebase.firestore
-      .collection(Collection.Categories)
-      .doc(props.category)
-      .collection(Collection.Picks)
-      .doc(props.id)
-      .collection(Collection.Comments)
-  );
-
-  let commentsElement: React.ReactElement;
-  if (pick.enableComments) {
-    if (loadingComments) {
-      commentsElement = <p>Loading comments...</p>;
-    }
-    if (commentError) {
-      commentsElement = <p>Error loading comments</p>;
-    }
-    let commentWidgets = commentCollection.docs.map(comment => (
-      <div key={comment.id}>
-        <p>{comment.data()}</p>
-      </div>
-    ));
-
-    commentsElement = <div>{commentWidgets}</div>;
-  } else {
-    commentsElement = <p>Comments are disabled for this pick.</p>;
-  }
-
   return (
     <div>
       <h1>{pick.name}</h1>
-      {commentsElement}
+      <PickComments pick={pick}></PickComments>
     </div>
   );
 };

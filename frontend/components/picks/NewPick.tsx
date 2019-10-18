@@ -21,7 +21,12 @@ import { useRouter } from "next/router";
 import { usePermissions } from "../../hooks/usePermissions";
 import { UserRole } from "../../models/user";
 
-const NewPick = (props: { category: string }) => {
+interface NewPickHeader {
+  category: string;
+  cancelCallback: () => any;
+}
+
+const NewPick: React.FunctionComponent<NewPickHeader> = props => {
   const [endDate, setEndDate] = useState(new Date());
   const [priceCurrency, setPriceCurrency] = useState(Currency.USD);
   const [priceValue, setPriceValue] = useState("0");
@@ -177,6 +182,10 @@ const NewPick = (props: { category: string }) => {
     router.push("/");
   }, [router]);
 
+  const cancel = useCallback(() => {
+    props.cancelCallback();
+  }, [props.cancelCallback]);
+
   const submitForm = useCallback(
     event => {
       event.preventDefault();
@@ -188,7 +197,6 @@ const NewPick = (props: { category: string }) => {
         displayPhotosError() ||
         changeEndDate(moment(endDate))
       ) {
-        console.log("A");
         return;
       }
 
@@ -287,6 +295,7 @@ const NewPick = (props: { category: string }) => {
           <KeyboardDatePicker
             margin="normal"
             required
+            minDate={new Date()}
             id="endDate"
             label="End date"
             helperText={
@@ -337,6 +346,7 @@ const NewPick = (props: { category: string }) => {
             )}
           </div>
           <div className="uploaded"></div>
+          <button onClick={cancel}>Cancel</button>
           <button>Create</button>
         </form>
       </div>

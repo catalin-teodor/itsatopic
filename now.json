@@ -10,6 +10,10 @@
   ],
   "routes": [
     {
+      "src": "/categories/([^/]+)/picks/([^/]+)",
+      "dest": "frontend/pick?category=$1&id=$2"
+    },
+    {
       "src": "/categories/([^/]+)",
       "dest": "frontend/categories?id=$1"
     },
