@@ -3,5 +3,7 @@ export interface CommentModel {
   text: string;
   createDate: Date;
   creatorId: string;
+  creatorName: string;
+  creatorPhotoId: string;
   parentCommentId?: string;
 }
