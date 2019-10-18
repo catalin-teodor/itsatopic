@@ -18,6 +18,8 @@ import MUIRichTextEditor from "mui-rte";
 import { usePick } from "../../services/pick-service";
 import { Currency } from "../../models/pick";
 import { useRouter } from "next/router";
+import { usePermissions } from "../../hooks/usePermissions";
+import { UserRole } from "../../models/user";
 
 const NewPick = (props: { category: string }) => {
   const [endDate, setEndDate] = useState(new Date());
@@ -93,6 +95,8 @@ const NewPick = (props: { category: string }) => {
 
   //#endregion
 
+  //#region Blur handlers
+
   const blurName = useCallback(() => {
     let hasError: boolean = false;
     if (name.trim().length < 3) {
@@ -136,6 +140,8 @@ const NewPick = (props: { category: string }) => {
     return hasError;
   }, [photos, setPhotosHaveError]);
 
+  //#endregion
+
   const selectProfilePicture = useCallback(
     (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
       event.preventDefault();
@@ -166,6 +172,10 @@ const NewPick = (props: { category: string }) => {
     },
     []
   );
+
+  const goHome = useCallback(() => {
+    router.push("/");
+  }, [router]);
 
   const submitForm = useCallback(
     event => {
@@ -226,6 +236,26 @@ const NewPick = (props: { category: string }) => {
       changeEndDate
     ]
   );
+
+  const [hasPermissions, loadingPermissions, errorPermissions] = usePermissions(
+    UserRole.Moderator
+  );
+  if (loadingPermissions) {
+    return <p>Loading...</p>;
+  }
+
+  if (errorPermissions) {
+    return <p>Error loading!</p>;
+  }
+
+  if (!hasPermissions) {
+    return (
+      <div>
+        <p>You do not currently have permissions to access this page.</p>
+        <button onClick={goHome}>Go home</button>
+      </div>
+    );
+  }
 
   return (
     <MuiPickersUtilsProvider utils={MomentUtils}>

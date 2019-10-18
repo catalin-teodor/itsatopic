@@ -2,7 +2,7 @@ import React, { useCallback } from "react";
 import CategoryCard from "./CategoryCard";
 import Collection from "../../Collection";
 import { useFirebase } from "../Firebase";
-import { useCategory } from "../../services/category-service";
+import { useCategory, CategoryProvider } from "../../services/category-service";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { useCollection } from "react-firebase-hooks/firestore";
 
@@ -38,7 +38,11 @@ export const CategoryList: React.FunctionComponent = () => {
     }
   });
 
-  return <div>{categoryComponents}</div>;
+  return (
+    <div>
+      <CategoryProvider>{categoryComponents}</CategoryProvider>
+    </div>
+  );
 };
 
 export default CategoryList;

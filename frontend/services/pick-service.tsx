@@ -49,9 +49,11 @@ const getPick = (pickDoc: firebase.firestore.DocumentSnapshot): PickModel => {
   const data = pickDoc.data();
 
   const endDate = data.endDate.toDate();
+  const createDate = data.createDate.toDate();
 
   const pick = { ...data } as PickModel;
   pick.endDate = endDate;
+  pick.createDate = createDate;
   return pick;
 };
 
@@ -64,6 +66,7 @@ const createPick = async (
     .doc(data.category)
     .collection(Collection.Picks)
     .doc();
+  const currentUser = firebase.auth.currentUser;
   const pickObj: PickModel = {
     name: data.name,
     description: data.description,
@@ -73,7 +76,9 @@ const createPick = async (
     enableComments: data.enableComments,
     pictures: data.pictures,
     id: pickRef.id,
-    category: data.category
+    category: data.category,
+    creatorId: currentUser.uid,
+    createDate: firebase.FieldValue.serverTimestamp() as any
   };
   await pickRef.set(pickObj);
   return pickRef.id;

@@ -4,6 +4,7 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import Firebase, { FirebaseContext } from "../Firebase";
 import { isValidEmail, isValidPassword, isValidUsername } from "./validators";
 import Collection from "../../Collection";
+import { UserRole } from "../../models/user";
 
 const Register = () => {
   const [email, setEmail] = useState("");
@@ -36,7 +37,10 @@ const Register = () => {
           .set(
             {
               username: username,
-              photoId: photoId
+              photoId: photoId,
+              role: UserRole.User,
+              id: user.uid,
+              createDate: firebase.FieldValue.serverTimestamp()
             },
             { merge: true }
           );
@@ -47,7 +51,14 @@ const Register = () => {
     if (user) {
       performSignUp();
     }
-  }, [user, firebase.firestore, photoId, router, username]);
+  }, [
+    user,
+    firebase.firestore,
+    firebase.FieldValue,
+    photoId,
+    router,
+    username
+  ]);
 
   //#region Focus handlers
   const emailFocusHandler = () => {

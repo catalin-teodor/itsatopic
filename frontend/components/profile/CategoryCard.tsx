@@ -3,9 +3,8 @@ import { Image } from "cloudinary-react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import Collection from "../../Collection";
 import { useFirebase } from "../Firebase/context";
-import { useCategory } from "../../services/category-service";
-import { useCollection } from "react-firebase-hooks/firestore";
 import Link from "next/link";
+import { useCategory } from "../../services/category-service";
 interface CategoryCardProps {
   onClick?: () => any;
   category: any;
@@ -13,61 +12,38 @@ interface CategoryCardProps {
 
 const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
   const firebase = useFirebase();
-  const [user] = useAuthState(firebase.auth);
+  const categoryService = useCategory();
 
-  /**
-   * Unsubscribes the current user from the given category.
-   *
-   * @param {Firebase} firebase
-   * @param {*} category
-   *
-   * @returns {Promise}
-   */
-  const unsubscribeFromCategory = (category: any): Promise<any> => {
-    const currentUser = firebase.auth.currentUser;
-    const updateDoc = {};
-    updateDoc[`members.${currentUser.uid}`] = firebase.FieldValue.delete();
-    return firebase.firestore
-      .collection(Collection.Categories)
-      .doc(category.id)
-      .update(updateDoc);
-  };
+  const [user, userIsLoading, userError] = useAuthState(firebase.auth);
 
-  /**
-   * Subscribes the current user to the given category.
-   *
-   * @param {Firebase} firebase
-   * @param {*} category
-   *
-   * @returns {Promise}
-   */
-  const subscribeToCategory = category => {
-    console.log("asd");
-    const currentUser = firebase.auth.currentUser;
-    const updateDoc = {};
-    updateDoc[`members.${currentUser.uid}`] = true;
-    return firebase.firestore
-      .collection(Collection.Categories)
-      .doc(category.id)
-      .update(updateDoc);
-  };
+  if (userIsLoading) {
+    return <div>Loading</div>;
+  }
 
   const toggleCategory = useCallback(
     category => {
       if (category.members && category.members[user.uid]) {
-        return unsubscribeFromCategory(props.category);
+        return categoryService.unsubscribeFromCategory(props.category);
       }
-      return subscribeToCategory(props.category);
+      return categoryService.subscribeToCategory(props.category);
     },
-    [user, unsubscribeFromCategory, subscribeToCategory]
+    [user, categoryService, props.category]
   );
 
-  const text =
-    props.category.members && props.category.members[user.uid]
-      ? "remove from favourites"
-      : "add to favourites";
+  let addToFavoritesElement: React.ReactElement;
+  if (!userError) {
+    const text =
+      props.category.members && props.category.members[user.uid]
+        ? "remove from favourites"
+        : "add to favourites";
+    addToFavoritesElement = (
+      <button onClick={() => toggleCategory(props.category)}>{text}</button>
+    );
+  } else {
+    addToFavoritesElement = <div></div>;
+  }
 
-  let categoryCardStyle = {
+  let categoryCardStyle: React.CSSProperties = {
     display: "inline-block",
     textAlign: "center" as "center",
     padding: "10px"
@@ -81,7 +57,7 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
       <Link href={"categories/" + props.category.id}>
         <p>{props.category.name}</p>
       </Link>
-      <button onClick={() => toggleCategory(props.category)}>{text}</button>
+      {addToFavoritesElement}
     </div>
   );
 });

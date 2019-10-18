@@ -14,4 +14,6 @@ export interface PickModel {
   price: number;
   pictures: string[];
   category: string;
+  creatorId: string;
+  createDate: Date;
 }
