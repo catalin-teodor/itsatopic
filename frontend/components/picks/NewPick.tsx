@@ -34,6 +34,7 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
   const [priceCurrency, setPriceCurrency] = useState(Currency.USD);
   const [priceValue, setPriceValue] = useState("0");
   const [name, setName] = useState("");
+  const [vendorId, setVendorId] = useState("");
   const [photos, setPhotos] = useState([] as string[]);
   const [commentsEnabled, enableComments] = useState(true);
   const [descriptionEditorState, setDescriptionEditorState] = useState(
@@ -45,6 +46,7 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
   const [priceHasError, setPriceHasError] = useState(false);
   const [endDateHasError, setEndDateHasError] = useState(false);
   const [photosHaveError, setPhotosHaveError] = useState(false);
+  const [vendorHasError, setVendorHasError] = useState(false);
 
   const pickService = usePick();
   const router = useRouter();
@@ -148,6 +150,15 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
     return hasError;
   }, [photos, setPhotosHaveError]);
 
+  const displayVendorError = useCallback(() => {
+    let hasError: boolean = false;
+    if (!vendorId) {
+      hasError = true;
+    }
+    setVendorHasError(hasError);
+    return hasError;
+  }, [vendorId, setVendorHasError]);
+
   //#endregion
 
   const selectProfilePicture = useCallback(
@@ -198,6 +209,7 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
         blurDescription() ||
         blurPrice() ||
         displayPhotosError() ||
+        displayVendorError() ||
         changeEndDate(moment(endDate))
       ) {
         return;
@@ -214,7 +226,8 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
           price: parseFloat(priceValue),
           enableComments: commentsEnabled,
           pictures: photos,
-          category: props.category
+          category: props.category,
+          vendorId: vendorId
         })
         .then(pickId => {
           return router.replace(
@@ -230,6 +243,8 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
       descriptionHasError,
       priceHasError,
       priceCurrency,
+      vendorHasError,
+      vendorId,
       photosHaveError,
       endDateHasError,
       name,
@@ -348,9 +363,14 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
             indexName="dev_users"
           >
             <Autocomplete
-              onSuggestionSelected={a => {
-                console.log(a);
+              onSuggestionSelected={vendor => {
+                setVendorId(vendor.id);
+                setVendorHasError(false);
               }}
+              label="Vendor"
+              placeholder="Choose a vendor"
+              error={vendorHasError}
+              helperText={vendorHasError ? "Please choose a vendor!" : ""}
             ></Autocomplete>
           </InstantSearch>
 
