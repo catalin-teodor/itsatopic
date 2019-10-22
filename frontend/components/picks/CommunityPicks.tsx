@@ -2,6 +2,8 @@ import React, { useCallback, useState } from "react";
 import NewPick from "./NewPick";
 import { PickProvider } from "../../services/pick-service";
 import PickList from "./PickList";
+import { usePermissions } from "../../hooks/usePermissions";
+import { UserRole } from "../../models/user";
 
 interface CommunityPicksProps {
   category: string;
@@ -9,6 +11,7 @@ interface CommunityPicksProps {
 
 const CommunityPicks: React.FunctionComponent<CommunityPicksProps> = props => {
   const [shouldAdd, setShouldAdd] = useState(false);
+  const [canCreatePick] = usePermissions(UserRole.Moderator);
 
   const newPick = useCallback(() => {
     setShouldAdd(true);
@@ -24,7 +27,7 @@ const CommunityPicks: React.FunctionComponent<CommunityPicksProps> = props => {
         <NewPick category={props.category} cancelCallback={cancelAddingPick} />
       ) : (
         <div>
-          <button onClick={newPick}>New pick</button>
+          {canCreatePick ? <button onClick={newPick}>New pick</button> : <></>}
           <PickList category={props.category} />
         </div>
       )}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useFirebase } from "../Firebase";
 import { useDocument } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
@@ -6,7 +6,9 @@ import { usePick } from "../../services/pick-service";
 import { PickModel } from "../../models/pick";
 import { Image } from "cloudinary-react";
 import PickComments from "./PickComments";
-import { Paper } from "@material-ui/core";
+import { Paper, TextField } from "@material-ui/core";
+import { usePermissions } from "../../hooks/usePermissions";
+import { UserRole } from "../../models/user";
 
 interface ViewPickHeader {
   category: string;
@@ -25,6 +27,26 @@ const ViewPick = (props: ViewPickHeader) => {
       .collection(Collection.Picks)
       .doc(props.id)
   );
+  const [canEdit] = usePermissions(UserRole.Moderator);
+
+  const [nameField, setNameField] = useState(pick ? pick.name : "");
+  const [endDateField, setEndDateField] = useState(
+    pick ? pick.endDate : new Date()
+  );
+
+  const [nameHasError, setNameHasError] = useState(false);
+  const [dateHasError, setDateHasError] = useState(false);
+
+  const publishPick = useCallback(() => {
+    firebase.firestore
+      .collection(Collection.Categories)
+      .doc(props.category)
+      .collection(Collection.Picks)
+      .doc(props.id)
+      .update({
+        published: !pick.published
+      });
+  }, [firebase, pick]);
 
   useEffect(() => {
     if (loadingPick || pickError) {
@@ -32,6 +54,8 @@ const ViewPick = (props: ViewPickHeader) => {
     }
     const pick = pickService.getPick(pickDoc);
     setPick(pick);
+    setNameField(pick.name);
+    setEndDateField(pick.endDate);
   }, [pickDoc]);
 
   if (loadingPick || !pick) {
@@ -54,10 +78,28 @@ const ViewPick = (props: ViewPickHeader) => {
     <div>
       <Paper style={{ padding: 10 }}>
         <h1>{pick.name}</h1>
+        <TextField
+          id="pickName"
+          label="Name"
+          value={name}
+          required
+          error={nameHasError}
+          helperText={
+            nameHasError ? "Name must be at least 3 characters long." : null
+          }
+          onChange={event => setNameField(event.target.value)}
+        ></TextField>
         <h4>End date: {pick.endDate.toDateString()}</h4>
         <h5>
           Price: {pick.price} {pick.currency}
         </h5>
+        {canEdit ? (
+          <button onClick={publishPick}>
+            {pick.published ? "Unpublish" : "Publish"}
+          </button>
+        ) : (
+          <></>
+        )}
       </Paper>
       {photoElements}
       <PickComments pick={pick}></PickComments>

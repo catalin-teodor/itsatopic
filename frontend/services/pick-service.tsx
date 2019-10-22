@@ -80,6 +80,7 @@ const createPick = async (
     category: data.category,
     creatorId: currentUser.uid,
     vendorId: data.vendorId,
+    published: false,
     createDate: firebase.FieldValue.serverTimestamp() as any
   };
   await pickRef.set(pickObj);
