@@ -1,4 +1,4 @@
-export interface UserModel {
+export interface CardModel {
   name?: string;
   number?: string;
   expireDate?: string;
