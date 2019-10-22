@@ -3,6 +3,7 @@ import { NextPage } from "next";
 import Categories from "../../components/categories/Categories";
 import Firebase, { FirebaseContext } from "../../components/Firebase";
 import Category from "../../components/categories/Category";
+import { CategoryProvider } from "../../services/category-service";
 
 interface CategoriesProps {
   id?: string;
@@ -18,7 +19,7 @@ const CategoriesPage: NextPage<CategoriesProps> = props => {
   }
   return (
     <FirebaseContext.Provider value={new Firebase()}>
-      {returnElement}
+      <CategoryProvider>{returnElement}</CategoryProvider>
     </FirebaseContext.Provider>
   );
 };

@@ -8,6 +8,16 @@ import MUIRichTextEditor from "mui-rte";
 import { EditorState } from "draft-js";
 import { CommentModel } from "../../models/comment";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
+import { usePermissions } from "../../hooks/usePermissions";
+import { UserRole } from "../../models/user";
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+  Button
+} from "@material-ui/core";
 
 interface PickCommentsHeader {
   pick: PickModel;
@@ -17,7 +27,14 @@ const PickComments: React.FunctionComponent<PickCommentsHeader> = props => {
   const firebase = useFirebase();
 
   const [editorState, setEditorState] = useState(EditorState.createEmpty());
+  const [commentToDelete, setCommentToDelete] = useState<CommentModel>(null);
+
   const [currentUser, loadingCurrentUser, errorCurrentUser] = useCurrentUser();
+  const [
+    hasEditPermissions,
+    loadingEditPermissions,
+    errorEditPermissions
+  ] = usePermissions(UserRole.Moderator);
 
   const [commentCollection, loadingComments, commentError] = useCollection(
     firebase.firestore
@@ -68,6 +85,10 @@ const PickComments: React.FunctionComponent<PickCommentsHeader> = props => {
     [props.pick, firebase.auth, firebase.FieldValue, editorState, currentUser]
   );
 
+  const deleteComment = useCallback((comment: CommentModel) => {}, []);
+  const closeDeleteCommentDialog = useCallback((shouldDelete: boolean) => {},
+  []);
+
   let commentsElement: React.ReactElement;
   if (props.pick.enableComments) {
     if (loadingComments || !commentCollection) {
@@ -96,6 +117,39 @@ const PickComments: React.FunctionComponent<PickCommentsHeader> = props => {
               value={comment.text}
               readOnly
             ></MUIRichTextEditor>
+
+            {hasEditPermissions ? (
+              <div>
+                <button onClick={() => deleteComment(comment)}>Delete</button>
+                <Dialog
+                  open={commentToDelete != null}
+                  onClose={closeDeleteCommentDialog}
+                  aria-labelledby="delete-comment-dialog-title"
+                  aria-describedby="delete-comment-dialog-description"
+                >
+                  <DialogTitle id="delete-comment-dialog-title">
+                    Delete comment
+                  </DialogTitle>
+                  <DialogContent>
+                    <DialogContentText id="delete-comment-dialog-description">
+                      Are you sure you want to delete the comment "
+                      {comment.text}" by {comment.creatorName}?
+                    </DialogContentText>
+                  </DialogContent>
+                  <DialogActions>
+                    {/* <Button onClick={closeDeleteCommentDialog} color="primary">No</Button> */}
+                    <Button
+                      onClick={() => closeDeleteCommentDialog(true)}
+                      color="primary"
+                    >
+                      Yes
+                    </Button>
+                  </DialogActions>
+                </Dialog>
+              </div>
+            ) : (
+              <div></div>
+            )}
           </div>
         );
       });
