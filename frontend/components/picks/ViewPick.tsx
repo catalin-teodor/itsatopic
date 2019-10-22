@@ -10,7 +10,11 @@ import PickComments from "./PickComments";
 import { Paper, TextField } from "@material-ui/core";
 import { usePermissions } from "../../hooks/usePermissions";
 import { UserRole } from "../../models/user";
-import { KeyboardDatePicker } from "@material-ui/pickers";
+import {
+  KeyboardDatePicker,
+  MuiPickersUtilsProvider
+} from "@material-ui/pickers";
+import MomentUtils from "@date-io/moment";
 
 interface ViewPickHeader {
   category: string;
@@ -31,6 +35,7 @@ const ViewPick = (props: ViewPickHeader) => {
   );
   const [canEdit] = usePermissions(UserRole.Moderator);
 
+  const [isEditing, setEditing] = useState(false);
   const [nameField, setNameField] = useState(pick ? pick.name : "");
   const [endDateField, setEndDateField] = useState(
     pick ? pick.endDate : new Date()
@@ -49,6 +54,43 @@ const ViewPick = (props: ViewPickHeader) => {
         published: !pick.published
       });
   }, [firebase, pick]);
+
+  const edit = useCallback(() => {
+    if (!isEditing) {
+      setEditing(true);
+      return;
+    }
+
+    if (nameField.trim().length < 3) {
+      setNameHasError(true);
+      return;
+    }
+
+    if (!endDateField) {
+      setDateHasError(true);
+      return;
+    }
+
+    firebase.firestore
+      .collection(Collection.Categories)
+      .doc(props.category)
+      .collection(Collection.Picks)
+      .doc(props.id)
+      .update({
+        name: nameField,
+        endDate: endDateField
+      });
+
+    setEditing(false);
+  }, [
+    isEditing,
+    setEditing,
+    nameField,
+    endDateField,
+    firebase,
+    setNameHasError,
+    setDateHasError
+  ]);
 
   useEffect(() => {
     if (loadingPick || pickError) {
@@ -79,40 +121,61 @@ const ViewPick = (props: ViewPickHeader) => {
   return (
     <div>
       <Paper style={{ padding: 10 }}>
-        <h1>{pick.name}</h1>
-        <TextField
-          id="pickName"
-          label="Name"
-          value={name}
-          required
-          error={nameHasError}
-          helperText={
-            nameHasError ? "Name must be at least 3 characters long." : null
-          }
-          onChange={event => setNameField(event.target.value)}
-        ></TextField>
-
-        <h4>End date: {pick.endDate.toDateString()}</h4>
-        <KeyboardDatePicker
-          margin="normal"
-          required
-          minDate={new Date()}
-          id="endDate"
-          label="End date"
-          helperText={dateHasError ? "An end date must be provided." : null}
-          value={endDateField}
-          error={dateHasError}
-          onChange={date => setEndDateField(date.toDate())}
-          format="DD/MM/YYYY"
-        ></KeyboardDatePicker>
+        {isEditing ? (
+          <TextField
+            id="pickName"
+            label="Name"
+            value={nameField}
+            required
+            error={nameHasError}
+            helperText={
+              nameHasError ? "Name must be at least 3 characters long." : null
+            }
+            onChange={event => {
+              setNameField(event.target.value);
+              setNameHasError(false);
+            }}
+          ></TextField>
+        ) : (
+          <h1>{pick.name}</h1>
+        )}
+        {isEditing ? (
+          <MuiPickersUtilsProvider utils={MomentUtils}>
+            <KeyboardDatePicker
+              margin="normal"
+              required
+              minDate={new Date()}
+              id="endDate"
+              label="End date"
+              helperText={dateHasError ? "An end date must be provided." : null}
+              value={endDateField}
+              error={dateHasError}
+              onChange={date => {
+                setEndDateField(date.toDate());
+                setDateHasError(false);
+              }}
+              format="DD/MM/YYYY"
+            ></KeyboardDatePicker>
+          </MuiPickersUtilsProvider>
+        ) : (
+          <h4>End date: {pick.endDate.toDateString()}</h4>
+        )}
 
         <h5>
           Price: {pick.price} {pick.currency}
         </h5>
         {canEdit ? (
-          <button onClick={publishPick}>
-            {pick.published ? "Unpublish" : "Publish"}
-          </button>
+          <div>
+            <button onClick={publishPick}>
+              {pick.published ? "Unpublish" : "Publish"}
+            </button>
+            <button onClick={edit}>{isEditing ? "Save" : "Edit"}</button>
+            {isEditing ? (
+              <button onClick={() => setEditing(false)}>Cancel</button>
+            ) : (
+              <></>
+            )}
+          </div>
         ) : (
           <></>
         )}
