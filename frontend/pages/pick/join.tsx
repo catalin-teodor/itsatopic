@@ -10,7 +10,6 @@ interface JoinPageProps {
 }
 
 const JoinPage: NextPage<JoinPageProps> = props => {
-  console.log("asd");
   return (
     <PickProvider>
       <UserProvider>

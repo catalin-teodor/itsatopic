@@ -9,7 +9,6 @@ interface PickPageProps {
 }
 
 const PickPage: NextPage<PickPageProps> = props => {
-  console.log("sal");
   return (
     <PickProvider>
       <ViewPick category={props.category} id={props.id} />
