@@ -15,11 +15,14 @@ import {
 } from "@material-ui/core";
 import { EditorState } from "draft-js";
 import MUIRichTextEditor from "mui-rte";
+import { InstantSearch } from "react-instantsearch-dom";
 import { usePick } from "../../services/pick-service";
 import { Currency } from "../../models/pick";
 import { useRouter } from "next/router";
 import { usePermissions } from "../../hooks/usePermissions";
 import { UserRole } from "../../models/user";
+import algoliasearch from "algoliasearch/lite";
+import Autocomplete from "../Autocomplete";
 
 interface NewPickHeader {
   category: string;
@@ -336,6 +339,20 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
               }
             ></FormControlLabel>
           </FormGroup>
+
+          <InstantSearch
+            searchClient={algoliasearch(
+              process.env.algoliaAppId,
+              process.env.algoliaApiKey
+            )}
+            indexName="dev_users"
+          >
+            <Autocomplete
+              onSuggestionSelected={a => {
+                console.log(a);
+              }}
+            ></Autocomplete>
+          </InstantSearch>
 
           <button onClick={selectProfilePicture}>Select photos</button>
           <div>

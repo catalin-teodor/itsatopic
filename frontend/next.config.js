@@ -6,6 +6,8 @@ module.exports = {
     firebaseConfig: isProd
       ? process.env.prodFirebaseConfig
       : process.env.devFirebaseConfig,
+    algoliaAppId: process.env.algoliaAppId,
+    algoliaApiKey: process.env.algoliaApiKey,
     cloudinaryCloudName: process.env.cloudinaryCloudName
   }
 };

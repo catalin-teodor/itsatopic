@@ -4,6 +4,7 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import { useFirebase } from "../Firebase/context";
 import Link from "next/link";
 import { useCategory } from "../../services/category-service";
+import { useRouter } from "next/router";
 interface CategoryCardProps {
   onClick?: () => any;
   category: any;
@@ -11,13 +12,10 @@ interface CategoryCardProps {
 
 const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
   const firebase = useFirebase();
+  const router = useRouter();
   const categoryService = useCategory();
 
   const [user, userIsLoading, userError] = useAuthState(firebase.auth);
-
-  if (userIsLoading) {
-    return <div>Loading</div>;
-  }
 
   const toggleCategory = useCallback(
     category => {
@@ -28,6 +26,15 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
     },
     [user, categoryService, props.category]
   );
+
+  if (userIsLoading) {
+    return <div>Loading</div>;
+  }
+
+  if (!user) {
+    router.replace("/login");
+    return <div>Loading...</div>;
+  }
 
   let addToFavoritesElement: React.ReactElement;
   if (!userError) {
