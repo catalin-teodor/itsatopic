@@ -53,23 +53,21 @@ const ViewPick = (props: ViewPickHeader) => {
 
   return (
     <div>
-<<<<<<< HEAD
-      <h1>{pick.name}</h1>
-      <Link
-        href={"/categories/" + props.category + "/picks/" + props.id + "/join"}
-      >
-        <p>Join this pick!</p>
-      </Link>
-=======
       <Paper style={{ padding: 10 }}>
         <h1>{pick.name}</h1>
+        <Link
+          href={
+            "/categories/" + props.category + "/picks/" + props.id + "/join"
+          }
+        >
+          <p>Join this pick!</p>
+        </Link>
         <h4>End date: {pick.endDate.toDateString()}</h4>
         <h5>
           Price: {pick.price} {pick.currency}
         </h5>
       </Paper>
       {photoElements}
->>>>>>> 7553117777448e1ba71f268f11d271972d2b45a4
       <PickComments pick={pick}></PickComments>
     </div>
   );
