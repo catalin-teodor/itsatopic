@@ -22,6 +22,7 @@
     "eslint-config-prettier": "^6.3.0",
     "eslint-plugin-jsdoc": "^15.9.5",
     "eslint-plugin-react": "^7.15.0",
-    "eslint-plugin-react-hooks": "^2.1.1"
+    "eslint-plugin-react-hooks": "^2.1.1",
+    "typescript": "^3.6.4"
   }
 }

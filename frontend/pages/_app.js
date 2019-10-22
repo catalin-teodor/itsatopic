@@ -2,6 +2,7 @@ import React from "react";
 import App from "next/app";
 import { CloudinaryContext } from "cloudinary-react";
 
+import Firebase, { FirebaseContext } from "../components/Firebase";
 class MyApp extends App {
   // Only uncomment this method if you have blocking data requirements for
   // every single page in your application. This disables the ability to
@@ -18,9 +19,11 @@ class MyApp extends App {
   render() {
     const { Component, pageProps } = this.props;
     return (
-      <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
-        <Component {...pageProps} />
-      </CloudinaryContext>
+      <FirebaseContext.Provider value={new Firebase()}>
+        <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
+          <Component {...pageProps} />
+        </CloudinaryContext>
+      </FirebaseContext.Provider>
     );
   }
 }

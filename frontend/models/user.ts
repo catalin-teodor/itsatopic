@@ -7,6 +7,7 @@ export enum UserRole {
 }
 
 export interface UserModel {
+  id?: string;
   photoId?: string;
   username?: string;
   role?: UserRole;

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useFirebase } from "../Firebase";
 import { useDocument } from "react-firebase-hooks/firestore";
+import Link from "next/link";
 import Collection from "../../Collection";
 import { usePick } from "../../services/pick-service";
 import { PickModel } from "../../models/pick";
@@ -43,6 +44,11 @@ const ViewPick = (props: ViewPickHeader) => {
   return (
     <div>
       <h1>{pick.name}</h1>
+      <Link
+        href={"/categories/" + props.category + "/picks/" + props.id + "/join"}
+      >
+        <p>Join this pick!</p>
+      </Link>
       <PickComments pick={pick}></PickComments>
     </div>
   );
