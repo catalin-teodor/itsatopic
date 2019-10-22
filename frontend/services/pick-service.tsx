@@ -43,6 +43,7 @@ interface CreatePickHeader {
   enableComments: boolean;
   pictures: string[];
   description: string;
+  vendorId: string;
 }
 
 const getPick = (pickDoc: firebase.firestore.DocumentSnapshot): PickModel => {
@@ -78,6 +79,7 @@ const createPick = async (
     id: pickRef.id,
     category: data.category,
     creatorId: currentUser.uid,
+    vendorId: data.vendorId,
     createDate: firebase.FieldValue.serverTimestamp() as any
   };
   await pickRef.set(pickObj);

@@ -1,30 +1,40 @@
 import React, { useState, useCallback } from "react";
 import { connectAutoComplete } from "react-instantsearch-dom";
-import ChipInput from "material-ui-chip-input";
 import match from "autosuggest-highlight/match";
 import parse from "autosuggest-highlight/parse";
 import Paper from "@material-ui/core/Paper";
 import MenuItem from "@material-ui/core/MenuItem";
 import Autosuggest from "react-autosuggest";
+import { TextField, makeStyles, createStyles, Theme } from "@material-ui/core";
 
 interface AutocompleteHeader {
   hits;
   currentRefinement;
   refine;
-  onSuggestionSelected;
+  onSuggestionSelected: (any) => any;
+  error: boolean;
+  helperText: string;
+  label: string;
+  placeholder: string;
+  classes?: any;
 }
 
 function renderInput(inputProps) {
-  const { value, onChange, chips, ref, ...other } = inputProps;
+  const { classes, ref, inputRef = () => {}, ...other } = inputProps;
 
   return (
-    <ChipInput
-      clearInputValueOnChange
-      onUpdateInput={onChange}
-      value={chips}
-      inputRef={ref}
+    <TextField
+      InputProps={{
+        inputRef: node => {
+          ref(node);
+          inputRef(node);
+        },
+        classes: {
+          input: classes.input
+        }
+      }}
       {...other}
-    />
+    ></TextField>
   );
 }
 
@@ -33,11 +43,7 @@ function renderSuggestion(suggestion, { query, isHighlighted }) {
   const parts = parse(suggestion.username, matches);
 
   return (
-    <MenuItem
-      selected={isHighlighted}
-      component="div"
-      onMouseDown={e => e.preventDefault()} // prevent the click causing the input to be blurred
-    >
+    <MenuItem selected={isHighlighted} component="div">
       <div>
         {parts.map((part, index) => {
           return part.highlight ? (
@@ -67,98 +73,87 @@ function getSuggestionValue(suggestion) {
   return suggestion.username;
 }
 
+const useStyles = makeStyles((theme: Theme) =>
+  createStyles({
+    root: {
+      height: 250,
+      flexGrow: 1
+    },
+    container: {
+      position: "relative"
+    },
+    suggestionsContainerOpen: {
+      position: "absolute",
+      zIndex: 1,
+      marginTop: theme.spacing(1),
+      left: 0,
+      right: 0
+    },
+    suggestion: {
+      display: "block"
+    },
+    suggestionsList: {
+      margin: 0,
+      padding: 0,
+      listStyleType: "none"
+    },
+    divider: {
+      height: theme.spacing(2)
+    }
+  })
+);
+
 const ReactAutosuggestRemote: React.FunctionComponent<
   AutocompleteHeader
 > = props => {
   const [input, setInput] = useState("");
-  const [value, setValue] = useState([]);
+  const classes = useStyles(props);
 
-  const handleSuggestionsFetchRequested = ({ value }) => {
-    props.refine(value);
+  const handleSuggestionsFetchRequested = f => {
+    props.refine(f.value);
   };
 
   const handleSuggestionsClearRequested = () => {
-    props.refine(value);
+    props.refine();
   };
 
-  const handletextFieldInputChange = (event, { newValue }) => {
-    setInput(newValue);
-  };
-
-  const handleAddChip = chip => {
-    setValue([...value, chip]);
-  };
-
-  const handleDeleteChip = (chip, index) => {
-    const temp = value;
-    temp.splice(index, 1);
-    setValue(temp);
-  };
-
-  const containerStyle: React.CSSProperties = {
-    flexGrow: 1,
-    position: "relative"
-  };
-
-  const suggestionContainerOpenStyle: React.CSSProperties = {
-    position: "absolute",
-    // marginTop: theme.spacing.unit,
-    // marginBottom: theme.spacing.unit * 3,
-    left: 0,
-    right: 0,
-    zIndex: 1
-  };
-
-  const suggestion: React.CSSProperties = {
-    display: "block"
-  };
-  const suggestionsList: React.CSSProperties = {
-    margin: 0,
-    padding: 0,
-    listStyleType: "none"
-  };
-  const textField: React.CSSProperties = {
-    width: "100%"
-  };
-
-  const filterSuggestions = useCallback(
-    hits => {
-      return hits.filter(hit => !value.includes(hit.username));
+  const handleChange = useCallback(
+    input => {
+      setInput(input.target.value || "");
     },
-    [props.hits]
+    [input, setInput]
   );
 
   return (
     <div>
       <Autosuggest
         theme={{
-          container: containerStyle,
-          suggestionsContainerOpen: suggestionContainerOpenStyle,
-          suggestionsList: suggestionsList,
-          suggestion: suggestion
+          container: classes.container,
+          suggestionsContainerOpen: classes.suggestionsContainerOpen,
+          suggestionsList: classes.suggestionsList,
+          suggestion: classes.suggestion
         }}
         renderInputComponent={renderInput}
-        suggestions={filterSuggestions(props.hits)}
+        suggestions={props.hits}
         onSuggestionsFetchRequested={handleSuggestionsFetchRequested}
         onSuggestionsClearRequested={handleSuggestionsClearRequested}
         renderSuggestionsContainer={renderSuggestionsContainer}
         getSuggestionValue={getSuggestionValue}
         renderSuggestion={renderSuggestion}
         onSuggestionSelected={(e, { suggestionValue, suggestion }) => {
-          // TODO: Send suggestion object forward
-          console.log(suggestion);
-          handleAddChip(suggestionValue);
-          e.preventDefault();
+          setInput(suggestionValue);
+          props.onSuggestionSelected(suggestion);
         }}
         focusInputOnSuggestionClick
         inputProps={
           {
-            // classes: props.classes,
-            chips: value,
-            onChange: handletextFieldInputChange,
+            classes,
+            label: props.label,
+            placeholder: props.placeholder,
+            onChange: handleChange,
             value: input,
-            onAdd: chip => handleAddChip(chip),
-            onDelete: (chip, index) => handleDeleteChip(chip, index)
+            error: props.error,
+            helperText: props.helperText
           } as any
         }
       />
