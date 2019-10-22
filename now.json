@@ -50,16 +50,16 @@
     "devFirebaseConfig": "@devfirebaseconfig",
     "prodFirebaseConfig": "@prodfirebaseconfig",
     "cloudinaryCloudName": "@cloudinarycloudname",
-    "algoliaappid": "@algoliappid",
-    "algoliaapikey": "@algoliapikey"
+    "algoliaAppId": "@algoliaappid",
+    "algoliaApiKey": "@algoliaapikey"
   },
   "build": {
     "env": {
       "devFirebaseConfig": "@devfirebaseconfig",
       "prodFirebaseConfig": "@prodfirebaseconfig",
       "cloudinaryCloudName": "@cloudinarycloudname",
-      "algoliaappid": "@algoliappid",
-      "algoliaapikey": "@algoliapikey"
+      "algoliaAppId": "@algoliaappid",
+      "algoliaApiKey": "@algoliaapikey"
     }
   }
 }
