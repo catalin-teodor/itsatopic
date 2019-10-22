@@ -9,6 +9,7 @@ import PickComments from "./PickComments";
 import { Paper, TextField } from "@material-ui/core";
 import { usePermissions } from "../../hooks/usePermissions";
 import { UserRole } from "../../models/user";
+import { KeyboardDatePicker } from "@material-ui/pickers";
 
 interface ViewPickHeader {
   category: string;
@@ -89,7 +90,21 @@ const ViewPick = (props: ViewPickHeader) => {
           }
           onChange={event => setNameField(event.target.value)}
         ></TextField>
+
         <h4>End date: {pick.endDate.toDateString()}</h4>
+        <KeyboardDatePicker
+          margin="normal"
+          required
+          minDate={new Date()}
+          id="endDate"
+          label="End date"
+          helperText={dateHasError ? "An end date must be provided." : null}
+          value={endDateField}
+          error={dateHasError}
+          onChange={date => setEndDateField(date.toDate())}
+          format="DD/MM/YYYY"
+        ></KeyboardDatePicker>
+
         <h5>
           Price: {pick.price} {pick.currency}
         </h5>
