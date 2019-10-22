@@ -21,7 +21,7 @@ const Categories = () => {
   }
 
   const categoryWidgets = snapshot.docs.map(category => (
-    <CategoryCard category={category.data()}></CategoryCard>
+    <CategoryCard key={category.id} category={category.data()}></CategoryCard>
   ));
 
   return (

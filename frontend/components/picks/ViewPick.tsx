@@ -4,7 +4,9 @@ import { useDocument } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
 import { usePick } from "../../services/pick-service";
 import { PickModel } from "../../models/pick";
+import { Image } from "cloudinary-react";
 import PickComments from "./PickComments";
+import { Paper } from "@material-ui/core";
 
 interface ViewPickHeader {
   category: string;
@@ -40,9 +42,24 @@ const ViewPick = (props: ViewPickHeader) => {
     return <p>Error loading pick!</p>;
   }
 
+  const photoElements = pick.pictures ? (
+    pick.pictures.map(pictureId => (
+      <Image key={pictureId} publicId={pictureId} height="256"></Image>
+    ))
+  ) : (
+    <div></div>
+  );
+
   return (
     <div>
-      <h1>{pick.name}</h1>
+      <Paper style={{ padding: 10 }}>
+        <h1>{pick.name}</h1>
+        <h4>End date: {pick.endDate.toDateString()}</h4>
+        <h5>
+          Price: {pick.price} {pick.currency}
+        </h5>
+      </Paper>
+      {photoElements}
       <PickComments pick={pick}></PickComments>
     </div>
   );

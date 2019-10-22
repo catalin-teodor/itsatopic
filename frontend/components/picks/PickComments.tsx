@@ -29,12 +29,8 @@ const PickComments: React.FunctionComponent<PickCommentsHeader> = props => {
   const [editorState, setEditorState] = useState(EditorState.createEmpty());
   const [commentToDelete, setCommentToDelete] = useState<CommentModel>(null);
 
-  const [currentUser, loadingCurrentUser, errorCurrentUser] = useCurrentUser();
-  const [
-    hasEditPermissions,
-    loadingEditPermissions,
-    errorEditPermissions
-  ] = usePermissions(UserRole.Moderator);
+  const [currentUser] = useCurrentUser();
+  const [hasEditPermissions] = usePermissions(UserRole.Moderator);
 
   const [commentCollection, loadingComments, commentError] = useCollection(
     firebase.firestore
@@ -85,9 +81,29 @@ const PickComments: React.FunctionComponent<PickCommentsHeader> = props => {
     [props.pick, firebase.auth, firebase.FieldValue, editorState, currentUser]
   );
 
-  const deleteComment = useCallback((comment: CommentModel) => {}, []);
-  const closeDeleteCommentDialog = useCallback((shouldDelete: boolean) => {},
-  []);
+  const deleteComment = useCallback(
+    (comment: CommentModel) => {
+      setCommentToDelete(comment);
+    },
+    [commentToDelete, setCommentToDelete]
+  );
+  const closeDeleteCommentDialog = useCallback(
+    (shouldDelete: boolean) => {
+      if (shouldDelete) {
+        firebase.firestore
+          .collection(Collection.Categories)
+          .doc(props.pick.category)
+          .collection(Collection.Picks)
+          .doc(props.pick.id)
+          .collection(Collection.Comments)
+          .doc(commentToDelete.id)
+          .delete();
+      }
+
+      setCommentToDelete(null);
+    },
+    [commentToDelete, setCommentToDelete]
+  );
 
   let commentsElement: React.ReactElement;
   if (props.pick.enableComments) {
@@ -104,8 +120,8 @@ const PickComments: React.FunctionComponent<PickCommentsHeader> = props => {
               {comment.creatorPhotoId ? (
                 <Image
                   publicId={comment.creatorPhotoId}
-                  height="128"
-                  width="128"
+                  height="24"
+                  width="24"
                 ></Image>
               ) : (
                 <div></div>
@@ -132,15 +148,21 @@ const PickComments: React.FunctionComponent<PickCommentsHeader> = props => {
                   </DialogTitle>
                   <DialogContent>
                     <DialogContentText id="delete-comment-dialog-description">
-                      Are you sure you want to delete the comment "
-                      {comment.text}" by {comment.creatorName}?
+                      Are you sure you want to delete the comment by{" "}
+                      {comment.creatorName}?
                     </DialogContentText>
                   </DialogContent>
                   <DialogActions>
-                    {/* <Button onClick={closeDeleteCommentDialog} color="primary">No</Button> */}
+                    <Button
+                      onClick={() => closeDeleteCommentDialog(false)}
+                      color="primary"
+                    >
+                      No
+                    </Button>
                     <Button
                       onClick={() => closeDeleteCommentDialog(true)}
                       color="primary"
+                      autoFocus
                     >
                       Yes
                     </Button>
@@ -157,13 +179,17 @@ const PickComments: React.FunctionComponent<PickCommentsHeader> = props => {
       commentsElement = (
         <div>
           {[
-            <MUIRichTextEditor
-              key="commentEditor"
-              label="Write a comment"
-              onChange={changeEditorState}
-              onSave={saveComment}
-              inlineToolbar={true}
-            ></MUIRichTextEditor>,
+            currentUser ? (
+              <MUIRichTextEditor
+                key="commentEditor"
+                label="Write a comment"
+                onChange={changeEditorState}
+                onSave={saveComment}
+                inlineToolbar={true}
+              ></MUIRichTextEditor>
+            ) : (
+              <p>The current user could not be retrieved.</p>
+            ),
             ...commentWidgets
           ]}
         </div>
