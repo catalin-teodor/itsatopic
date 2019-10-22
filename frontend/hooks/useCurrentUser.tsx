@@ -1,4 +1,5 @@
 import React from "react";
+import { useState } from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { useFirebase } from "../components/Firebase";
 import { useDocument } from "react-firebase-hooks/firestore/";
@@ -8,7 +9,9 @@ import { UserModel } from "../models/user";
 export const useCurrentUser = (): [UserModel, boolean, any] => {
   const firebase = useFirebase();
   const [user, loading, error] = useAuthState(firebase.auth);
+
   if (loading) {
+    const [userDoc, userLoading, userError] = useDocument(null);
     return [null, true, null];
   }
   if (error) {
@@ -19,7 +22,7 @@ export const useCurrentUser = (): [UserModel, boolean, any] => {
     firebase.firestore.collection(Collection.Users).doc(user.uid)
   );
 
-  if (userLoading) {
+  if (userLoading || !userDoc) {
     return [null, true, null];
   }
   if (userError) {

@@ -56,6 +56,7 @@ const SetUsername = () => {
         .doc(user.uid)
         .set(
           {
+            id: user.uid,
             username: username,
             photoId: imageId
           },

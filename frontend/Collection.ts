@@ -6,7 +6,9 @@ export enum Collection {
   Users = "users",
   Categories = "categories",
   Picks = "picks",
-  Comments = "comments"
+  Comments = "comments",
+  Adresses = "adresses",
+  Cards = "card"
 }
 
 export default Collection;
