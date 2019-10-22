@@ -1,4 +1,4 @@
-export interface UserModel {
+export interface AdressModel {
   country?: string;
   locality?: string;
   region?: string;
