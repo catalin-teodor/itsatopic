@@ -10,7 +10,10 @@ interface PickListitemHeader {
 const PickListitem: React.FunctionComponent<PickListitemHeader> = props => {
   return (
     <Link href={`/categories/${props.category}/picks/${props.pick.id}`}>
-      <h3>{props.pick.name}</h3>
+      <li>
+        <strong>{props.pick.name}</strong>
+        <span>{props.pick.published ? "" : " - Unpublished"}</span>
+      </li>
     </Link>
   );
 };

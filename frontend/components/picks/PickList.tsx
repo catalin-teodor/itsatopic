@@ -4,6 +4,8 @@ import { usePick } from "../../services/pick-service";
 import { useCollection } from "react-firebase-hooks/firestore/";
 import Collection from "../../Collection";
 import PickListitem from "./PickListitem";
+import { usePermissions } from "../../hooks/usePermissions";
+import { UserRole } from "../../models/user";
 
 interface PickListHeader {
   category: string;
@@ -12,12 +14,18 @@ interface PickListHeader {
 const PickList: React.FunctionComponent<PickListHeader> = props => {
   const firebase = useFirebase();
   const pickProvider = usePick();
-  const [picks, loadingPicks, errorPicks] = useCollection(
-    firebase.firestore
-      .collection(Collection.Categories)
-      .doc(props.category)
-      .collection(Collection.Picks)
-  );
+
+  const [hasModeratorPermissions] = usePermissions(UserRole.Moderator);
+
+  let firestoreRef: firebase.firestore.Query = firebase.firestore
+    .collection(Collection.Categories)
+    .doc(props.category)
+    .collection(Collection.Picks);
+
+  if (!hasModeratorPermissions) {
+    firestoreRef = firestoreRef.where("published", "==", true);
+  }
+  const [picks, loadingPicks, errorPicks] = useCollection(firestoreRef);
 
   if (loadingPicks) {
     return <p>Loading...</p>;

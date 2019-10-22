@@ -17,4 +17,5 @@ export interface PickModel {
   creatorId: string;
   createDate: Date;
   vendorId: string;
+  published: boolean;
 }
