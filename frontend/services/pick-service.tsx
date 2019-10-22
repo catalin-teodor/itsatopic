@@ -49,6 +49,10 @@ interface CreatePickHeader {
 const getPick = (pickDoc: firebase.firestore.DocumentSnapshot): PickModel => {
   const data = pickDoc.data();
 
+  if (!data) {
+    return null;
+  }
+
   const endDate = data.endDate.toDate();
   const createDate = data.createDate.toDate();
 

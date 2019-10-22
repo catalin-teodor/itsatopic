@@ -7,7 +7,16 @@ import { usePick } from "../../services/pick-service";
 import { PickModel } from "../../models/pick";
 import { Image } from "cloudinary-react";
 import PickComments from "./PickComments";
-import { Paper, TextField } from "@material-ui/core";
+import {
+  Paper,
+  TextField,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+  Button
+} from "@material-ui/core";
 import { usePermissions } from "../../hooks/usePermissions";
 import { UserRole } from "../../models/user";
 import {
@@ -15,6 +24,7 @@ import {
   MuiPickersUtilsProvider
 } from "@material-ui/pickers";
 import MomentUtils from "@date-io/moment";
+import { useRouter } from "next/router";
 
 interface ViewPickHeader {
   category: string;
@@ -24,6 +34,7 @@ interface ViewPickHeader {
 const ViewPick = (props: ViewPickHeader) => {
   const firebase = useFirebase();
   const pickService = usePick();
+  const router = useRouter();
 
   const [pick, setPick] = useState<PickModel>(null);
   const [pickDoc, loadingPick, pickError] = useDocument(
@@ -36,6 +47,7 @@ const ViewPick = (props: ViewPickHeader) => {
   const [canEdit] = usePermissions(UserRole.Moderator);
 
   const [isEditing, setEditing] = useState(false);
+  const [isShowingDelete, showDelete] = useState(false);
   const [nameField, setNameField] = useState(pick ? pick.name : "");
   const [endDateField, setEndDateField] = useState(
     pick ? pick.endDate : new Date()
@@ -92,11 +104,25 @@ const ViewPick = (props: ViewPickHeader) => {
     setDateHasError
   ]);
 
+  const deletePick = useCallback(() => {
+    firebase.firestore
+      .collection(Collection.Categories)
+      .doc(props.category)
+      .collection(Collection.Picks)
+      .doc(props.id)
+      .delete();
+    router.replace(`/categories/${props.category}`);
+  }, [props.id, firebase, router]);
+
   useEffect(() => {
-    if (loadingPick || pickError) {
+    if (loadingPick || pickError || !pickDoc) {
       return;
     }
     const pick = pickService.getPick(pickDoc);
+    if (!pick) {
+      return;
+    }
+
     setPick(pick);
     setNameField(pick.name);
     setEndDateField(pick.endDate);
@@ -169,12 +195,39 @@ const ViewPick = (props: ViewPickHeader) => {
             <button onClick={publishPick}>
               {pick.published ? "Unpublish" : "Publish"}
             </button>
+
             <button onClick={edit}>{isEditing ? "Save" : "Edit"}</button>
             {isEditing ? (
               <button onClick={() => setEditing(false)}>Cancel</button>
             ) : (
               <></>
             )}
+
+            <button onClick={() => showDelete(true)}>Delete</button>
+            <Dialog
+              open={isShowingDelete}
+              onClose={() => showDelete(false)}
+              aria-labelledby="delete-pick-dialog-title"
+              aria-describedby="delete-pick-dialog-description"
+            >
+              <DialogTitle id="delete-pick-dialog-title">
+                Delete pick
+              </DialogTitle>
+              <DialogContent>
+                <DialogContentText id="delete-pick-dialog-description">
+                  Are you sure you want to delete this pick? This operation
+                  cannot be undone!
+                </DialogContentText>
+              </DialogContent>
+              <DialogActions>
+                <Button onClick={() => showDelete(false)} color="primary">
+                  No
+                </Button>
+                <Button onClick={() => deletePick()} color="primary" autoFocus>
+                  Yes
+                </Button>
+              </DialogActions>
+            </Dialog>
           </div>
         ) : (
           <></>
