@@ -10,10 +10,6 @@
   ],
   "routes": [
     {
-      "src": "/categories/([^/]+)/picks/([^/]+)/join",
-      "dest": "/frontend/pick/join?category=$1&id=$2"
-    },
-    {
       "src": "/categories/([^/]+)/picks/([^/]+)",
       "dest": "frontend/pick?category=$1&id=$2"
     },
@@ -51,7 +47,11 @@
     "prodFirebaseConfig": "@prodfirebaseconfig",
     "cloudinaryCloudName": "@cloudinarycloudname",
     "algoliaAppId": "@algoliaappid",
-    "algoliaApiKey": "@algoliaapikey"
+    "algoliaApiKey": "@algoliaapikey",
+    "devBraintreeUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/generatePaymenmtKey",
+    "prodBraintreeUrl": "",
+    "devJoinPickUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/joinPick",
+    "prodJoinPickUrl": ""
   },
   "build": {
     "env": {
@@ -59,7 +59,11 @@
       "prodFirebaseConfig": "@prodfirebaseconfig",
       "cloudinaryCloudName": "@cloudinarycloudname",
       "algoliaAppId": "@algoliaappid",
-      "algoliaApiKey": "@algoliaapikey"
+      "algoliaApiKey": "@algoliaapikey",
+      "devBraintreeUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/generatePaymenmtKey",
+      "prodBraintreeUrl": "",
+      "devJoinPickUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/joinPick",
+      "prodJoinPickUrl": ""
     }
   }
 }

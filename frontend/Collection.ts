@@ -8,7 +8,10 @@ export enum Collection {
   Picks = "picks",
   Comments = "comments",
   Adresses = "adresses",
-  Cards = "card"
+  Cards = "card",
+  Addresses = "addresses",
+  Joined = "joined",
+  UserPrivate = "user_private"
 }
 
 export default Collection;

@@ -6,6 +6,12 @@ module.exports = {
     firebaseConfig: isProd
       ? process.env.prodFirebaseConfig
       : process.env.devFirebaseConfig,
+    braintreeUrl: isProd
+      ? process.env.prodBraintreeUrl
+      : process.env.devBraintreeUrl,
+    joinPickUrl: isProd
+      ? process.env.prodJoinPickUrl
+      : process.env.devJoinPickUrl,
     algoliaAppId: process.env.algoliaAppId,
     algoliaApiKey: process.env.algoliaApiKey,
     cloudinaryCloudName: process.env.cloudinaryCloudName
