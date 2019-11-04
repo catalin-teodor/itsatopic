@@ -36,6 +36,10 @@
     {
       "src": "/setUsername",
       "dest": "frontend/setUsername.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "frontend/$1"
     }
   ],
   "env": {
