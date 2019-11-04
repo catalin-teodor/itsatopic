@@ -2,7 +2,12 @@ import React, { useState, useContext, useEffect } from "react";
 import { useRouter } from "next/router";
 import { useAuthState } from "react-firebase-hooks/auth";
 import Firebase, { FirebaseContext } from "../Firebase";
-import { isValidEmail, isValidPassword, isValidUsername } from "./validators";
+import {
+  isValidEmail,
+  isValidPassword,
+  isValidUsername,
+  isValidName
+} from "./validators";
 import Collection from "../../Collection";
 import { UserRole } from "../../models/user";
 
@@ -10,11 +15,15 @@ const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [photoId, setPhotoId] = useState("");
 
   const [emailHasBeenFocused, didFocusEmail] = useState(false);
   const [passwordHasBeenFocused, didFocusPassword] = useState(false);
   const [usernameHasBeenFocused, didFocusUsername] = useState(false);
+  const [firstNameHasBeenFocused, didFocusFirstname] = useState(false);
+  const [lastNameHasBeenFocused, didFocusLastname] = useState(false);
 
   const router = useRouter();
 
@@ -31,19 +40,28 @@ const Register = () => {
      */
     const performSignUp = async () => {
       if (username) {
-        await firebase.firestore
-          .collection(Collection.Users)
-          .doc(user.uid)
-          .set(
-            {
-              username: username,
-              photoId: photoId,
-              role: UserRole.User,
-              id: user.uid,
-              createDate: firebase.FieldValue.serverTimestamp()
-            },
-            { merge: true }
-          );
+        const batch = firebase.firestore.batch();
+        batch.set(
+          firebase.firestore.collection(Collection.Users).doc(user.uid),
+          {
+            username: username,
+            photoId: photoId,
+            role: UserRole.User,
+            id: user.uid,
+            createDate: firebase.FieldValue.serverTimestamp()
+          },
+          { merge: true }
+        );
+        batch.set(
+          firebase.firestore.collection(Collection.UserPrivate).doc(user.uid),
+          {
+            email,
+            firstName,
+            lastName
+          },
+          { merge: true }
+        );
+        await batch.commit();
       }
       router.replace("/");
     };
@@ -57,7 +75,10 @@ const Register = () => {
     firebase.FieldValue,
     photoId,
     router,
-    username
+    username,
+    firstName,
+    lastName,
+    email
   ]);
 
   //#region Focus handlers
@@ -71,6 +92,14 @@ const Register = () => {
 
   const usernameFocusHandler = () => {
     didFocusUsername(true);
+  };
+
+  const lastNameFocusHandler = () => {
+    didFocusLastname(true);
+  };
+
+  const firstNameFocusHandler = () => {
+    didFocusFirstname(true);
   };
   //#endregion
 
@@ -199,6 +228,30 @@ const Register = () => {
           onBlur={passwordFocusHandler}
           placeholder="Password"
           onChange={event => setPassword(event.target.value)}
+        ></input>
+        <label htmlFor="firstName">First name</label>
+        <input
+          type="text"
+          id="firstName"
+          className={
+            !firstNameHasBeenFocused || isValidName(firstName) ? "" : "error"
+          }
+          onBlur={firstNameFocusHandler}
+          placeholder="First Name"
+          value={firstName}
+          onChange={event => setFirstName(event.target.value)}
+        ></input>
+        <label htmlFor="lastName">Last name</label>
+        <input
+          type="text"
+          id="lastName"
+          className={
+            !lastNameHasBeenFocused || isValidName(lastName) ? "" : "error"
+          }
+          onBlur={lastNameFocusHandler}
+          placeholder="Last Name"
+          value={lastName}
+          onChange={event => setLastName(event.target.value)}
         ></input>
         <button type="submit">Register</button>
       </form>

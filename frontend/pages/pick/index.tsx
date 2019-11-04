@@ -2,6 +2,8 @@ import React from "react";
 import { NextPage } from "next";
 import ViewPick from "../../components/picks/ViewPick";
 import { PickProvider } from "../../services/pick-service";
+import { UserProvider } from "../../services/user-service";
+import { BraintreeProvider } from "../../services/braintree-service";
 
 interface PickPageProps {
   category: string;
@@ -11,7 +13,11 @@ interface PickPageProps {
 const PickPage: NextPage<PickPageProps> = props => {
   return (
     <PickProvider>
-      <ViewPick category={props.category} id={props.id} />
+      <UserProvider>
+        <BraintreeProvider>
+          <ViewPick category={props.category} id={props.id} />
+        </BraintreeProvider>
+      </UserProvider>
     </PickProvider>
   );
 };

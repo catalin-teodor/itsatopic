@@ -14,9 +14,16 @@ const isValidPassword = password => {
   return password.length > 7;
 };
 
+const isValidName = name => {
+  if (!name) {
+    return false;
+  }
+  return name.length >= 2;
+};
+
 const isValidUsername = username => {
   // TODO: Filter out obsecene words
   return username.length > 3 && !username.includes(" ");
 };
 
-export { isValidEmail, isValidPassword, isValidUsername };
+export { isValidEmail, isValidPassword, isValidUsername, isValidName };

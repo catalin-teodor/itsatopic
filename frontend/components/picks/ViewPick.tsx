@@ -25,6 +25,7 @@ import {
 } from "@material-ui/pickers";
 import MomentUtils from "@date-io/moment";
 import { useRouter } from "next/router";
+import JoinPick from "./JoinPick";
 
 interface ViewPickHeader {
   category: string;
@@ -232,13 +233,7 @@ const ViewPick = (props: ViewPickHeader) => {
         ) : (
           <></>
         )}
-        <Link
-          href={
-            "/categories/" + props.category + "/picks/" + props.id + "/join"
-          }
-        >
-          <p>Join this pick!</p>
-        </Link>
+        <JoinPick category={props.category} id={props.id}></JoinPick>
       </Paper>
       {photoElements}
       <PickComments pick={pick}></PickComments>

@@ -18,4 +18,5 @@ export interface PickModel {
   createDate: Date;
   vendorId: string;
   published: boolean;
+  joined: { [userId: string]: any };
 }
