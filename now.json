@@ -10,34 +10,6 @@
   ],
   "routes": [
     {
-      "src": "/categories/([^/]+)/picks/([^/]+)",
-      "dest": "frontend/pick?category=$1&id=$2"
-    },
-    {
-      "src": "/categories/([^/]+)",
-      "dest": "frontend/categories?id=$1"
-    },
-    {
-      "src": "/login",
-      "dest": "frontend/login.html"
-    },
-    {
-      "src": "/forgotPassword",
-      "dest": "frontend/forgotPassword.html"
-    },
-    {
-      "src": "/profile",
-      "dest": "frontend/profile.html"
-    },
-    {
-      "src": "/register",
-      "dest": "frontend/register.html"
-    },
-    {
-      "src": "/setUsername",
-      "dest": "frontend/setUsername.html"
-    },
-    {
       "src": "/(.*)",
       "dest": "frontend/$1"
     }

@@ -4,6 +4,9 @@ import Head from "next/head";
 import CssBaseline from "@material-ui/core/CssBaseline";
 import { CloudinaryContext } from "cloudinary-react";
 import Firebase, { FirebaseContext } from "../components/Firebase";
+import Header from "../components/misc/Header";
+import theme from "../utils/theme";
+import { ThemeProvider } from "@material-ui/core/styles";
 class MyApp extends App {
   // Only uncomment this method if you have blocking data requirements for
   // every single page in your application. This disables the ability to
@@ -29,14 +32,17 @@ class MyApp extends App {
     const { Component, pageProps } = this.props;
     return (
       <FirebaseContext.Provider value={new Firebase()}>
-        <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
-          <Head>
-            <title>It&apos;s a Topic</title>
-          </Head>
+        <ThemeProvider theme={theme}>
+          <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
+            <Head>
+              <title>It&apos;s a Topic</title>
+            </Head>
 
-          <CssBaseline />
-          <Component {...pageProps} />
-        </CloudinaryContext>
+            <CssBaseline />
+            <Header></Header>
+            <Component {...pageProps} />
+          </CloudinaryContext>
+        </ThemeProvider>
       </FirebaseContext.Provider>
     );
   }

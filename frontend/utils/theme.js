@@ -6,6 +6,9 @@ const theme = createMuiTheme({
   palette: {
     primary: {
       main: "#818181"
+    },
+    facebook: {
+      main: "#aaa"
     }
   },
   shape: {

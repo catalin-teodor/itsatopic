@@ -2,14 +2,8 @@ import React from "react";
 import Link from "next/link";
 import Firebase, { FirebaseContext } from "../components/Firebase";
 import Header from "../components/misc/Header";
-
 import theme from "../utils/theme";
-
-import {
-  createMuiTheme,
-  makeStyles,
-  ThemeProvider
-} from "@material-ui/core/styles";
+import { makeStyles } from "@material-ui/core/styles";
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -30,11 +24,7 @@ const Home = () => {
     <div>
       <FirebaseContext.Consumer>
         {firebase => {
-          return (
-            <div className={classes.root}>
-              <Header></Header>
-            </div>
-          );
+          return <div className={classes.root}></div>;
         }}
       </FirebaseContext.Consumer>
     </div>
@@ -43,9 +33,7 @@ const Home = () => {
 
 const ProvidedHome = () => (
   <FirebaseContext.Provider value={new Firebase()}>
-    <ThemeProvider theme={theme}>
-      <Home />
-    </ThemeProvider>
+    <Home />
   </FirebaseContext.Provider>
 );
 

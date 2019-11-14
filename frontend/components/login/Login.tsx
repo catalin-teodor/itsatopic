@@ -5,6 +5,48 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { isValidEmail, isValidPassword } from "./validators";
 import Collection from "../../Collection";
+import Avatar from "@material-ui/core/Avatar";
+import Button from "@material-ui/core/Button";
+import CssBaseline from "@material-ui/core/CssBaseline";
+import TextField from "@material-ui/core/TextField";
+import FormControlLabel from "@material-ui/core/FormControlLabel";
+import Checkbox from "@material-ui/core/Checkbox";
+import MaterialLink from "@material-ui/core/Link";
+import Grid from "@material-ui/core/Grid";
+import Box from "@material-ui/core/Box";
+import LockOutlinedIcon from "@material-ui/icons/LockOutlined";
+import Typography from "@material-ui/core/Typography";
+import { makeStyles } from "@material-ui/core/styles";
+import Container from "@material-ui/core/Container";
+import { linkSync } from "fs";
+
+const useStyles = makeStyles(theme => ({
+  // "@global": {
+  //   body: {
+  //     backgroundColor: theme.palette.common.white
+  //   }
+  // },
+  paper: {
+    marginTop: theme.spacing(8),
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center"
+  },
+  avatar: {
+    margin: theme.spacing(1),
+    backgroundColor: theme.palette.secondary.main
+  },
+  form: {
+    width: "100%", // Fix IE 11 issue.
+    marginTop: theme.spacing(1)
+  },
+  submit: {
+    margin: theme.spacing(3, 0, 2)
+  },
+  social: {
+    marginTop: theme.spacing(1)
+  }
+}));
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -14,6 +56,7 @@ const Login = () => {
   const [passwordHasBeenFocused, didFocusPassword] = useState(false);
 
   const router = useRouter();
+  const classes = useStyles({});
 
   /**
    * @type {Firebase}
@@ -168,46 +211,101 @@ const Login = () => {
   };
 
   return (
-    <div>
-      <style jsx>
-        {`
-          .error {
-            border-style: solid;
-            border-color: red;
-          }
-        `}
-      </style>
+    <Container component="main" maxWidth="xs">
+      <div className={classes.paper}>
+        <Avatar className={classes.avatar}>
+          <LockOutlinedIcon />
+        </Avatar>
+        <Typography component="h1" variant="h5">
+          Sign in
+        </Typography>
+        <form className={classes.form} onSubmit={performLogin} noValidate>
+          <TextField
+            variant="outlined"
+            margin="normal"
+            required
+            fullWidth
+            id="email"
+            label="Email Address"
+            name="email"
+            autoComplete="email"
+            onBlur={emailFocusHandler}
+            error={!isValidEmail(email)}
+            onChange={event => setEmail(event.target.value)}
+            autoFocus
+          />
+          <TextField
+            variant="outlined"
+            margin="normal"
+            required
+            fullWidth
+            name="password"
+            label="Password"
+            type="password"
+            id="password"
+            autoComplete="current-password"
+            onBlur={passwordFocusHandler}
+            error={!isValidPassword(password)}
+            onChange={event => setPassword(event.target.value)}
+          />
+          <FormControlLabel
+            control={<Checkbox value="remember" color="primary" />}
+            label="Remember me"
+          />
+          <Button
+            type="submit"
+            fullWidth
+            color="primary"
+            variant="contained"
+            className={classes.submit}
+          >
+            Sign In
+          </Button>
 
-      <form onSubmit={performLogin}>
-        <label htmlFor="email">Email address</label>
-        <input
-          type="text"
-          id="email"
-          onBlur={emailFocusHandler}
-          className={!emailHasBeenFocused || isValidEmail(email) ? "" : "error"}
-          placeholder="Email address"
-          onChange={event => setEmail(event.target.value)}
-        />
-        <label htmlFor="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          onBlur={passwordFocusHandler}
-          className={
-            !passwordHasBeenFocused || isValidPassword(password) ? "" : "error"
-          }
-          placeholder="Password"
-          onChange={event => setPassword(event.target.value)}
-        />
-        <Link href="/forgotPassword" prefetch={false}>
-          <a>Forgot password?</a>
-        </Link>
-        <button onClick={loginWithFacebook}>Sign in with Facebook</button>
-        <button onClick={loginWithTwitter}>Sign in with Twitter</button>
-        <button onClick={loginWithGoogle}>Sign in with Google</button>
-        <button type="submit">Sign in</button>
-      </form>
-    </div>
+          <Button
+            fullWidth
+            variant="contained"
+            color="primary"
+            className={classes.social}
+            onClick={loginWithFacebook}
+          >
+            Sign in with Facebook
+          </Button>
+
+          <Button
+            fullWidth
+            variant="contained"
+            color="primary"
+            className={classes.social}
+            onClick={loginWithTwitter}
+          >
+            Sign in with Twitter
+          </Button>
+
+          <Button
+            fullWidth
+            variant="contained"
+            color="primary"
+            className={classes.social}
+            onClick={loginWithGoogle}
+          >
+            Sign in with Google
+          </Button>
+          <Grid container className={classes.social}>
+            <Grid item xs>
+              <MaterialLink href="/forgotPassword" variant="body2">
+                Forgot password?
+              </MaterialLink>
+            </Grid>
+            <Grid item>
+              <MaterialLink href="/register" variant="body2">
+                {"Don't have an account? Sign Up"}
+              </MaterialLink>
+            </Grid>
+          </Grid>
+        </form>
+      </div>
+    </Container>
   );
 };
 

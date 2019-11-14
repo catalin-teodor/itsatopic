@@ -42,6 +42,7 @@ const Header = () => {
             <Grid item xs={5}>
               <Button
                 color="primary"
+                l
                 className={classes.button}
                 startIcon={<HomeIcon />}
               >
@@ -71,17 +72,19 @@ const Header = () => {
               <SearchInput></SearchInput>
             </Grid>
             <Grid item xs={2}>
-              <Avatar className={classes.avatar}>
-                {currentUser ? (
+              {currentUser !== null && currentUser !== undefined ? (
+                <Avatar className={classes.avatar}>
                   <Image
                     publicId={currentUser.photoId}
                     width="40"
                     height="40"
                   />
-                ) : (
-                  ""
-                )}
-              </Avatar>
+                </Avatar>
+              ) : (
+                <Button color="primary" className={classes.button}>
+                  Login
+                </Button>
+              )}
             </Grid>
           </Grid>
         </Toolbar>
