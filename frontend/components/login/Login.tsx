@@ -45,6 +45,28 @@ const useStyles = makeStyles(theme => ({
   },
   social: {
     marginTop: theme.spacing(1)
+  },
+
+  facebook: {
+    marginTop: theme.spacing(1),
+    backgroundColor: "#4267B2",
+    "&:hover": {
+      background: "#3B5DA0"
+    }
+  },
+  twitter: {
+    marginTop: theme.spacing(1),
+    backgroundColor: "#1DA1F2",
+    "&:hover": {
+      background: "#006DBF"
+    }
+  },
+  google: {
+    marginTop: theme.spacing(1),
+    backgroundColor: "#CB4023",
+    "&:hover": {
+      background: "#9e301a"
+    }
   }
 }));
 
@@ -266,7 +288,7 @@ const Login = () => {
             fullWidth
             variant="contained"
             color="primary"
-            className={classes.social}
+            className={classes.facebook}
             onClick={loginWithFacebook}
           >
             Sign in with Facebook
@@ -276,7 +298,7 @@ const Login = () => {
             fullWidth
             variant="contained"
             color="primary"
-            className={classes.social}
+            className={classes.twitter}
             onClick={loginWithTwitter}
           >
             Sign in with Twitter
@@ -286,7 +308,7 @@ const Login = () => {
             fullWidth
             variant="contained"
             color="primary"
-            className={classes.social}
+            className={classes.google}
             onClick={loginWithGoogle}
           >
             Sign in with Google

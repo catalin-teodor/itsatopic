@@ -5,10 +5,10 @@ import red from "@material-ui/core/colors/red";
 const theme = createMuiTheme({
   palette: {
     primary: {
-      main: "#818181"
+      main: "#f2652a"
     },
-    facebook: {
-      main: "#aaa"
+    secondary: {
+      main: "#818181"
     }
   },
   shape: {

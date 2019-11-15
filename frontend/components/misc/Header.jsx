@@ -42,7 +42,6 @@ const Header = () => {
             <Grid item xs={5}>
               <Button
                 color="primary"
-                l
                 className={classes.button}
                 startIcon={<HomeIcon />}
               >
@@ -64,9 +63,7 @@ const Header = () => {
               </Button>
             </Grid>
             <Grid item xs={2}>
-              <Typography variant="h6" align="center" className={classes.title}>
-                IT'S A TOPIC
-              </Typography>
+              <Image publicId={"topic_2_q4ehqt"} />
             </Grid>
             <Grid item xs={3}>
               <SearchInput></SearchInput>
