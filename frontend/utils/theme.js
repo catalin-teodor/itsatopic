@@ -13,6 +13,12 @@ const theme = createMuiTheme({
   },
   shape: {
     borderRadius: 8
+  },
+  typography: {
+    fontFamily: "Raleway",
+    h1: {
+      fontSize: 40
+    }
   }
 });
 

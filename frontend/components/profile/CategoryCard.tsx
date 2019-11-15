@@ -5,6 +5,25 @@ import { useFirebase } from "../Firebase/context";
 import Link from "next/link";
 import { useCategory } from "../../services/category-service";
 import { useRouter } from "next/router";
+import { makeStyles } from "@material-ui/core/styles";
+import Card from "@material-ui/core/Card";
+import CardContent from "@material-ui/core/CardContent";
+import CardMedia from "@material-ui/core/CardMedia";
+import Button from "@material-ui/core/Button";
+import Typography from "@material-ui/core/Typography";
+import CardActionArea from "@material-ui/core/CardActionArea";
+import CardActions from "@material-ui/core/CardActions";
+
+const useStyles = makeStyles(theme => ({
+  card: {
+    display: "inline-block",
+    width: "100%"
+  },
+  media: {
+    height: 200
+  }
+}));
+
 interface CategoryCardProps {
   onClick?: () => any;
   category: any;
@@ -14,7 +33,7 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
   const firebase = useFirebase();
   const router = useRouter();
   const categoryService = useCategory();
-
+  const classes = useStyles({});
   const [user, userIsLoading, userError] = useAuthState(firebase.auth);
 
   const toggleCategory = useCallback(
@@ -43,7 +62,9 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
         ? "remove from favourites"
         : "add to favourites";
     addToFavoritesElement = (
-      <button onClick={() => toggleCategory(props.category)}>{text}</button>
+      <Button color="primary" onClick={() => toggleCategory(props.category)}>
+        {text}
+      </Button>
     );
   } else {
     addToFavoritesElement = <div></div>;
@@ -56,15 +77,26 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
   };
 
   return (
-    <div className="category-card" style={categoryCardStyle}>
+    <Card className={classes.card}>
       <Link href={"categories/" + props.category.id}>
-        <Image publicId={props.category.coverId} width="240" height="190" />
+        <CardActionArea>
+          <CardMedia className={classes.media}>
+            <Image
+              publicId={props.category.coverId}
+              width="450"
+              height="200"
+              crop="fill"
+            />
+          </CardMedia>
+          <CardContent>
+            <Typography gutterBottom variant="h5" component="h2">
+              {props.category.name}
+            </Typography>
+          </CardContent>
+        </CardActionArea>
       </Link>
-      <Link href={"categories/" + props.category.id}>
-        <p>{props.category.name}</p>
-      </Link>
-      {addToFavoritesElement}
-    </div>
+      <CardActions>{addToFavoritesElement}</CardActions>
+    </Card>
   );
 });
 CategoryCard.displayName = "Category Card";

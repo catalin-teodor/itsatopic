@@ -5,6 +5,8 @@ import { useFirebase } from "../Firebase";
 import { useCategory, CategoryProvider } from "../../services/category-service";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { useCollection } from "react-firebase-hooks/firestore";
+import Container from "@material-ui/core/Container";
+import Typography from "@material-ui/core/Typography";
 
 export const CategoryList: React.FunctionComponent = () => {
   const firebase = useFirebase();
@@ -39,9 +41,9 @@ export const CategoryList: React.FunctionComponent = () => {
   });
 
   return (
-    <div>
+    <Container>
       <CategoryProvider>{categoryComponents}</CategoryProvider>
-    </div>
+    </Container>
   );
 };
 

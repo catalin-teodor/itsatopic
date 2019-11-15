@@ -12,6 +12,7 @@ import SearchInput from "../misc/SearchInput";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import Avatar from "@material-ui/core/Avatar";
 import { Image } from "cloudinary-react";
+import Link from "next/link";
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -40,20 +41,24 @@ const Header = () => {
         <Toolbar>
           <Grid container spacing={3} alignItems="center">
             <Grid item xs={5}>
-              <Button
-                color="primary"
-                className={classes.button}
-                startIcon={<HomeIcon />}
-              >
-                Home
-              </Button>
-              <Button
-                color="primary"
-                className={classes.button}
-                startIcon={<ExploreIcon />}
-              >
-                Categories
-              </Button>
+              <Link href="/">
+                <Button
+                  color="primary"
+                  className={classes.button}
+                  startIcon={<HomeIcon />}
+                >
+                  Home
+                </Button>
+              </Link>
+              <Link href="/categories">
+                <Button
+                  color="primary"
+                  className={classes.button}
+                  startIcon={<ExploreIcon />}
+                >
+                  Categories
+                </Button>
+              </Link>
               <Button
                 color="primary"
                 className={classes.button}
