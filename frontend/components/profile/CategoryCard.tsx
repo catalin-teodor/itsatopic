@@ -13,6 +13,7 @@ import Button from "@material-ui/core/Button";
 import Typography from "@material-ui/core/Typography";
 import CardActionArea from "@material-ui/core/CardActionArea";
 import CardActions from "@material-ui/core/CardActions";
+import Grid from "@material-ui/core/Grid";
 
 const useStyles = makeStyles(theme => ({
   card: {
@@ -21,6 +22,15 @@ const useStyles = makeStyles(theme => ({
   },
   media: {
     height: 200
+  },
+  favorites: {
+    position: "relative"
+  },
+  alignRight: {
+    textAlign: "right"
+  },
+  content: {
+    height: 60
   }
 }));
 
@@ -62,7 +72,11 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
         ? "remove from favourites"
         : "add to favourites";
     addToFavoritesElement = (
-      <Button color="primary" onClick={() => toggleCategory(props.category)}>
+      <Button
+        color="primary"
+        className={classes.favorites}
+        onClick={() => toggleCategory(props.category)}
+      >
         {text}
       </Button>
     );
@@ -88,17 +102,24 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
               crop="fill"
             />
           </CardMedia>
-          <CardContent>
+        </CardActionArea>
+      </Link>
+      <CardContent>
+        <Grid sm container alignItems="flex-start">
+          <Grid item xs={6} className={classes.content}>
             <Typography gutterBottom variant="h5" component="h2">
               {props.category.name}
             </Typography>
             <Typography variant="body2" color="textSecondary" component="p">
               {props.category.tagLine}
             </Typography>
-          </CardContent>
-        </CardActionArea>
-      </Link>
-      <CardActions>{addToFavoritesElement}</CardActions>
+          </Grid>
+
+          <Grid item xs={6} className={classes.alignRight}>
+            {addToFavoritesElement}
+          </Grid>
+        </Grid>
+      </CardContent>
     </Card>
   );
 });

@@ -23,6 +23,14 @@ const useStyles = makeStyles(theme => ({
   },
   title: {
     flexGrow: 1
+  },
+  menuButton: {
+    color: theme.palette.secondary.main,
+    marginRight: theme.spacing(2),
+    "&:hover": {
+      background: "#fff",
+      color: theme.palette.primary.main
+    }
   }
   // avatar: {
   //   margin: theme.spacing(0.1)
@@ -42,28 +50,19 @@ const Header = () => {
           <Grid container spacing={3} alignItems="center">
             <Grid item xs={5}>
               <Link href="/">
-                <Button
-                  color="primary"
-                  className={classes.button}
-                  startIcon={<HomeIcon />}
-                >
+                <Button className={classes.menuButton} startIcon={<HomeIcon />}>
                   Home
                 </Button>
               </Link>
               <Link href="/categories">
                 <Button
-                  color="primary"
-                  className={classes.button}
+                  className={classes.menuButton}
                   startIcon={<ExploreIcon />}
                 >
                   Categories
                 </Button>
               </Link>
-              <Button
-                color="primary"
-                className={classes.button}
-                startIcon={<HomeIcon />}
-              >
+              <Button className={classes.menuButton} startIcon={<HomeIcon />}>
                 Picks
               </Button>
             </Grid>
@@ -83,7 +82,12 @@ const Header = () => {
                   />
                 </Avatar>
               ) : (
-                <Button color="primary" className={classes.button}>
+                <Button
+                  color="primary"
+                  variant="contained"
+                  className={classes.button}
+                  elevation={0}
+                >
                   Login
                 </Button>
               )}
