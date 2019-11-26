@@ -1,7 +1,7 @@
 import React from "react";
 import App from "next/app";
 import { CloudinaryContext } from "cloudinary-react";
-
+import Search from "../components/search";
 import Firebase, { FirebaseContext } from "../components/Firebase";
 class MyApp extends App {
   // Only uncomment this method if you have blocking data requirements for
@@ -21,6 +21,7 @@ class MyApp extends App {
     return (
       <FirebaseContext.Provider value={new Firebase()}>
         <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
+          <Search />
           <Component {...pageProps} />
         </CloudinaryContext>
       </FirebaseContext.Provider>
