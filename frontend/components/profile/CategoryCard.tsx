@@ -2,35 +2,51 @@ import React, { useCallback } from "react";
 import { Image } from "cloudinary-react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { useFirebase } from "../Firebase/context";
-import Link from "next/link";
 import { useCategory } from "../../services/category-service";
 import { useRouter } from "next/router";
 import { makeStyles } from "@material-ui/core/styles";
-import Card from "@material-ui/core/Card";
-import CardContent from "@material-ui/core/CardContent";
-import CardMedia from "@material-ui/core/CardMedia";
-import Button from "@material-ui/core/Button";
 import Typography from "@material-ui/core/Typography";
-import CardActionArea from "@material-ui/core/CardActionArea";
-import CardActions from "@material-ui/core/CardActions";
-import Grid from "@material-ui/core/Grid";
+import { Paper, Icon } from "@material-ui/core";
 
 const useStyles = makeStyles(theme => ({
-  card: {
-    display: "inline-block",
-    width: "100%"
+  titleText: {
+    color: "#333333",
+    position: "absolute",
+    left: 10,
+    right: 10,
+    top: 5
   },
-  media: {
-    height: 200
-  },
-  favorites: {
+  wrapper: {
     position: "relative"
   },
-  alignRight: {
-    textAlign: "right"
+  paper: {
+    paddingTop: 40
   },
-  content: {
-    height: 60
+  overlay: {
+    position: "absolute",
+    left: 0,
+    bottom: 0,
+    top: 0,
+    right: 0
+  },
+  checkIcon: {
+    position: "absolute",
+    margin: "auto",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    top: 0,
+    display: "none",
+    color: "white"
+  },
+  checkedOverlay: {
+    backgroundColor: "rgba(0, 0, 0, 0.3)"
+  },
+  checkedTitleText: {
+    color: "white"
+  },
+  checkedCheckIcon: {
+    display: "block"
   }
 }));
 
@@ -46,15 +62,13 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
   const classes = useStyles({});
   const [user, userIsLoading, userError] = useAuthState(firebase.auth);
 
-  const toggleCategory = useCallback(
-    category => {
-      if (category.members && category.members[user.uid]) {
-        return categoryService.unsubscribeFromCategory(props.category);
-      }
-      return categoryService.subscribeToCategory(props.category);
-    },
-    [user, categoryService, props.category]
-  );
+  const toggleCategory = useCallback(() => {
+    const category = props.category;
+    if (category.members && category.members[user.uid]) {
+      return categoryService.unsubscribeFromCategory(props.category);
+    }
+    return categoryService.subscribeToCategory(props.category);
+  }, [user, categoryService, props.category]);
 
   if (userIsLoading) {
     return <div>Loading</div>;
@@ -65,62 +79,34 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
     return <div>Loading...</div>;
   }
 
-  let addToFavoritesElement: React.ReactElement;
+  let isFavorite = false;
   if (!userError) {
-    const text =
-      props.category.members && props.category.members[user.uid]
-        ? "remove from favourites"
-        : "add to favourites";
-    addToFavoritesElement = (
-      <Button
-        color="primary"
-        className={classes.favorites}
-        onClick={() => toggleCategory(props.category)}
-      >
-        {text}
-      </Button>
-    );
-  } else {
-    addToFavoritesElement = <div></div>;
+    isFavorite = props.category.members && props.category.members[user.uid];
   }
 
-  let categoryCardStyle: React.CSSProperties = {
-    display: "inline-block",
-    textAlign: "center" as "center",
-    padding: "10px"
-  };
+  let overlayClass = classes.overlay;
+  let textClass = classes.titleText;
+  let checkClass = classes.checkIcon;
+
+  if (isFavorite) {
+    overlayClass += ` ${classes.checkedOverlay}`;
+    textClass += ` ${classes.checkedTitleText}`;
+    checkClass += ` ${classes.checkedCheckIcon}`;
+  }
 
   return (
-    <Card className={classes.card}>
-      <Link href={"categories/" + props.category.id}>
-        <CardActionArea>
-          <CardMedia className={classes.media}>
-            <Image
-              publicId={props.category.coverId}
-              width="450"
-              height="200"
-              crop="fill"
-            />
-          </CardMedia>
-        </CardActionArea>
-      </Link>
-      <CardContent>
-        <Grid sm container alignItems="flex-start">
-          <Grid item xs={6} className={classes.content}>
-            <Typography gutterBottom variant="h5" component="h2">
-              {props.category.name}
-            </Typography>
-            <Typography variant="body2" color="textSecondary" component="p">
-              {props.category.tagLine}
-            </Typography>
-          </Grid>
-
-          <Grid item xs={6} className={classes.alignRight}>
-            {addToFavoritesElement}
-          </Grid>
-        </Grid>
-      </CardContent>
-    </Card>
+    <div className={classes.wrapper} onClick={toggleCategory}>
+      <Paper elevation={4} square className={classes.paper}>
+        <Image publicId={props.category.photoId} width="250" height="250" />
+      </Paper>
+      <div className={overlayClass}></div>
+      <Typography color="primary" className={textClass} variant="subtitle1">
+        {props.category.name}
+      </Typography>
+      <Icon color="primary" fontSize="large" className={checkClass}>
+        check
+      </Icon>
+    </div>
   );
 });
 CategoryCard.displayName = "Category Card";

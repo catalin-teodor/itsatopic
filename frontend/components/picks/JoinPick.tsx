@@ -16,6 +16,7 @@ import {
   DialogActions,
   Button
 } from "@material-ui/core";
+import ItsaTopicButton from "../misc/ItsaTopicButton";
 interface JoinPickHeader {
   category: string;
   id: string;
@@ -98,9 +99,11 @@ const JoinPick = (props: JoinPickHeader) => {
   return (
     <div>
       {currentUserIsInPick ? (
-        <Button onClick={leavePick}>Leave this pick</Button>
+        <ItsaTopicButton onClick={leavePick}>Leave this pick</ItsaTopicButton>
       ) : (
-        <Button onClick={() => setDialogOpen(true)}>Join this pick!</Button>
+        <ItsaTopicButton onClick={() => setDialogOpen(true)}>
+          Join this pick!
+        </ItsaTopicButton>
       )}
       <Dialog
         open={dialogOpen}
@@ -123,9 +126,13 @@ const JoinPick = (props: JoinPickHeader) => {
           <PayPick setInstance={setBraintreeInstance} />
         </DialogContent>
         <DialogActions>
-          <Button autoFocus disabled={!braintreeInstance} onClick={joinPick}>
+          <ItsaTopicButton
+            autoFocus
+            disabled={!braintreeInstance}
+            onClick={joinPick}
+          >
             Join
-          </Button>
+          </ItsaTopicButton>
         </DialogActions>
       </Dialog>
     </div>

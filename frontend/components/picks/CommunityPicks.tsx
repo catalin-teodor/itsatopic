@@ -1,36 +1,28 @@
-import React, { useCallback, useState } from "react";
+import React from "react";
 import NewPick from "./NewPick";
 import { PickProvider } from "../../services/pick-service";
 import PickList from "./PickList";
-import { usePermissions } from "../../hooks/usePermissions";
-import { UserRole } from "../../models/user";
+import { makeStyles } from "@material-ui/core";
 
 interface CommunityPicksProps {
   category: string;
 }
 
+const useStyles = makeStyles(theme => ({
+  newPickButton: {
+    margin: theme.spacing(2)
+  }
+}));
+
 const CommunityPicks: React.FunctionComponent<CommunityPicksProps> = props => {
-  const [shouldAdd, setShouldAdd] = useState(false);
-  const [canCreatePick] = usePermissions(UserRole.Moderator);
-
-  const newPick = useCallback(() => {
-    setShouldAdd(true);
-  }, [setShouldAdd]);
-
-  const cancelAddingPick = useCallback(() => {
-    setShouldAdd(false);
-  }, [setShouldAdd]);
+  const classes = useStyles({});
 
   return (
     <PickProvider>
-      {shouldAdd ? (
-        <NewPick category={props.category} cancelCallback={cancelAddingPick} />
-      ) : (
-        <div>
-          {canCreatePick ? <button onClick={newPick}>New pick</button> : <></>}
-          <PickList category={props.category} />
-        </div>
-      )}
+      <div className={classes.newPickButton}>
+        <NewPick category={props.category} />
+      </div>
+      <PickList category={props.category} />
     </PickProvider>
   );
 };

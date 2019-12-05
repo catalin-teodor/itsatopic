@@ -8,6 +8,7 @@ import Container from "@material-ui/core/Container";
 import Typography from "@material-ui/core/Typography";
 import Grid from "@material-ui/core/Grid";
 import { makeStyles } from "@material-ui/core/styles";
+import ItsaTopicButton from "../misc/ItsaTopicButton";
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -19,6 +20,21 @@ const useStyles = makeStyles(theme => ({
   },
   control: {
     padding: theme.spacing(2)
+  },
+  headerContainer: {
+    marginTop: 10,
+    marginBottom: 10
+  },
+  headerCenter: {
+    textAlign: "center"
+  },
+  continueButton: {
+    display: "flex",
+    marginTop: 10
+  },
+  continueButtonContent: {
+    marginLeft: "auto",
+    marginRight: "auto"
   }
 }));
 
@@ -39,16 +55,39 @@ const Categories = () => {
   }
 
   const categoryWidgets = snapshot.docs.map(category => (
-    <Grid item md={4} sm={6} xs={12}>
-      <CategoryCard key={category.id} category={category.data()}></CategoryCard>
+    <Grid item key={category.id}>
+      <CategoryCard category={category.data()}></CategoryCard>
     </Grid>
   ));
 
   return (
     <Container>
-      <Grid container className={classes.root} spacing={2}>
+      <Grid container className={classes.root} spacing={5} justify="center">
         <Grid item xs={12}>
-          <Typography variant="h1">Choose your community</Typography>
+          <Container maxWidth="xs" className={classes.headerContainer}>
+            <Typography
+              className={classes.headerCenter}
+              variant="subtitle1"
+              component="h1"
+            >
+              What are you into?
+            </Typography>
+            <Typography
+              className={classes.headerCenter}
+              variant="h6"
+              component="h2"
+            >
+              Select a few topics that interest you and we&apos;ll build you a
+              custom feed.
+            </Typography>
+            <div className={classes.continueButton}>
+              <Link href="/">
+                <div className={classes.continueButtonContent}>
+                  <ItsaTopicButton>Continue</ItsaTopicButton>
+                </div>
+              </Link>
+            </div>
+          </Container>
         </Grid>
         {categoryWidgets}
       </Grid>

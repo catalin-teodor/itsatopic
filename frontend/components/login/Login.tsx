@@ -282,7 +282,11 @@ const Login = () => {
             className={classes.submit}
           >
             Sign In
-          </Button>register
+          </Button>
+          <Button
+            fullWidth
+            variant="contained"
+            color="primary"
             className={classes.facebook}
             onClick={loginWithFacebook}
           >

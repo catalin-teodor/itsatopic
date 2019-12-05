@@ -6,4 +6,6 @@ export interface CommentModel {
   creatorName: string;
   creatorPhotoId: string;
   parentCommentId?: string;
+  category: string;
+  topicId: string;
 }

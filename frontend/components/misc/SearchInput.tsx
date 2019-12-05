@@ -2,12 +2,13 @@ import React from "react";
 import { fade, makeStyles } from "@material-ui/core/styles";
 import InputBase from "@material-ui/core/InputBase";
 import SearchIcon from "@material-ui/icons/Search";
+import { connectSearchBox } from "react-instantsearch-dom";
 
 const useStyles = makeStyles(theme => ({
   search: {
     position: "relative",
     display: "inline-block",
-    borderRadius: theme.shape.borderRadius,
+    borderRadius: 40,
     backgroundColor: fade(theme.palette.common.black, 0.1),
     "&:hover": {
       backgroundColor: fade(theme.palette.common.black, 0.15)
@@ -44,8 +45,8 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-export default function SearchInput() {
-  const classes = useStyles();
+const SearchInput = ({ currentRefinement, refine }) => {
+  const classes = useStyles({});
 
   return (
     <div className={classes.search}>
@@ -54,6 +55,8 @@ export default function SearchInput() {
       </div>
       <InputBase
         placeholder="Search…"
+        value={currentRefinement}
+        onChange={event => refine(event.target.value)}
         classes={{
           root: classes.inputRoot,
           input: classes.inputInput
@@ -62,4 +65,6 @@ export default function SearchInput() {
       />
     </div>
   );
-}
+};
+
+export default connectSearchBox(SearchInput);

@@ -11,7 +11,13 @@ import {
   MenuItem,
   FormGroup,
   FormControlLabel,
-  Checkbox
+  Checkbox,
+  Button,
+  DialogActions,
+  DialogContent,
+  Dialog,
+  DialogTitle,
+  Typography
 } from "@material-ui/core";
 import { EditorState } from "draft-js";
 import MUIRichTextEditor from "mui-rte";
@@ -23,20 +29,21 @@ import { usePermissions } from "../../hooks/usePermissions";
 import { UserRole } from "../../models/user";
 import algoliasearch from "algoliasearch/lite";
 import Autocomplete from "../Autocomplete";
+import ItsaTopicButton from "../misc/ItsaTopicButton";
 
 interface NewPickHeader {
   category: string;
-  cancelCallback: () => any;
 }
 
 const NewPick: React.FunctionComponent<NewPickHeader> = props => {
   const [endDate, setEndDate] = useState(new Date());
   const [priceCurrency, setPriceCurrency] = useState(Currency.USD);
   const [priceValue, setPriceValue] = useState("0");
+  const [minimumNumberValue, setMinimumNumberValue] = useState("0");
   const [name, setName] = useState("");
   const [vendorId, setVendorId] = useState("");
   const [photos, setPhotos] = useState([] as string[]);
-  const [commentsEnabled, enableComments] = useState(true);
+  const [showPick, setShowPick] = useState(false);
   const [descriptionEditorState, setDescriptionEditorState] = useState(
     EditorState.createEmpty()
   );
@@ -47,6 +54,7 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
   const [endDateHasError, setEndDateHasError] = useState(false);
   const [photosHaveError, setPhotosHaveError] = useState(false);
   const [vendorHasError, setVendorHasError] = useState(false);
+  const [minimumNumberHasError, setMinimumNumberHasError] = useState(false);
 
   const pickService = usePick();
   const router = useRouter();
@@ -96,11 +104,11 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
     [setPriceValue]
   );
 
-  const setCommentsEnabled = useCallback(
+  const changeMinimumNumber = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
-      enableComments(event.target.checked);
+      setMinimumNumberValue(event.target.value);
     },
-    [setPriceValue]
+    [setMinimumNumberValue]
   );
 
   //#endregion
@@ -140,6 +148,16 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
     setPriceHasError(hasError);
     return hasError;
   }, [priceValue, setPriceHasError]);
+
+  const blurMinimumNumber = useCallback(() => {
+    let hasError: boolean = false;
+    const num = Number(minimumNumberValue);
+    if (isNaN(num)) {
+      hasError = true;
+    }
+    setMinimumNumberHasError(hasError);
+    return hasError;
+  }, [minimumNumberValue, setMinimumNumberHasError]);
 
   const displayPhotosError = useCallback(() => {
     let hasError: boolean = false;
@@ -197,8 +215,8 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
   }, [router]);
 
   const cancel = useCallback(() => {
-    props.cancelCallback();
-  }, [props.cancelCallback]);
+    setShowPick(false);
+  }, [setShowPick]);
 
   const submitForm = useCallback(
     event => {
@@ -224,10 +242,10 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
           endDate,
           currency: priceCurrency,
           price: parseFloat(priceValue),
-          enableComments: commentsEnabled,
           pictures: photos,
           category: props.category,
-          vendorId: vendorId
+          vendorId: vendorId,
+          minimumInterested: parseInt(minimumNumberValue)
         })
         .then(pickId => {
           return router.replace(
@@ -251,7 +269,6 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
       descriptionEditorState,
       endDate,
       priceValue,
-      enableComments,
       photos,
       props,
       pickService,
@@ -284,110 +301,134 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
   }
 
   return (
-    <MuiPickersUtilsProvider utils={MomentUtils}>
-      <div>
-        <h1>New pick</h1>
-        <form noValidate autoComplete="off" onSubmit={submitForm}>
-          <TextField
-            id="pickName"
-            label="Name"
-            value={name}
-            required
-            error={nameHasError}
-            helperText={
-              nameHasError ? "Name must be at least 3 characters long." : null
-            }
-            onChange={changeName}
-            onBlur={blurName}
-          ></TextField>
-          <MUIRichTextEditor
-            label={
-              descriptionHasError
-                ? "Description must be at least 20 characters long!"
-                : "Description"
-            }
-            error={descriptionHasError}
-            onChange={changeEditorState}
-            inlineToolbar={true}
-          ></MUIRichTextEditor>
-          <KeyboardDatePicker
-            margin="normal"
-            required
-            minDate={new Date()}
-            id="endDate"
-            label="End date"
-            helperText={
-              endDateHasError ? "An end date must be provided." : null
-            }
-            value={endDate}
-            error={endDateHasError}
-            onChange={changeEndDate}
-            format="DD/MM/YYYY"
-          ></KeyboardDatePicker>
-          <FormGroup row>
-            <Select value={priceCurrency} onChange={selectCurrency}>
-              <MenuItem value="USD">$</MenuItem>
-              <MenuItem value="EUR">€</MenuItem>
-              <MenuItem value="RON">RON</MenuItem>
-            </Select>
-            <TextField
-              id="priceValueEntry"
-              label="Price"
-              required
-              helperText={
-                priceHasError ? "A valid price must be specified." : null
-              }
-              onBlur={blurPrice}
-              error={priceHasError}
-              value={priceValue}
-              onChange={changePrice}
-            ></TextField>
-          </FormGroup>
-          <FormGroup row>
-            <FormControlLabel
-              label="Enable comments"
-              control={
-                <Checkbox
-                  checked={commentsEnabled}
-                  onChange={setCommentsEnabled}
-                ></Checkbox>
-              }
-            ></FormControlLabel>
-          </FormGroup>
+    <div>
+      <ItsaTopicButton onClick={() => setShowPick(true)}>
+        New pick
+      </ItsaTopicButton>
+      <Dialog
+        open={showPick}
+        onClose={() => setShowPick(false)}
+        aria-labelledby="new-pick-dialog-title"
+      >
+        <DialogTitle id="new-pick-dialog-title">New pick</DialogTitle>
+        <DialogContent>
+          <MuiPickersUtilsProvider utils={MomentUtils}>
+            <form noValidate autoComplete="off">
+              <TextField
+                id="pickName"
+                label="Name"
+                value={name}
+                required
+                error={nameHasError}
+                helperText={
+                  nameHasError
+                    ? "Name must be at least 3 characters long."
+                    : null
+                }
+                onChange={changeName}
+                onBlur={blurName}
+              ></TextField>
+              <MUIRichTextEditor
+                label={
+                  descriptionHasError
+                    ? "Description must be at least 20 characters long!"
+                    : "Description"
+                }
+                error={descriptionHasError}
+                onChange={changeEditorState}
+                inlineToolbar={true}
+              ></MUIRichTextEditor>
+              <KeyboardDatePicker
+                margin="normal"
+                required
+                minDate={new Date()}
+                id="endDate"
+                label="End date"
+                helperText={
+                  endDateHasError ? "An end date must be provided." : null
+                }
+                value={endDate}
+                error={endDateHasError}
+                onChange={changeEndDate}
+                format="DD/MM/YYYY"
+              ></KeyboardDatePicker>
+              <FormGroup row>
+                <Select value={priceCurrency} onChange={selectCurrency}>
+                  <MenuItem value="USD">$</MenuItem>
+                  <MenuItem value="EUR">€</MenuItem>
+                  <MenuItem value="RON">RON</MenuItem>
+                </Select>
+                <TextField
+                  id="priceValueEntry"
+                  label="Price"
+                  required
+                  helperText={
+                    priceHasError ? "A valid price must be specified." : null
+                  }
+                  onBlur={blurPrice}
+                  error={priceHasError}
+                  value={priceValue}
+                  onChange={changePrice}
+                ></TextField>
+              </FormGroup>
+              <FormGroup row>
+                <TextField
+                  id="minimumInterestedEntry"
+                  label="Minimum number of people interested"
+                  required
+                  helperText={
+                    minimumNumberHasError
+                      ? "A valid number must be specified."
+                      : null
+                  }
+                  onBlur={blurMinimumNumber}
+                  error={minimumNumberHasError}
+                  value={minimumNumberValue}
+                  onChange={changeMinimumNumber}
+                ></TextField>
+              </FormGroup>
 
-          <InstantSearch
-            searchClient={algoliasearch(
-              process.env.algoliaAppId,
-              process.env.algoliaApiKey
-            )}
-            indexName="dev_users"
-          >
-            <Autocomplete
-              onSuggestionSelected={vendor => {
-                setVendorId(vendor.id);
-                setVendorHasError(false);
-              }}
-              label="Vendor"
-              placeholder="Choose a vendor"
-              error={vendorHasError}
-              helperText={vendorHasError ? "Please choose a vendor!" : ""}
-            ></Autocomplete>
-          </InstantSearch>
+              <InstantSearch
+                searchClient={algoliasearch(
+                  process.env.algoliaAppId,
+                  process.env.algoliaApiKey
+                )}
+                indexName="dev_users"
+              >
+                <Autocomplete
+                  onSuggestionSelected={vendor => {
+                    setVendorId(vendor.id);
+                    setVendorHasError(false);
+                  }}
+                  label="Vendor"
+                  placeholder="Choose a vendor"
+                  error={vendorHasError}
+                  helperText={vendorHasError ? "Please choose a vendor!" : ""}
+                ></Autocomplete>
+              </InstantSearch>
 
-          <button onClick={selectProfilePicture}>Select photos</button>
-          <div>
-            {photosHaveError ? (
-              <p>At least one photo must be provided.</p>
-            ) : (
-              <div></div>
-            )}
-          </div>
-          <div className="uploaded"></div>
-          <button onClick={cancel}>Cancel</button>
-          <button>Create</button>
-        </form>
-      </div>
-    </MuiPickersUtilsProvider>
+              <button onClick={selectProfilePicture}>Select photos</button>
+              <div>
+                {photosHaveError ? (
+                  <p>At least one photo must be provided.</p>
+                ) : (
+                  <div></div>
+                )}
+              </div>
+              <div className="uploaded"></div>
+            </form>
+          </MuiPickersUtilsProvider>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={cancel} color="primary">
+            Cancel
+          </Button>
+          <Button onClick={submitForm} color="primary" autoFocus>
+            Create
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </div>
   );
 };
 

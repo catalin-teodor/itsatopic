@@ -4,6 +4,7 @@ import Firebase, { FirebaseContext } from "../components/Firebase";
 import Collection from "../Collection";
 import PropType from "prop-types";
 import { PickModel, Currency } from "../models/pick";
+import { TopicModel } from "../models/topic";
 
 const PickContext = createContext(null);
 
@@ -40,10 +41,12 @@ interface CreatePickHeader {
   endDate: Date;
   currency: Currency;
   price: number;
-  enableComments: boolean;
   pictures: string[];
   description: string;
   vendorId: string;
+  minimumInterested: number;
+  relatedTopicId?: string;
+  relatedPicks?: { [pickId: string]: any };
 }
 
 const getPick = (pickDoc: firebase.firestore.DocumentSnapshot): PickModel => {
@@ -72,13 +75,35 @@ const createPick = async (
     .collection(Collection.Picks)
     .doc();
   const currentUser = firebase.auth.currentUser;
+
+  let relatedTopicId = data.relatedTopicId;
+  if (relatedTopicId) {
+    const topicRef = firebase.firestore
+      .collection(Collection.Categories)
+      .doc(data.category)
+      .collection(Collection.Topics)
+      .doc();
+    const topicModel: TopicModel = {
+      associatedPickId: pickRef.id,
+      categoryId: data.category,
+      createdAt: firebase.FieldValue.serverTimestamp() as any,
+      editedAt: firebase.FieldValue.serverTimestamp() as any,
+      description: data.description,
+      creatorId: currentUser.uid,
+      name: data.name,
+      participants: {},
+      id: topicRef.id
+    };
+    await topicRef.set(topicModel);
+    relatedTopicId = topicRef.id;
+  }
+
   const pickObj: PickModel = {
     name: data.name,
     description: data.description,
     endDate: data.endDate,
     currency: data.currency,
     price: data.price,
-    enableComments: data.enableComments,
     pictures: data.pictures,
     id: pickRef.id,
     category: data.category,
@@ -86,6 +111,9 @@ const createPick = async (
     vendorId: data.vendorId,
     published: false,
     joined: {},
+    minimumInterested: data.minimumInterested,
+    relatedPicks: data.relatedPicks || {},
+    relatedTopicId,
     createDate: firebase.FieldValue.serverTimestamp() as any
   };
   await pickRef.set(pickObj);

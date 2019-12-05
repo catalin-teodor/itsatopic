@@ -11,7 +11,8 @@ export enum Collection {
   Cards = "card",
   Addresses = "addresses",
   Joined = "joined",
-  UserPrivate = "user_private"
+  UserPrivate = "user_private",
+  Topics = "topics"
 }
 
 export default Collection;

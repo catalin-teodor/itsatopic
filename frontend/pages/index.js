@@ -3,6 +3,7 @@ import Link from "next/link";
 import Firebase, { FirebaseContext } from "../components/Firebase";
 import Header from "../components/misc/Header";
 import theme from "../utils/theme";
+import Home from "../components/misc/Home";
 import { makeStyles } from "@material-ui/core/styles";
 
 const useStyles = makeStyles(theme => ({
@@ -16,20 +17,6 @@ const useStyles = makeStyles(theme => ({
     flexGrow: 1
   }
 }));
-
-const Home = () => {
-  const classes = useStyles();
-
-  return (
-    <div>
-      <FirebaseContext.Consumer>
-        {firebase => {
-          return <div className={classes.root}></div>;
-        }}
-      </FirebaseContext.Consumer>
-    </div>
-  );
-};
 
 const ProvidedHome = () => (
   <FirebaseContext.Provider value={new Firebase()}>

@@ -1,5 +1,5 @@
-const SearchHit = hit => {
-  return <p>{hit.hit.username}</p>;
+const SearchHit = hitDocument => {
+  return <p>{hitDocument.hit.username}</p>;
 };
 
 export default SearchHit;

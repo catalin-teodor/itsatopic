@@ -1,242 +1,236 @@
-import React, { useState, useEffect, useCallback } from "react";
-import { useFirebase } from "../Firebase";
-import { useDocument } from "react-firebase-hooks/firestore";
-import Link from "next/link";
-import Collection from "../../Collection";
-import { usePick } from "../../services/pick-service";
-import { PickModel } from "../../models/pick";
-import { Image } from "cloudinary-react";
-import PickComments from "./PickComments";
 import {
-  Paper,
-  TextField,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogContentText,
-  DialogActions,
-  Button
+  makeStyles,
+  Container,
+  Typography,
+  Grid,
+  LinearProgress
 } from "@material-ui/core";
-import { usePermissions } from "../../hooks/usePermissions";
-import { UserRole } from "../../models/user";
-import {
-  KeyboardDatePicker,
-  MuiPickersUtilsProvider
-} from "@material-ui/pickers";
-import MomentUtils from "@date-io/moment";
-import { useRouter } from "next/router";
+import { Image } from "cloudinary-react";
+import { useDocument } from "react-firebase-hooks/firestore";
+import { useFirebase } from "../Firebase";
+import Collection from "../../Collection";
+import { ReactElement, useEffect, useState } from "react";
+import PickListitem from "../picks/PickListitem";
+import { PickModel } from "../../models/pick";
 import JoinPick from "./JoinPick";
+import moment from "moment";
+
+const useStyle = makeStyles({
+  upperSide: {
+    backgroundColor: "white",
+    display: "flex",
+    padding: 15
+  },
+
+  writingPadding: {
+    paddingTop: 5,
+    paddingBottom: 5
+  },
+
+  buttonMargin: {
+    marginTop: 10,
+    marginBottom: 10
+  },
+  imageContainer: {
+    marginTop: 20,
+    marginBottom: 5,
+    display: "flex"
+  },
+  image: {
+    marginLeft: "auto",
+    marginRight: "auto"
+  },
+  name: {
+    textAlign: "center",
+    marginLeft: "auto",
+    marginRight: "auto"
+  },
+  upperGridNumber: {
+    textAlign: "center"
+  },
+  upperGridDescription: {
+    textAlign: "center"
+  },
+  upperGridContainer: {
+    marginTop: 2,
+    marginBottom: 5
+  },
+  // Finished upper side
+  lowerSide: {},
+  lowerFilterGridContainer: {
+    margin: 2
+  },
+  lowerSideTitle: {
+    margin: 10,
+    textAlign: "center"
+  }
+});
 
 interface ViewPickHeader {
-  category: string;
   id: string;
+  category: string;
 }
 
-const ViewPick = (props: ViewPickHeader) => {
+const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
+  id,
+  category
+}) => {
   const firebase = useFirebase();
-  const pickService = usePick();
-  const router = useRouter();
-
-  const [pick, setPick] = useState<PickModel>(null);
-  const [pickDoc, loadingPick, pickError] = useDocument(
+  const [pickDoc, loadingPick, errorPick] = useDocument(
     firebase.firestore
       .collection(Collection.Categories)
-      .doc(props.category)
+      .doc(category)
       .collection(Collection.Picks)
-      .doc(props.id)
+      .doc(id)
   );
-  const [canEdit] = usePermissions(UserRole.Moderator);
+  const classes = useStyle({});
 
-  const [isEditing, setEditing] = useState(false);
-  const [isShowingDelete, showDelete] = useState(false);
-  const [nameField, setNameField] = useState(pick ? pick.name : "");
-  const [endDateField, setEndDateField] = useState(
-    pick ? pick.endDate : new Date()
+  const [relatedPicks, setRelatedPicks] = useState<PickModel[]>();
+  const [errorLoadingRelatedPicks, setErrorLoadingRelatedPicks] = useState(
+    false
   );
-
-  const [nameHasError, setNameHasError] = useState(false);
-  const [dateHasError, setDateHasError] = useState(false);
-
-  const publishPick = useCallback(() => {
-    firebase.firestore
-      .collection(Collection.Categories)
-      .doc(props.category)
-      .collection(Collection.Picks)
-      .doc(props.id)
-      .update({
-        published: !pick.published
-      });
-  }, [firebase, pick]);
-
-  const edit = useCallback(() => {
-    if (!isEditing) {
-      setEditing(true);
-      return;
-    }
-
-    if (nameField.trim().length < 3) {
-      setNameHasError(true);
-      return;
-    }
-
-    if (!endDateField) {
-      setDateHasError(true);
-      return;
-    }
-
-    firebase.firestore
-      .collection(Collection.Categories)
-      .doc(props.category)
-      .collection(Collection.Picks)
-      .doc(props.id)
-      .update({
-        name: nameField,
-        endDate: endDateField
-      });
-
-    setEditing(false);
-  }, [
-    isEditing,
-    setEditing,
-    nameField,
-    endDateField,
-    firebase,
-    setNameHasError,
-    setDateHasError
-  ]);
-
-  const deletePick = useCallback(() => {
-    firebase.firestore
-      .collection(Collection.Categories)
-      .doc(props.category)
-      .collection(Collection.Picks)
-      .doc(props.id)
-      .delete();
-    router.replace(`/categories/${props.category}`);
-  }, [props.id, firebase, router]);
 
   useEffect(() => {
-    if (loadingPick || pickError || !pickDoc) {
-      return;
-    }
-    const pick = pickService.getPick(pickDoc);
-    if (!pick) {
+    // Load related picks
+    if (!pickDoc) {
       return;
     }
 
-    setPick(pick);
-    setNameField(pick.name);
-    setEndDateField(pick.endDate);
+    const relatedPickIds = (pickDoc.data() as PickModel).relatedPicks || {};
+    const pickPromises = Object.entries(relatedPickIds).map(pickEntry =>
+      firebase.firestore
+        .collection(Collection.Categories)
+        .doc(pickEntry[1])
+        .collection(Collection.Picks)
+        .doc(pickEntry[0])
+        .get()
+    );
+    Promise.all(pickPromises)
+      .then(relatedPickDocs => {
+        const picks = relatedPickDocs.map(doc => doc.data() as PickModel);
+        setRelatedPicks(picks);
+        setErrorLoadingRelatedPicks(false);
+      })
+      .catch(e => {
+        setErrorLoadingRelatedPicks(true);
+      });
   }, [pickDoc]);
 
-  if (loadingPick || !pick) {
-    return <p>Loading...</p>;
+  if (loadingPick) {
+    return (
+      <Container>
+        <Typography variant="body1">Loading pick</Typography>
+      </Container>
+    );
   }
 
-  if (pickError) {
-    return <p>Error loading pick!</p>;
+  if (errorPick) {
+    return (
+      <Container>
+        <Typography variant="body1">Error loading pick</Typography>
+      </Container>
+    );
   }
 
-  const photoElements = pick.pictures ? (
-    pick.pictures.map(pictureId => (
-      <Image key={pictureId} publicId={pictureId} height="256"></Image>
-    ))
-  ) : (
-    <div></div>
+  const pick = pickDoc.data() as PickModel;
+
+  let lowerSideComponent: ReactElement;
+  let relatedTitle = (
+    <Typography variant="h6" className={classes.lowerSideTitle}>
+      RELATED
+    </Typography>
   );
+  if (loadingPick || errorPick) {
+    lowerSideComponent = <></>;
+  } else if (!relatedPicks) {
+    lowerSideComponent = (
+      <div className={classes.lowerSide}>
+        {relatedTitle}
+        <Typography variant="body1">Loading related picks</Typography>
+      </div>
+    );
+  } else if (errorLoadingRelatedPicks) {
+    lowerSideComponent = (
+      <div className={classes.lowerSide}>
+        {relatedTitle}
+        <Typography variant="body1">Error loading related picks</Typography>
+      </div>
+    );
+  } else {
+    const pickArray = relatedPicks.map(doc => (
+      <Grid item key={doc.id}>
+        <PickListitem pick={doc}></PickListitem>
+      </Grid>
+    ));
+    lowerSideComponent = (
+      <div className={classes.lowerSide}>
+        {relatedTitle}
+        <Container>
+          <Grid container spacing={10}>
+            {pickArray}
+          </Grid>
+        </Container>
+      </div>
+    );
+  }
 
   return (
     <div>
-      <Paper style={{ padding: 10 }}>
-        {isEditing ? (
-          <TextField
-            id="pickName"
-            label="Name"
-            value={nameField}
-            required
-            error={nameHasError}
-            helperText={
-              nameHasError ? "Name must be at least 3 characters long." : null
-            }
-            onChange={event => {
-              setNameField(event.target.value);
-              setNameHasError(false);
-            }}
-          ></TextField>
-        ) : (
-          <h1>{pick.name}</h1>
-        )}
-        {isEditing ? (
-          <MuiPickersUtilsProvider utils={MomentUtils}>
-            <KeyboardDatePicker
-              margin="normal"
-              required
-              minDate={new Date()}
-              id="endDate"
-              label="End date"
-              helperText={dateHasError ? "An end date must be provided." : null}
-              value={endDateField}
-              error={dateHasError}
-              onChange={date => {
-                setEndDateField(date.toDate());
-                setDateHasError(false);
-              }}
-              format="DD/MM/YYYY"
-            ></KeyboardDatePicker>
-          </MuiPickersUtilsProvider>
-        ) : (
-          <h4>End date: {pick.endDate.toDateString()}</h4>
-        )}
+      <div className={classes.upperSide}>
+        <Container>
+          <Grid container justify="space-around" alignItems="stretch">
+            <Grid item>
+              <Image publicId={pick.pictures[0]} height="300" width="300" />
+            </Grid>
+            <Grid item>
+              <LinearProgress
+                variant="determinate"
+                value={
+                  ((Object.keys(pick.joined || {}).length || 0) /
+                    (pick.minimumInterested || 0)) *
+                  100
+                }
+                color="primary"
+              />
+              <Typography variant="caption">
+                {Object.keys(pick.joined || {}).length || 0}/
+                {pick.minimumInterested || 0} people interested in this product
+              </Typography>
 
-        <h5>
-          Price: {pick.price} {pick.currency}
-        </h5>
-        {canEdit ? (
-          <div>
-            <button onClick={publishPick}>
-              {pick.published ? "Unpublish" : "Publish"}
-            </button>
+              <div className={classes.writingPadding}>
+                <Typography variant="subtitle1">
+                  {pick.currency}
+                  {pick.price}
+                </Typography>
+                <Typography variant="subtitle2">Recommended price</Typography>
+              </div>
 
-            <button onClick={edit}>{isEditing ? "Save" : "Edit"}</button>
-            {isEditing ? (
-              <button onClick={() => setEditing(false)}>Cancel</button>
-            ) : (
-              <></>
-            )}
+              {pick.endDate ? (
+                <div className={classes.writingPadding}>
+                  <Typography variant="subtitle1">
+                    {moment(new Date()).diff(pick.endDate, "days")}
+                  </Typography>
+                  <Typography variant="subtitle2">days to go</Typography>
+                </div>
+              ) : (
+                <></>
+              )}
 
-            <button onClick={() => showDelete(true)}>Delete</button>
-            <Dialog
-              open={isShowingDelete}
-              onClose={() => showDelete(false)}
-              aria-labelledby="delete-pick-dialog-title"
-              aria-describedby="delete-pick-dialog-description"
-            >
-              <DialogTitle id="delete-pick-dialog-title">
-                Delete pick
-              </DialogTitle>
-              <DialogContent>
-                <DialogContentText id="delete-pick-dialog-description">
-                  Are you sure you want to delete this pick? This operation
-                  cannot be undone!
-                </DialogContentText>
-              </DialogContent>
-              <DialogActions>
-                <Button onClick={() => showDelete(false)} color="primary">
-                  No
-                </Button>
-                <Button onClick={() => deletePick()} color="primary" autoFocus>
-                  Yes
-                </Button>
-              </DialogActions>
-            </Dialog>
-          </div>
-        ) : (
-          <></>
-        )}
-        <JoinPick category={props.category} id={props.id}></JoinPick>
-      </Paper>
-      {photoElements}
-      <PickComments pick={pick}></PickComments>
+              {moment(pick.endDate).isBefore(new Date()) ? (
+                <div className={classes.buttonMargin}>
+                  <JoinPick category={category} id={id}></JoinPick>
+                </div>
+              ) : (
+                <></>
+              )}
+
+              {/* TODO: Readd once we clarify the like concept */}
+              {/* <Typography variant="subtitle1">17 people like this</Typography> */}
+            </Grid>
+          </Grid>
+        </Container>
+      </div>
+      {lowerSideComponent}
     </div>
   );
 };

@@ -8,7 +8,7 @@ import Container from "@material-ui/core/Container";
 import Grid from "@material-ui/core/Grid";
 import ExploreIcon from "@material-ui/icons/Explore";
 import { makeStyles } from "@material-ui/core/styles";
-import SearchInput from "../misc/SearchInput";
+import Search from "../Search";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import Avatar from "@material-ui/core/Avatar";
 import { Image } from "cloudinary-react";
@@ -62,25 +62,29 @@ const Header = () => {
                   Categories
                 </Button>
               </Link>
-              <Button className={classes.menuButton} startIcon={<HomeIcon />}>
-                Picks
-              </Button>
+              <Link href="/profile">
+                <Button className={classes.menuButton} startIcon={<HomeIcon />}>
+                  Picks
+                </Button>
+              </Link>
             </Grid>
             <Grid item xs={2}>
               <Image publicId={"topic_2_q4ehqt"} />
             </Grid>
             <Grid item xs={3}>
-              <SearchInput></SearchInput>
+              <Search></Search>
             </Grid>
             <Grid item xs={2}>
               {currentUser !== null && currentUser !== undefined ? (
-                <Avatar className={classes.avatar}>
-                  <Image
-                    publicId={currentUser.photoId}
-                    width="40"
-                    height="40"
-                  />
-                </Avatar>
+                <Link href="/profile">
+                  <Avatar className={classes.avatar}>
+                    <Image
+                      publicId={currentUser.photoId}
+                      width="40"
+                      height="40"
+                    />
+                  </Avatar>
+                </Link>
               ) : (
                 <Button
                   color="primary"
