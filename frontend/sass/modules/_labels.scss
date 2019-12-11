@@ -1,0 +1,63 @@
+//
+// Labels
+// --------------------------------------------------
+
+.label{
+  background: #fff;
+  border: 1px solid $gray-lighter;
+  border-radius: 2px;
+  color: $gray;
+  font-size: 12px;
+  font-weight: normal;
+  padding: 2px 6px;
+  display: inline-block;
+
+  &:after { display: none; }
+
+  > span{ opacity: 0.75; }
+}
+
+.label-default{
+  border-color: $gray-dark;
+  background: $gray-dark;
+  color: #fff;
+}
+
+.label-flat {
+  border-color: $gray;
+  background: $gray;
+  color: #fff;
+}
+
+.label-danger {
+  background: $brand-danger;
+  border-color: $brand-danger;
+  color: #fff;
+}
+
+.label-warning {
+  background: $brand-warning;
+  border-color: $brand-warning;
+  color: $gray-dark;
+}
+
+.label-success {
+  background: $brand-success;
+  border-color: $brand-success;
+  color: #fff;
+}
+
+.label-new {
+  background: $brand-primary;
+  color: #fff;
+  border-radius: 0;
+  padding: 4px 6px;
+  text-transform: uppercase;
+}
+
+// label sizes
+
+.label-md {
+  font-size: 14px;
+  padding: 8px 20px;
+}

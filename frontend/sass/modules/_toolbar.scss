@@ -1,0 +1,40 @@
+//
+// Toolbar
+// --------------------------------------------------
+
+.toolbar {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  height: 40px;
+  display: flex;
+
+  .dropdown {
+    display: flex;
+  }
+
+  &.toolbar-is-fixed {
+    position: fixed;
+    width: 100%;
+    top: 90px;
+    z-index: 1;
+
+    @media (max-width: $screen-xs-max) {
+      top: 150px;
+    }
+  }
+}
+
+.toolbar-btn {
+  background: transparent;
+  border: none;
+  padding: 10px 15px;
+  color: $gray-base;
+
+  > i {
+    font-size: 16px;
+  }
+
+  &:hover {
+    background: #f2f4f5;
+  }
+}

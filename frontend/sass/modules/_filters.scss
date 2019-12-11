@@ -1,0 +1,260 @@
+//
+// Filters
+// --------------------------------------------------
+
+
+.filter-section {
+  //padding-left: 20px;
+  margin-bottom: 20px;
+}
+
+.filter{
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+
+  .nav-pills .nav-pills-item {
+    padding: 8px 12px;
+  }
+
+  .nav-pills > li.active:before {
+    content: '';
+    background: #236eb8;
+    border-radius: 2px 0 0 2px;
+    width: 3px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+  }
+}
+
+.filter-head {
+  font-weight: 500;
+  font-size: 14px;
+  position: relative;
+
+  & > a{
+    color: $gray-dark;
+    display: block;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  i {
+    @include transition(all 0.1s ease);
+    float: right;
+    font-size: 20px;
+    //margin: -3px 3px 0 0;
+  }
+
+  .collapsed i{
+    -webkit-transform: rotate(-90deg);
+    -moz-transform: rotate(-90deg);
+    transform: rotate(-90deg);
+  }
+
+  .filter-head-btn {
+    background: transparent;
+    border: 0;
+    padding: 5px 0;
+  }
+
+  .see-all-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 1;
+    font-weight: normal;
+    color: $gray-light;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.filter-body {
+  padding: 5px 0;
+  position: relative;
+
+  .btn-more{
+    margin-left: 25px;
+
+    .more { display: none; }
+    .less { display: inline-block; }
+
+    &.collapsed{
+      .more { display: inline-block; }
+      .less { display: none; }
+    }
+  }
+}
+
+.filter-footer {
+  padding: 5px 0;
+}
+
+.filter-item {
+  padding: 3px 0;
+  font-size: 14px;
+
+  &:hover {
+    background-color: $body-bg;
+  }
+
+  .c-input {
+    display: block;
+  }
+
+  .c-indicator {
+    top: 0;
+  }
+
+  .radio,
+  .checkbox {
+    margin: 0;
+
+    a {
+      color: $gray;
+      text-decoration: none;
+
+      &:hover {
+        color: $gray;
+      }
+    }
+  }
+}
+
+.filter-count{
+  font-size: 11px;
+  color: $gray-light;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.filter-link {
+
+  &.active {
+    color: $gray-dark;
+    font-weight: 600;
+  }
+}
+
+.filter-link-arrow {
+  padding-right: 3px;
+}
+
+.filter-scroll {
+  max-height: 185px;
+  overflow: auto;
+  position: relative;
+  margin: 5px 0;
+}
+
+.filter-box {
+  position: relative;
+  min-height: 20px;
+  background-color: #fff;
+  border-radius: 3px;
+  margin: -12px 0 12px;
+
+  .btn {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  @media screen and (max-width: $screen-md-min) {
+    padding: 0;
+    border: 0;
+  }
+}
+
+// Filter highlight
+
+.filter-highlight {
+  position: relative;
+
+  &:before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: -10px;
+    bottom: -1px;
+    background: #e2e2e2;
+    border-radius: 2px;
+  }
+}
+
+// Filter selection
+
+.filter-selection {
+  background: #fff;
+  padding: 7px 14px;
+  border: 1px solid #eee;
+  @extend %box-shadow;
+  margin-bottom: 15px;
+
+  .btn{
+    margin: 3px 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-weight: normal;
+    text-transform: none;
+
+    > span { margin-right: 3px; }
+
+    .remove .fa{
+      color: #c5c5c5;
+      font-size: 16px;
+      padding: 0 0 1px 5px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    &:hover .remove .fa {
+      color: $brand-secondary;
+    }
+  }
+}
+
+// Filter bar
+
+.filter-bar {
+  padding: 10px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+// Filter group
+
+.sort-group {
+  display: block;
+  white-space: nowrap;
+  background-color: rgba(0,0,0,0.05);
+  border-radius: 50px;
+
+  .sort-link {
+    color: #999;
+    display: inline-block;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 10px;
+    position: relative;
+
+    &:hover {
+      color: #525252;
+      text-decoration: none;
+    }
+
+    &.active {
+      color: white;
+      border-radius: 50px;
+      padding: 4px 14px;
+      background-color: rgba(0,0,0,0.25);
+    }
+  }
+}
+

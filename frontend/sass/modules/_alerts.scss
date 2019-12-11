@@ -1,0 +1,190 @@
+//
+// Alerts
+// --------------------------------------------------
+
+.alert {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 0;
+  //box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04)
+}
+
+.alert-sm {
+  padding: 8px 12px;
+}
+
+.panel .alert {
+  border: 0;
+}
+
+.alert-default {
+  border: 1px solid;
+  box-shadow: none;
+}
+
+.alert-muted {
+  background: #eee;
+  border-left: 3px solid #dcdcdc;
+  box-shadow: none;
+}
+
+.alert-info {
+  background: $brand-secondary;
+  border-color: $brand-secondary;
+  color: #fff;
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+
+.alert-success {
+  background: $brand-success;
+  border-color: $brand-success;
+  color: #fff;
+
+  a {
+    color: #fff;
+    border-bottom: 1px solid;
+
+    &:hover { border-bottom: none; }
+  }
+}
+
+.alert-warning {
+  background: $brand-warning;
+  border-color: $brand-warning;
+  color: #fff;
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+
+.alert-danger {
+  background: $brand-danger;
+  border-color: $brand-danger;
+  color: #fff;
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+
+.alert-error {
+  @extend .alert-danger;
+}
+
+.alert-info,
+.alert-success,
+.alert-warning,
+.alert-danger {
+  box-shadow: none;
+}
+
+.alert-card {
+  background: #fff;
+  border: 1px solid #eee;
+
+  &.alert-danger {
+    background: #fff;
+    border: 1px solid #eee;
+    border-top: 2px solid $brand-danger;
+    color: $gray-base;
+
+    a {
+      color: $gray-base;
+    }
+
+    .fa-exclamation-circle {
+      color: $brand-danger;
+      font-size: 24px;
+    }
+  }
+
+  &.alert-warning {
+    background: #fff;
+    border: 1px solid #eee;
+    border-top: 2px solid $brand-warning;
+    color: $gray-base;
+
+    a {
+      color: $gray-base;
+    }
+
+    .fa-exclamation-triangle {
+      color: $brand-warning;
+      font-size: 24px;
+    }
+  }
+
+  &.alert-info {
+    background: #fff;
+    border: 1px solid #eee;
+    border-top: 2px solid $brand-info;
+    color: $gray-base;
+
+    a {
+      color: $gray-base;
+    }
+
+    .fa-info-circle {
+      color: $brand-info;
+      font-size: 24px;
+    }
+  }
+
+  &.alert-success {
+    background: #fff;
+    border: 1px solid #eee;
+    border-top: 2px solid $brand-success;
+    color: $gray-base;
+
+    a {
+      color: $gray-base;
+    }
+
+    .fa-check-circle {
+      color: $brand-success;
+      font-size: 24px;
+    }
+  }
+}
+
+.alert-box {
+  background: #fff;
+  border-left: 3px solid $brand-secondary;
+  //box-shadow: 0 1px 5px -1px rgba(0, 0, 0, 0.15);
+}
+
+.alert-toast {
+  position: fixed;
+  bottom: 0;
+  z-index: 99;
+  font-size: 13px;
+  margin: 20px;
+  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.12);
+
+  @media (min-width: $screen-sm-min) {
+    margin: 20px 30%;
+  }
+}
+
+.alert-dismissible .close {
+  top: -5px;
+}

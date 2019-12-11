@@ -1,0 +1,173 @@
+//
+// Modals
+// --------------------------------------------------
+
+.modal-content{
+  border: none;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.1);
+  border-radius: 0;
+}
+
+.modal-backdrop.in{
+  opacity: 0.4;
+}
+
+.modal-header {
+  background: #fff;
+  border-radius: 0;
+  padding: 10px 15px 5px;
+  border: none;
+
+  .close {
+    margin-top: -4px;
+  }
+}
+
+.modal-footer {
+  border-radius: 0;
+  border: none;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.close {
+  font-size: 30px;
+  font-weight: normal;
+  text-shadow: none;
+  opacity: 0.8;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.modal-body {
+  .panel {
+    border-color: #ebebeb;
+  }
+}
+
+.modal-default {
+  .modal-header {
+    border: 0;
+    padding-bottom: 0;
+  }
+
+  .modal-body {
+    background: #f5f5f5;
+  }
+
+  .modal-footer {
+    border: 0;
+    padding-top: 0;
+    background: #f5f5f5;
+    border-radius: 0;
+  }
+}
+
+.modal-dark {
+
+  .modal-content {
+    background: $gray-base;
+    color: #fff;
+  }
+
+  .modal-header {
+    background: $gray-base;
+    color: #fff;
+
+    .close { color: #fff; }
+  }
+
+  .modal-footer {
+
+  }
+}
+
+// Modal types
+
+.modal-md {
+  @media (min-width: $screen-md-min){
+    width: 740px;
+  }
+}
+
+.modal-xs {
+  @media (min-width: $screen-sm-min) {
+    max-width: 400px;
+  }
+}
+
+.modal-fs {
+  @media (min-width: $screen-sm-min) {
+    width: 100%;
+    padding: 0 30px;
+  }
+
+  .modal-content {
+    min-height: 400px;
+  }
+
+  .modal-body {
+    max-height: calc(100vh - 105px);
+    overflow-y: auto;
+  }
+}
+
+// Login, Register
+.modal-login,
+.modal-register {
+  @media (min-width: $screen-sm-min) {
+    max-width: 400px;
+  }
+}
+
+// Social
+.modal-social {
+  @media (min-width: $screen-sm-min) {
+    width: 400px;
+  }
+}
+
+// Advanced search
+.modal-advanced-search {
+  .modal-body{
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    @media (min-width: $screen-sm-min) {
+      max-height: 400px;
+    }
+  }
+  .tabs-left .nav-tabs {
+    width: 100%;
+  }
+}
+
+// Modal overlay
+.modal-overlay {
+  display: block;
+  position: relative;
+
+  &:after {
+    content: "";
+    background: #000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 7;
+    opacity: 0.4;
+  }
+
+  .modal {
+    display: block;
+    margin-top: 80px;
+    z-index: 8;
+  }
+}
+

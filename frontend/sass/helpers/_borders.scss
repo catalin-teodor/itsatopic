@@ -1,0 +1,37 @@
+//
+// Borders
+// --------------------------------------------------
+
+.b-r{
+  border-right: 1px solid #ececec;
+}
+
+.b-l{
+  border-left: 1px solid #ececec;
+}
+
+.b-t{
+  border-top: 1px solid #ececec;
+}
+
+.b-b{
+  border-bottom: 1px solid #ececec;
+}
+
+.no-border {
+  border: 0 !important;
+}
+
+.bordered{
+  display: inline-block;
+  margin: 0;
+
+  &:after {
+    content: "";
+    background-color: $gray-lighter;
+    height: 3px;
+    display: block;
+    margin-top: 6px;
+    margin-bottom: 15px;
+  }
+}

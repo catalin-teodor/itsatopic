@@ -1,0 +1,162 @@
+//
+// Lists
+// --------------------------------------------------
+
+
+.list-group {
+  .list-group-item {
+    border-color: rgba(0,0,0,0.1);
+
+    &.active {
+      border-color: rgba(0,0,0,0.1);
+
+      &:before {
+        content: "";
+        position: absolute;
+        left: -1px;
+        top: -1px;
+        bottom: -1px;
+        width: 3px;
+        background: $link-color;
+      }
+    }
+
+    .fa {
+      margin-right: 2px;
+      width: 20px;
+      text-align: center;
+    }
+  }
+}
+
+.list-inline {
+  list-style: none;
+  padding-left: 0;
+  margin: -5px;
+
+  & > li {
+    display: inline-block;
+    padding-left: 5px;
+    padding-right: 5px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+  }
+
+  .dropdown {
+    display: inline-block;
+    vertical-align: middle;
+  }
+}
+
+.list-bullet {
+  padding-left: 10px;
+
+  li {
+    list-style: none;
+  }
+
+  > li:before {
+    content: '';
+    width: 0;
+    height: 0;
+    border: 0.3em transparent solid;
+    border-left-color: #898989;
+    border-right-width: 0;
+    margin-left: -1em;
+    float: left;
+    position: relative;
+    top: 0.4em;
+    left: 0.2em;
+  }
+}
+
+.list-bulletcheck {
+  padding-left: 0;
+
+  li {
+    list-style: none;
+  }
+
+  li:before {
+    color: #9ac566;
+    content: "\f00c";
+    font-family: FontAwesome;
+    margin-right: 10px;
+    float: left;
+    line-height: inherit;
+  }
+}
+
+.list-items {
+  list-style-type: none;
+  //margin: 0;
+  //padding: 0;
+  padding: 0 0 0 13px;
+
+  .item-description {
+    font-size: 13px;
+    font-weight: 600;
+    height: auto;
+
+    &:before {
+      content: "";
+      border-color: transparent #dcdcdc;
+      border-style: solid;
+      border-width: 4px 0 4px 4px;
+      display: block;
+      height: 0;
+      width: 0;
+      left: -11px;
+      top: 13px;
+      position: relative;
+    }
+
+    a {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .items-count {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: normal;
+  }
+}
+
+.sidenav-list {
+  list-style: none;
+  margin: 9px 0 0 0;
+  padding: 0;
+
+  .sidenav-text,
+  .sidenav-item {
+    color: #999;
+    font-weight: 600;
+    font-size: 16px;
+    display: block;
+    padding: 4px 0;
+
+    &:hover,
+    &:focus {
+      color: #bbb;
+      text-decoration: none;
+    }
+  }
+
+  .sidebav-item.active,
+  .sidenav-item[aria-selected="true"] {
+    color: $gray;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+}
+
+
+.list-2-col {
+  columns: 2;
+  -webkit-columns: 2;
+  -moz-columns: 2;
+}

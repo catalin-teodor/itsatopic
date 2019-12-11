@@ -1,0 +1,68 @@
+// Switch
+
+.filter-disable {
+  position: relative;
+  user-select: none;
+}
+
+.filter-disable:before {
+  background: rgba(245,245,245,0.6);
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 4;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 28px;
+  border-radius: 14px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $gray-lighter;
+  transition: .4s;
+  border-radius: 14px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 28px;
+  width: 28px;
+  border-radius: 14px;
+  left: 0;
+  bottom: 0;
+  background-color: white;
+  border: 1px solid lightgrey;
+  box-shadow: inset 0 -3px 3px rgba(0,0,0,0.025), 0 1px 4px rgba(0,0,0,0.15), 0 4px 4px rgba(0,0,0,0.1);
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: $brand-primary;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px $brand-primary;
+}
+
+input:checked + .slider:before {
+  transform: translateX(16px);
+  border-color: $brand-primary;
+}

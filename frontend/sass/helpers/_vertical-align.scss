@@ -1,0 +1,21 @@
+//
+// Vertical align
+// --------------------------------------------------
+
+.va-container {
+	display: table;
+	position: relative;
+}
+
+.va-container-v { height: 100%; }
+.va-container-h { width: 100%; }
+
+.va-top,
+.va-middle,
+.va-bottom { 
+	display: table-cell;
+}
+
+.va-top { vertical-align: top; }
+.va-middle { vertical-align: middle; }
+.va-bottom { vertical-align: bottom; }

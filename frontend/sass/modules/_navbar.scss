@@ -1,0 +1,125 @@
+//
+// Navbars
+// --------------------------------------------------
+
+.navbar-wrap {
+  @include box-shadow(0 1px 4px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05));
+  background: #fff;
+  position: relative;
+  z-index: 9;
+
+  //background: $brand-secondary;
+  //color: #fff;
+
+  .view-all {
+    font-weight: 600;
+
+    @media (min-width: $screen-sm-min) {
+      padding-top: 9px;
+      padding-bottom: 9px;
+      margin-top: 5px;
+      margin-bottom: -5px;
+    }
+  }
+}
+
+.navbar {
+  border: none;
+  border-radius: 0;
+  margin-bottom: 0;
+  min-height: 0;
+}
+
+.navbar-toggle {
+  float: none;
+  margin: 0;
+  background: transparent !important;
+  border: none;
+
+  &:hover{
+    background: transparent !important;
+  }
+}
+
+.navbar-nav > li {
+
+  & > a {
+    color: $gray;
+
+    @media (min-width: $screen-sm-min) {
+      padding: 8px 14px;
+    }
+    @media (min-width: $screen-md-min) {
+      padding: 8px 20px;
+    }
+  }
+
+  & > a:hover,
+  & > a:focus {
+    background: #fff;
+    color: $gray-dark;
+
+    @media (min-width: $screen-sm-min) {
+      &:before{
+        content:'';
+        background: $brand-danger;
+        height: 3px;
+        position: absolute;
+        bottom: 0;
+        left: 20px;
+        right: 20px;
+      }
+    }
+  }
+
+  & > .dropdown-menu {
+    min-width: 280px;
+    @include transition(all 0.2s);
+
+    & > li > a{
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
+
+    &.lang-sel{
+      min-width: 160px;
+    }
+  }
+
+}
+
+.navbar-nav .open > a,
+.navbar-nav .open > a:hover,
+.navbar-nav .open > a:focus {
+  background: #fff;
+}
+
+
+// Icon bar
+
+.icon-bar{
+  background: #fff;
+  border-radius: 1px;
+  width: 22px;
+  height: 2px;
+  display: block;
+  @include transition (all 0.2s);
+}
+
+.t-bar {
+  transform: rotate(45deg);
+  transform-origin: 10% 10%;
+}
+.m-bar {
+  opacity: 0;
+}
+.b-bar {
+  transform: rotate(-45deg);
+  transform-origin: 10% 90%;
+}
+
+.navbar-toggle.collapsed {
+  .t-bar { transform: rotate(0); }
+  .m-bar { opacity: 1; }
+  .b-bar { transform: rotate(0); }
+}

@@ -1,0 +1,48 @@
+//
+// Inbox 
+// --------------------------------------------------
+
+.full-box {
+  display: block !important;
+  position: fixed;
+  top: -15px;
+  bottom: -15px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.palette-swatch {
+  padding: 10px;
+}
+
+//
+// Copy button
+// -----------------------------------
+.copyBtnParent {
+  cursor: pointer;
+  position: relative;
+  &:hover {
+    .copyBtn {
+      visibility: visible;
+      transition: 0.3s all ease;
+      -webkit-transition: 0.3s all ease;
+      -moz-transition: 0.3s all ease;
+    }
+  }
+  .copyBtn {
+    background: #000;
+    color: #fff;
+    font-family: Arial;
+    height: 100%;
+    line-height: 100%;
+    padding: 5px 10px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: 0.3s all ease;
+    -webkit-transition: 0.3s all ease;
+    -moz-transition: 0.3s all ease;
+    visibility: hidden;
+  }
+}

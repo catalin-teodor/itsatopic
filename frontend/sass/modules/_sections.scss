@@ -1,0 +1,107 @@
+//
+// Sections
+// --------------------------------------------------
+
+.section{
+	background-color: transparent;
+	position: relative;
+}
+
+[class^="section section-"]{
+	padding-top: 30px;
+	padding-bottom: 30px;
+	//border-bottom: 1px solid #eee;
+
+	//&:last-child { border-bottom: 0; }
+}
+
+.section-default { background-color: #fff }
+.section-light { background-color: #fff; }
+.section-lighter { background-color: $body-bg; }
+.section-neutral { background-color: $gray-lighter; }
+.section-dark { background-color: $gray-light; }
+.section-darker { background-color: $gray-dark; color: #fff; }
+
+.section-header { background-color: $body-bg; }
+
+.section-primary{ background-color: $brand-primary; color: #fff; }
+.section-secondary{ background-color: $brand-secondary; color: #fff; }
+
+.section-danger{ background-color: $brand-danger; color: #fff; }
+.section-warning{ background-color: $brand-warning; color: #333; }
+
+.section-before {
+	&:before {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 50%;
+		left: 0;
+		right: 0;
+		background: $body-bg;
+	}
+}
+
+// section pane
+
+.section-pane {
+	background: #fff;
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+
+}
+
+.section-pane-heading {
+	display: flex;
+	align-items: center;
+	padding: 15px;
+	border-bottom: 1px solid #eee;
+}
+
+.section-pane-body {
+	padding: 15px;
+	background: $body-bg;
+	position: relative;
+}
+
+.section-pane-scroll {
+	height: 240px;
+	overflow: auto;
+	position: relative;
+}
+
+.section-heading {
+	display: flex;
+	align-items: center;
+	margin-bottom: 10px;
+}
+
+.section-title {
+	font-size: 18px;
+	font-weight: 600;
+	margin: 0 10px 0 0;
+
+	@media (max-width: $screen-sm-max) {
+		font-size: 16px;
+	}
+}
+
+.section-subtitle {
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0 10px 0 0;
+
+	@media (max-width: $screen-sm-max) {
+		font-size: 14px;
+	}
+}
+
+.section-actions {
+	margin-left: auto;
+}
+
+.section.has-toolbar {
+	padding-top: 40px;
+}

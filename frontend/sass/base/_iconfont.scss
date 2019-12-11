@@ -1,0 +1,60 @@
+//
+// Iconfont
+// --------------------------------------------------
+
+i,
+%icon,
+[class^="icon-"],
+[class*=" icon-"] {
+	//speak: none;
+	//font-style: normal;
+	//font-weight: normal;
+	//font-variant: normal;
+	//text-transform: none;
+	//line-height: 1;
+	//position: relative;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+// icon sizes
+
+.icon-default{
+	font-size: 14px !important;
+}
+
+.icon-sm{
+	font-size: 12px !important;
+}
+.icon-md{
+	font-size: 18px !important;
+}
+.icon-lg{
+	font-size: 20px !important;
+}
+.icon-xlg{
+	font-size: 24px !important;
+}
+
+.icon-media {
+	font-size: 34px !important;
+}
+
+// icon colors
+
+.icon-success{
+	color: $brand-success;
+}
+.icon-error{
+	color: $brand-danger;
+}
+.icon-warning{
+	color: $brand-warning;
+}
+.icon-info{
+	color: $brand-primary;
+}
+.icon-fade{
+	color: $gray-lighter;
+}
+
