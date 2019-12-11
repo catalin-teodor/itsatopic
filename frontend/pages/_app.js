@@ -7,7 +7,6 @@ import Firebase, { FirebaseContext } from "../components/Firebase";
 import Header from "../components/misc/Header";
 import theme from "../utils/theme";
 import { ThemeProvider } from "@material-ui/core/styles";
-import "../sass/app.scss";
 class MyApp extends App {
   // Only uncomment this method if you have blocking data requirements for
   // every single page in your application. This disables the ability to

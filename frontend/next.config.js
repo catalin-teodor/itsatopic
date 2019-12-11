@@ -1,10 +1,9 @@
-import withSass from "@zeit/next-sass";
-import withCss from "@zeit/next-css";
+const withSass = require("@zeit/next-sass");
 const isProd = process.env.NOW_GITHUB_COMMIT_REF === "master";
 
-export const target = "serverless";
-export const env = withCss(
-  withSass({
+module.exports = withSass({
+  target: "serverless",
+  env: {
     firebaseConfig: isProd
       ? process.env.prodFirebaseConfig
       : process.env.devFirebaseConfig,
@@ -17,5 +16,5 @@ export const env = withCss(
     algoliaAppId: process.env.algoliaAppId,
     algoliaApiKey: process.env.algoliaApiKey,
     cloudinaryCloudName: process.env.cloudinaryCloudName
-  })
-);
+  }
+});
