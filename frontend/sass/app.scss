@@ -61,9 +61,8 @@
 @import "base/bootstrap/utilities";
 @import "base/bootstrap/responsive-utilities";
 
-
 //
-// Theme   
+// Theme
 // --------------------------------------------------
 
 // Variables
@@ -81,7 +80,8 @@
 
 // Fonts
 @import "base/base";
-@import "base/textfont";
+// TODO: Reinclude?
+// @import "base/textfont";
 @import "base/iconfont";
 
 // Common Modules
@@ -122,7 +122,6 @@
 @import "modules/switch";
 @import "modules/animations";
 
-
 // Layouts
 @import "layouts/header";
 @import "layouts/footer";
@@ -133,7 +132,6 @@
 
 // Inbox
 @import "inbox/inbox";
-
 
 //
 // Vendors

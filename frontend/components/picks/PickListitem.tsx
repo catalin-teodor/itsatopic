@@ -45,7 +45,32 @@ const PickListitem: React.FunctionComponent<PickListitemHeader> = ({
   const classes = useStyles({});
   return (
     <Link href={`/categories/${pick.category}/picks/${pick.id}`}>
-      <Paper elevation={2} square className={classes.paper}>
+      <div className="col-md-4">
+        <div className="card flex-col m-b-3">
+          <div className="card-img">
+            <a href="#" className="media-photo media-cover media-mask">
+              <div className="media-cover text-center">
+                <div className="va-container va-container-v va-container-h">
+                  <div className="va-middle">
+                    <i className="fas fa-camera"></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div className="card-body">
+            <h5 className="card-title">Card title</h5>
+            <p className="card-text">
+              Some quick example text to build on the card title and make up the
+              bulk of the card's content.
+            </p>
+            <a href="#" className="btn btn-primary">
+              See more
+            </a>
+          </div>
+        </div>
+      </div>
+      {/* <Paper elevation={2} square className={classes.paper}>
         <Image publicId={pick.pictures[0]} height="300" width="300" />
         <div className={classes.textPadding}>
           <Typography variant="subtitle2">{pick.name}</Typography>
@@ -59,7 +84,7 @@ const PickListitem: React.FunctionComponent<PickListitemHeader> = ({
             {pick.price}
           </Typography>
         </div>
-      </Paper>
+      </Paper> */}
     </Link>
   );
   // return (
