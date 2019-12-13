@@ -6,7 +6,6 @@ import Collection from "../../Collection";
 import PickListitem from "./PickListitem";
 import { usePermissions } from "../../hooks/usePermissions";
 import { UserRole } from "../../models/user";
-import { Grid } from "@material-ui/core";
 
 interface PickListHeader {
   category: string;
@@ -38,13 +37,13 @@ const PickList: React.FunctionComponent<PickListHeader> = props => {
 
   const pickElements = picks.docs.map(pickDoc => {
     const pick = pickProvider.getPick(pickDoc);
-    return (
-      <Grid item key={pick.id}>
-        <PickListitem category={props.category} pick={pick}></PickListitem>
-      </Grid>
-    );
+    return <PickListitem category={props.category} pick={pick}></PickListitem>;
   });
-  return <Grid container>{pickElements}</Grid>;
+  return (
+    <div className="container">
+      <div className="row">{pickElements}</div>
+    </div>
+  );
 };
 
 export default PickList;

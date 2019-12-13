@@ -249,7 +249,7 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
         })
         .then(pickId => {
           return router.replace(
-            `/categories/${props.category}/picks/${pickId}`
+            `/communities/${props.category}/picks/${pickId}`
           );
         })
         .catch(e => {

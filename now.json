@@ -10,16 +10,16 @@
   ],
   "routes": [
     {
-      "src": "/categories/([^/]+)/picks/([^/]+)",
+      "src": "/communities/([^/]+)/picks/([^/]+)",
       "dest": "frontend/pick?category=$1&id=$2"
     },
     {
-      "src": "/categories/([^/]+)/topics/([^/]+)",
+      "src": "/communities/([^/]+)/topics/([^/]+)",
       "dest": "frontend/topic?category=$1&id=$2"
     },
     {
-      "src": "/categories/([^/]+)",
-      "dest": "frontend/categories?id=$1"
+      "src": "/communities/([^/]+)",
+      "dest": "frontend/communities?id=$1"
     },
     {
       "src": "/login",

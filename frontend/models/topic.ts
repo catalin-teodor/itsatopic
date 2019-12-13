@@ -8,5 +8,6 @@ export interface TopicModel {
   pictures?: string[];
   createdAt?: Date;
   editedAt?: Date;
+  commentCount?: number;
   participants?: { [userId: string]: boolean };
 }

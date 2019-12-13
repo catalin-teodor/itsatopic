@@ -37,11 +37,7 @@ const Home: React.FunctionComponent = () => {
   }
 
   const pickArray = picks.docs.map(doc => {
-    return (
-      <Grid item key={doc.id}>
-        <PickListitem pick={doc.data() as any}></PickListitem>
-      </Grid>
-    );
+    return <PickListitem key={doc.id} pick={doc.data() as any}></PickListitem>;
   });
 
   return (
@@ -64,9 +60,9 @@ const Home: React.FunctionComponent = () => {
         </Grid>
       </Grid>
 
-      <Grid container spacing={10}>
-        {pickArray}
-      </Grid>
+      <div className="container">
+        <div className="row">{pickArray}</div>
+      </div>
     </Container>
   );
 };

@@ -1,100 +1,134 @@
-import React, { useCallback } from "react";
+import React, { useEffect, useState } from "react";
 import { Image } from "cloudinary-react";
 import { PickModel } from "../../models/pick";
 import Link from "next/link";
-import { Paper, Typography, Divider } from "@material-ui/core";
-import { makeStyles } from "@material-ui/styles";
-import { fontSize } from "@material-ui/system";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faComment } from "@fortawesome/free-solid-svg-icons";
+import { useFirebase } from "../Firebase";
+import Collection from "../../Collection";
+import { UserModel } from "../../models/user";
+import { TopicModel } from "../../models/topic";
 
 interface PickListitemHeader {
   pick: PickModel;
   category?: string;
 }
 
-const useStyles = makeStyles(theme => ({
-  textPadding: {
-    padding: 12
-  },
-  dividerInset: {
-    marginTop: 2,
-    marginBottom: 2
-  },
-  priceSquare: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    height: 50,
-    width: 100,
-    backgroundColor: "black",
-    color: "white",
-    display: "flex"
-  },
-  priceText: {
-    textAlign: "center",
-    margin: "auto"
-    // fontSize: 16
-  },
-  paper: {
-    position: "relative"
-  }
-}));
-
 const PickListitem: React.FunctionComponent<PickListitemHeader> = ({
   pick
 }) => {
-  const classes = useStyles({});
+  const firebase = useFirebase();
+  const [profilePics, setProfilePics] = useState<string[]>([]);
+  const [topicCommentCount, setTopicCommentCount] = useState(0);
+
+  useEffect(() => {
+    // Get profile pictures for joined people
+    let joined = Object.keys(pick.joined || {});
+    if (joined.length > 4) {
+      joined = joined.slice(0, 3);
+    }
+    const userGetPromises = joined.map(userId =>
+      firebase.firestore
+        .collection(Collection.Users)
+        .doc(userId)
+        .get()
+    );
+    Promise.all(userGetPromises).then(userDocs => {
+      const users = userDocs.map(userDoc => userDoc.data() as UserModel);
+      const profilePics = users
+        .map(user => user.photoId)
+        .filter(id => id && id !== "");
+      setProfilePics(profilePics);
+    });
+  }, [pick.joined]);
+
+  const communityCapitalized =
+    pick.category.charAt(0).toUpperCase() + pick.category.slice(1);
+
+  const profilePicElements = profilePics.map(photoId => {
+    return (
+      <div className="card-footer-avatar" key={photoId}>
+        <div>
+          <Image
+            publicId={photoId}
+            height="30"
+            width="30"
+            radius="max"
+            crop="fill"
+          />
+        </div>
+      </div>
+    );
+  });
+
+  useEffect(() => {
+    // Get comment count for topic
+    if (!pick.relatedTopicId || !pick.category) {
+      return;
+    }
+    firebase.firestore
+      .collection(Collection.Categories)
+      .doc(pick.category)
+      .collection(Collection.Topics)
+      .doc(pick.relatedTopicId)
+      .get()
+      .then(topicDoc => {
+        const topic = topicDoc.data() as TopicModel;
+        if (topic.commentCount) {
+          setTopicCommentCount(topic.commentCount);
+        }
+      });
+  }, [pick.relatedTopicId]);
+
   return (
-    <Link href={`/categories/${pick.category}/picks/${pick.id}`}>
-      <div className="col-md-4">
-        <div className="card flex-col m-b-3">
+    <Link href={`/communities/${pick.category}/picks/${pick.id}`}>
+      <div className="col-md-4 col-sm-6">
+        <div className="card topic-card">
+          <div className="card-header"></div>
           <div className="card-img">
-            <a href="#" className="media-photo media-cover media-mask">
-              <div className="media-cover text-center">
-                <div className="va-container va-container-v va-container-h">
-                  <div className="va-middle">
-                    <i className="fas fa-camera"></i>
-                  </div>
-                </div>
-              </div>
-            </a>
+            <Image
+              className="media-photo media-cover"
+              publicId={pick.pictures[0]}
+              height="600"
+              width="600"
+              crop="fit"
+            />
           </div>
           <div className="card-body">
-            <h5 className="card-title">Card title</h5>
-            <p className="card-text">
-              Some quick example text to build on the card title and make up the
-              bulk of the card's content.
-            </p>
-            <a href="#" className="btn btn-primary">
-              See more
-            </a>
+            <h3 className="topic-details-name">
+              <a href="#">{pick.name}</a>
+            </h3>
+            <div className="topic-details-brand">
+              in{" "}
+              <Link href={`/communities/${pick.category}`}>
+                <a>{communityCapitalized}</a>
+              </Link>
+            </div>
+          </div>
+          <div className="card-footer">
+            <div className="footer-left-side">
+              <div className="feed-card-footer">{profilePicElements}</div>
+            </div>
+            <div className="user-actions">
+              <Link
+                href={`/communities/${pick.category}/topics/${pick.relatedTopicId}`}
+              >
+                <a className="comment-action-link">
+                  <FontAwesomeIcon
+                    icon={faComment}
+                    className="comment-action-icon"
+                  />
+                  <span className="comment-action-number">
+                    {topicCommentCount}
+                  </span>
+                </a>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
-      {/* <Paper elevation={2} square className={classes.paper}>
-        <Image publicId={pick.pictures[0]} height="300" width="300" />
-        <div className={classes.textPadding}>
-          <Typography variant="subtitle2">{pick.name}</Typography>
-          <Typography variant="caption">by Panasonic</Typography>
-          <Divider className={classes.dividerInset} variant="inset"></Divider>
-          <Typography variant="body2">17 likes</Typography>
-        </div>
-        <div className={classes.priceSquare}>
-          <Typography variant="subtitle2" className={classes.priceText}>
-            {pick.currency}
-            {pick.price}
-          </Typography>
-        </div>
-      </Paper> */}
     </Link>
   );
-  // return (
-  //   <Link href={`/categories/${props.pick.category}/picks/${props.pick.id}`}>
-  //     <li>
-  //       <strong>{props.pick.name}</strong>
-  //       <span>{props.pick.published ? "" : " - Unpublished"}</span>
-  //     </li>
-  //   </Link>
-  // );
 };
 
 export default PickListitem;

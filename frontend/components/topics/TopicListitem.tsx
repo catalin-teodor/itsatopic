@@ -29,7 +29,7 @@ const TopicListitem: React.FunctionComponent<TopicListitemHeader> = ({
 }) => {
   const classes = useStyles({});
   return (
-    <Link href={`/categories/${topic.categoryId}/topics/${topic.id}`}>
+    <Link href={`/communities/${topic.categoryId}/topics/${topic.id}`}>
       <Paper elevation={2} square className={classes.paper}>
         <Image publicId={topic.pictures[0]} height="300" width="300" />
         <div className={classes.textPadding}>
