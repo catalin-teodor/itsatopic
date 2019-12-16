@@ -13,10 +13,13 @@ const TopicCommentsStateResults: React.FunctionComponent<TopicCommentsStateResul
   searchResults,
   nonSearchItems
 }) => {
-  if (searchState && searchState.query) {
+  if (!searchState || !searchState.query) {
+    return <div className="row">{nonSearchItems}</div>;
+  }
+  if (searchResults && searchResults.nbHits !== 0) {
     return <TopicCommentHits></TopicCommentHits>;
   } else {
-    return <div className="row">{nonSearchItems}</div>;
+    return <p className="text-center">No results found for your query.</p>;
   }
 };
 

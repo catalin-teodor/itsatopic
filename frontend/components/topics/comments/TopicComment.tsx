@@ -12,6 +12,10 @@ interface TopicCommentHeader {
 const TopicComment: React.FunctionComponent<TopicCommentHeader> = ({
   comment
 }) => {
+  const commentCreateDate: Date = comment.createDate.toDate
+    ? comment.createDate.toDate()
+    : new Date(comment.createDate as any);
+
   const topicProvider = useTopic();
 
   return (
@@ -31,7 +35,7 @@ const TopicComment: React.FunctionComponent<TopicCommentHeader> = ({
               <span>{comment.creatorName}</span>
             </div>
             <div className="col-md-6 d-flex row-reverse">
-              <span>{comment.createDate.toDate().toDateString()}</span>
+              <span>{commentCreateDate.toDateString()}</span>
             </div>
           </div>
           <div className="row">

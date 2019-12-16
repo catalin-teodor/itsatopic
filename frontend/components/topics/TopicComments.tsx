@@ -59,33 +59,30 @@ const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
 
     commentsElement = (
       <div className="container">
-        {/* <InstantSearch
+        <InstantSearch
           indexName="dev_comments"
           searchClient={searchClient}
           stalledSearchDelay={200}
-        > */}
-        {/* <Configure filters={`topicId:${topicId}`}> */}
-        <div className="row">
-          <div className="text-center">
-            <h3>See what our community has to say</h3>
-          </div>
-        </div>
-        {/* <div className="d-flex" */}
-        <div className="topic-comment-filters">
-          <div className="d-flex row justify-content-between">
-            <div className="col-md-6 col-sm-12">
-              {/* <TopicCommentSearchBox /> */}
-            </div>
-            <div className="col-md-6 col-sm-12 d-flex row-reverse">
-              <Select value="Sort by newest"></Select>
+        >
+          <Configure filters={`topicId:ZXOvxbCwsAxW5cwvUI5X`} />
+          <div className="row">
+            <div className="text-center">
+              <h3>See what our community has to say</h3>
             </div>
           </div>
-        </div>
-        <div>{commentWidgets}</div>
+          <div className="topic-comment-filters">
+            <div className="d-flex row justify-content-between">
+              <div className="col-md-6 col-sm-12">
+                <TopicCommentSearchBox />
+              </div>
+              <div className="col-md-6 col-sm-12 d-flex row-reverse">
+                <Select value="Sort by newest"></Select>
+              </div>
+            </div>
+          </div>
 
-        {/* <TopicCommentsStateResults nonSearchItems={commentWidgets} />
-          </Configure>
-        </InstantSearch> */}
+          <TopicCommentsStateResults nonSearchItems={commentWidgets} />
+        </InstantSearch>
       </div>
     );
   }
