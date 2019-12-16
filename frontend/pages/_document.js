@@ -13,14 +13,12 @@ class ItsaTopicDocument extends Document {
         <Head>
               
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-154699599-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
+<script dangerouslySetInnerHTML={{__html: `window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments)}
   gtag('js', new Date());
 
-  gtag('config', 'UA-154699599-1');
-</script>
-        
+  gtag('config', 'UA-154699599-1');`}} />        
+
         </Head>
         <body>
           <Main />
