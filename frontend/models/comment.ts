@@ -10,4 +10,5 @@ export interface CommentModel {
   category: string;
   topicId: string;
   likes: { [userId: string]: boolean };
+  likeCount: number;
 }

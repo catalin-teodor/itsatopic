@@ -1,4 +1,4 @@
-import React, { useState, ReactElement } from "react";
+import React, { useState, useCallback, ReactElement } from "react";
 import { useCollection } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
 import { useFirebase } from "../Firebase";
@@ -15,12 +15,20 @@ interface TopicCommentsHeader {
   category: string;
 }
 
+enum CommentSortOptions {
+  DateCreated,
+  Popularity
+}
+
 const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
   topicId,
   category
 }) => {
   const firebase = useFirebase();
 
+  const [selectedToggle, setSelectedToggle] = useState(
+    CommentSortOptions.DateCreated
+  );
   const [commentsQuery, setCommentsQuery] = useState(
     firebase.firestore
       .collection(Collection.Categories)
@@ -29,6 +37,27 @@ const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
       .doc(topicId)
       .collection(Collection.Comments)
       .orderBy("createDate", "desc")
+  );
+
+  const toggleSortOption = useCallback(
+    (option: CommentSortOptions) => {
+      setSelectedToggle(option);
+      const commentRef = firebase.firestore
+        .collection(Collection.Categories)
+        .doc(category)
+        .collection(Collection.Topics)
+        .doc(topicId)
+        .collection(Collection.Comments);
+
+      switch (option) {
+        case CommentSortOptions.DateCreated:
+          setCommentsQuery(commentRef.orderBy("createDate", "desc"));
+          break;
+        case CommentSortOptions.Popularity:
+          setCommentsQuery(commentRef.orderBy("likeCount", "desc"));
+      }
+    },
+    [setCommentsQuery, setSelectedToggle]
   );
 
   const [comments, loadingComments, errorComments] = useCollection(
@@ -64,7 +93,7 @@ const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
           searchClient={searchClient}
           stalledSearchDelay={200}
         >
-          <Configure filters={`topicId:ZXOvxbCwsAxW5cwvUI5X`} />
+          <Configure filters={`topicId:${topicId}`} />
           <div className="row">
             <div className="text-center">
               <h3>See what our community has to say</h3>
@@ -75,8 +104,36 @@ const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
               <div className="col-md-6 col-sm-12">
                 <TopicCommentSearchBox />
               </div>
-              <div className="col-md-6 col-sm-12 d-flex row-reverse">
-                <Select value="Sort by newest"></Select>
+              <div className="col-md-6 col-sm-12 d-flex align-items-center row-reverse">
+                <div className="btn-group" role="group" aria-label="Sort by">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      toggleSortOption(CommentSortOptions.DateCreated)
+                    }
+                    className={`btn btn-default ${
+                      selectedToggle === CommentSortOptions.DateCreated
+                        ? "active"
+                        : ""
+                    }`}
+                  >
+                    Date created
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      toggleSortOption(CommentSortOptions.Popularity)
+                    }
+                    className={`btn btn-default ${
+                      selectedToggle === CommentSortOptions.Popularity
+                        ? "active"
+                        : ""
+                    }`}
+                  >
+                    Popularity
+                  </button>
+                </div>
+                <span className="sort-by">Sort by: </span>
               </div>
             </div>
           </div>

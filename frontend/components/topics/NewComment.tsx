@@ -51,6 +51,7 @@ const NewComment: React.FunctionComponent<NewCommentHeader> = ({
       const comment: CommentModel = {
         text: commentData,
         rawText: commentText,
+        likeCount: 0,
         createDate: firebase.FieldValue.serverTimestamp() as any,
         id: commRef.id,
         creatorId: currentUserId,
