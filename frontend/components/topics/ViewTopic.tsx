@@ -11,12 +11,12 @@ const useStyle = makeStyles({
   upperSide: {
     backgroundColor: "white",
     display: "flex",
-    padding: 15
+    padding: 45
   },
 
   writingPadding: {
-    paddingTop: 5,
-    paddingBottom: 5
+    paddingTop: 2
+    // paddingBottom: 5
   },
 
   buttonMargin: {
@@ -98,32 +98,41 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
 
   return (
     <div>
-      <div className={classes.upperSide}>
-        <Container>
-          <Grid container justify="space-around" alignItems="stretch">
+      <div className="container topic-upper-side">
+        <div className="row">
+          <div className="topic-image-container col-md-5 col-sm-12">
+            <Image
+              className="topic-image"
+              publicId={topic.pictures[0]}
+              height="300"
+              width="300"
+            />
+          </div>
+          <div className="col-md-7 col-sm-12">
+            <h1 className="h2">{topic.name}</h1>
+
+            <h2 className="h3">{topic.categoryId}</h2>
+
+            <div className="topic-description">
+              <p>{topic.description}</p>
+            </div>
+
+            <NewComment topicId={id} category={category} />
+          </div>
+
+          {/* <Grid container justify="space-around" alignItems="stretch">
             <Grid item>
               <Image publicId={topic.pictures[0]} height="300" width="300" />
             </Grid>
             <Grid item xs={6}>
-              <Typography variant="subtitle1">{topic.name}</Typography>
+               */}
 
-              <div className={classes.writingPadding}>
-                <Typography variant="body1">{topic.categoryId}</Typography>
-              </div>
-
-              <div className={classes.writingPadding}>
-                <Typography variant="body2">{topic.description}</Typography>
-              </div>
-
-              <NewComment topicId={id} category={category} />
-
-              {/* TODO: Readd once we clarify the like concept */}
-              {/* <Typography variant="subtitle1">17 people like this</Typography> */}
-            </Grid>
-          </Grid>
-        </Container>
+          {/* TODO: Readd once we clarify the like concept */}
+          {/* <Typography variant="subtitle1">17 people like this</Typography> */}
+          {/* </sid> */}
+        </div>
       </div>
-      <div className={classes.lowerSide}>
+      <div className="topic-lower-side">
         <TopicComments topicId={id} category={category} />
       </div>
     </div>

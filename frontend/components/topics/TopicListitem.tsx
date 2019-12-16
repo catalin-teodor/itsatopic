@@ -1,54 +1,97 @@
-import React, { useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { Image } from "cloudinary-react";
 import Link from "next/link";
-import { Paper, Typography, Divider } from "@material-ui/core";
-import { makeStyles } from "@material-ui/styles";
-import { fontSize } from "@material-ui/system";
 import { TopicModel } from "../../models/topic";
+import { useFirebase } from "../Firebase";
+import Collection from "../../Collection";
+import { UserModel } from "../../models/user";
 
 interface TopicListitemHeader {
   topic: TopicModel;
   category?: string;
 }
 
-const useStyles = makeStyles(theme => ({
-  textPadding: {
-    padding: 12
-  },
-  dividerInset: {
-    marginTop: 2,
-    marginBottom: 2
-  },
-  paper: {
-    position: "relative"
-  }
-}));
-
 const TopicListitem: React.FunctionComponent<TopicListitemHeader> = ({
   topic
 }) => {
-  const classes = useStyles({});
+  const firebase = useFirebase();
+
+  const [profilePics, setProfilePics] = useState<string[]>([]);
+
+  useEffect(() => {
+    // Get profile pictures for joined people
+    let joined = Object.keys(topic.participants || {});
+    if (joined.length > 4) {
+      joined = joined.slice(0, 3);
+    }
+    const userGetPromises = joined.map(userId =>
+      firebase.firestore
+        .collection(Collection.Users)
+        .doc(userId)
+        .get()
+    );
+    Promise.all(userGetPromises).then(userDocs => {
+      const users = userDocs.map(userDoc => userDoc.data() as UserModel);
+      const profilePics = users
+        .map(user => user.photoId)
+        .filter(id => id && id !== "");
+      setProfilePics(profilePics);
+    });
+  }, [topic.participants]);
+
+  const communityCapitalized =
+    topic.categoryId.charAt(0).toUpperCase() + topic.categoryId.slice(1);
+
+  const profilePicElements = profilePics.map(photoId => {
+    return (
+      <div className="card-footer-avatar" key={photoId}>
+        <div>
+          <Image
+            publicId={photoId}
+            height="30"
+            width="30"
+            radius="max"
+            crop="fill"
+          />
+        </div>
+      </div>
+    );
+  });
+
   return (
     <Link href={`/communities/${topic.categoryId}/topics/${topic.id}`}>
-      <Paper elevation={2} square className={classes.paper}>
-        <Image publicId={topic.pictures[0]} height="300" width="300" />
-        <div className={classes.textPadding}>
-          <Typography variant="subtitle2">{topic.name}</Typography>
-          <Typography variant="caption">by Panasonic</Typography>
-          <Divider className={classes.dividerInset} variant="inset"></Divider>
-          <Typography variant="body2">17 likes</Typography>
+      <div className="col-md-4 col-sm-6">
+        <div className="card topic-card">
+          <div className="card-header"></div>
+          <div className="card-img">
+            <Image
+              className="media-photo media-cover"
+              publicId={topic.pictures[0]}
+              height="600"
+              width="600"
+              crop="fit"
+            />
+          </div>
+          <div className="card-body">
+            <h3 className="topic-details-name">
+              <a href="#">{topic.name}</a>
+            </h3>
+            <div className="topic-details-brand">
+              in{" "}
+              <Link href={`/communities/${topic.categoryId}`}>
+                <a>{communityCapitalized}</a>
+              </Link>
+            </div>
+          </div>
+          <div className="card-footer">
+            <div className="footer-left-side">
+              <div className="feed-card-footer">{profilePicElements}</div>
+            </div>
+          </div>
         </div>
-      </Paper>
+      </div>
     </Link>
   );
-  // return (
-  //   <Link href={`/categories/${props.pick.category}/picks/${props.pick.id}`}>
-  //     <li>
-  //       <strong>{props.pick.name}</strong>
-  //       <span>{props.pick.published ? "" : " - Unpublished"}</span>
-  //     </li>
-  //   </Link>
-  // );
 };
 
 export default TopicListitem;

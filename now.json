@@ -15,7 +15,11 @@
     },
     {
       "src": "/communities/([^/]+)/topics/([^/]+)",
-      "dest": "frontend/topic?category=$1&id=$2"
+      "dest": "frontend/topic/view?category=$1&id=$2"
+    },
+    {
+      "src": "/communities/([^/]+)/topics",
+      "dest": "frontend/topic?category=$1"
     },
     {
       "src": "/communities/([^/]+)",

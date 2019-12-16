@@ -2,7 +2,6 @@ import React from "react";
 import { useFirebase } from "../Firebase";
 import { useCollection } from "react-firebase-hooks/firestore/";
 import Collection from "../../Collection";
-import { Grid } from "@material-ui/core";
 import { useTopic } from "../../services/topic-service";
 import TopicListitem from "./TopicListitem";
 
@@ -32,12 +31,14 @@ const TopicList: React.FunctionComponent<TopicListHeader> = props => {
   const topicElements = topics.docs.map(topicDoc => {
     const topic = topicProvider.getTopic(topicDoc);
     return (
-      <Grid item key={topic.id}>
-        <TopicListitem category={props.category} topic={topic}></TopicListitem>
-      </Grid>
+      <TopicListitem category={props.category} topic={topic}></TopicListitem>
     );
   });
-  return <Grid container>{topicElements}</Grid>;
+  return (
+    <div className="container">
+      <div className="row">{topicElements}</div>
+    </div>
+  );
 };
 
 export default TopicList;

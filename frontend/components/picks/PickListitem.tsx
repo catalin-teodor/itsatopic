@@ -42,25 +42,6 @@ const PickListitem: React.FunctionComponent<PickListitemHeader> = ({
     });
   }, [pick.joined]);
 
-  const communityCapitalized =
-    pick.category.charAt(0).toUpperCase() + pick.category.slice(1);
-
-  const profilePicElements = profilePics.map(photoId => {
-    return (
-      <div className="card-footer-avatar" key={photoId}>
-        <div>
-          <Image
-            publicId={photoId}
-            height="30"
-            width="30"
-            radius="max"
-            crop="fill"
-          />
-        </div>
-      </div>
-    );
-  });
-
   useEffect(() => {
     // Get comment count for topic
     if (!pick.relatedTopicId || !pick.category) {
@@ -79,6 +60,25 @@ const PickListitem: React.FunctionComponent<PickListitemHeader> = ({
         }
       });
   }, [pick.relatedTopicId]);
+
+  const communityCapitalized =
+    pick.category.charAt(0).toUpperCase() + pick.category.slice(1);
+
+  const profilePicElements = profilePics.map(photoId => {
+    return (
+      <div className="card-footer-avatar" key={photoId}>
+        <div>
+          <Image
+            publicId={photoId}
+            height="30"
+            width="30"
+            radius="max"
+            crop="fill"
+          />
+        </div>
+      </div>
+    );
+  });
 
   return (
     <Link href={`/communities/${pick.category}/picks/${pick.id}`}>

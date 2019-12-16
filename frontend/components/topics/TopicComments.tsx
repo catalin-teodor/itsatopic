@@ -1,39 +1,25 @@
 import React, { useState, ReactElement } from "react";
-import { Image } from "cloudinary-react";
 import { useCollection } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
 import { useFirebase } from "../Firebase";
-import MUIRichTextEditor from "mui-rte";
 import { CommentModel } from "../../models/comment";
-import {
-  Typography,
-  Paper,
-  Grid,
-  Container,
-  Input,
-  Select
-} from "@material-ui/core";
-import DeleteComment from "./DeleteComment";
-import { EditorState, ContentState } from "draft-js";
-import { makeStyles } from "@material-ui/styles";
+import { Typography, Input, Select } from "@material-ui/core";
+import TopicComment from "./comments/TopicComment";
+import TopicCommentSearchBox from "./comments/TopicCommentSearchBox";
+import { InstantSearch, Configure } from "react-instantsearch-dom";
+import algoliasearch from "algoliasearch";
+import TopicCommentsStateResults from "./comments/TopicCommentsStateResults";
 
 interface TopicCommentsHeader {
   topicId: string;
   category: string;
 }
 
-const useStyles = makeStyles(theme => ({
-  photo: {
-    margin: 8
-  }
-}));
-
 const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
   topicId,
   category
 }) => {
   const firebase = useFirebase();
-  const classes = useStyles({});
 
   const [commentsQuery, setCommentsQuery] = useState(
     firebase.firestore
@@ -59,54 +45,48 @@ const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
       <Typography variant="subtitle1">Error loading comments</Typography>
     );
   } else {
+    const searchClient = algoliasearch(
+      process.env.algoliaAppId,
+      process.env.algoliaApiKey
+    );
+
     let commentWidgets = comments.docs.map(commentDoc => {
       const comment = commentDoc.data() as CommentModel;
       return (
-        <Grid item key={comment.id}>
-          <Paper>
-            <div className={classes.photo}>
-              {comment.creatorPhotoId ? (
-                <Image
-                  publicId={comment.creatorPhotoId}
-                  height="24"
-                  width="24"
-                ></Image>
-              ) : (
-                <div></div>
-              )}
-              <Typography style={{ marginLeft: 10 + "px" }}>
-                {comment.creatorName}
-              </Typography>
-            </div>
-
-            <MUIRichTextEditor
-              value={comment.text}
-              inlineToolbar={false}
-              readOnly
-            ></MUIRichTextEditor>
-
-            <DeleteComment comment={comment} />
-          </Paper>
-        </Grid>
+        <TopicComment key={commentDoc.id} comment={comment}></TopicComment>
       );
     });
+
     commentsElement = (
-      <Container>
-        <Grid container>
-          <Grid item>
-            <Typography variant="subtitle1">
-              See what our community has to say
-            </Typography>
-          </Grid>
-          <Grid item xs={2}>
-            <Input placeholder="Search topic"></Input>
-          </Grid>
-          <Grid item xs={2}>
-            <Select value="Sort by newest"></Select>
-          </Grid>
-          {commentWidgets}
-        </Grid>
-      </Container>
+      <div className="container">
+        {/* <InstantSearch
+          indexName="dev_comments"
+          searchClient={searchClient}
+          stalledSearchDelay={200}
+        > */}
+        {/* <Configure filters={`topicId:${topicId}`}> */}
+        <div className="row">
+          <div className="text-center">
+            <h3>See what our community has to say</h3>
+          </div>
+        </div>
+        {/* <div className="d-flex" */}
+        <div className="topic-comment-filters">
+          <div className="d-flex row justify-content-between">
+            <div className="col-md-6 col-sm-12">
+              {/* <TopicCommentSearchBox /> */}
+            </div>
+            <div className="col-md-6 col-sm-12 d-flex row-reverse">
+              <Select value="Sort by newest"></Select>
+            </div>
+          </div>
+        </div>
+        <div>{commentWidgets}</div>
+
+        {/* <TopicCommentsStateResults nonSearchItems={commentWidgets} />
+          </Configure>
+        </InstantSearch> */}
+      </div>
     );
   }
 

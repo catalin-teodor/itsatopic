@@ -1,4 +1,3 @@
-import ItsaTopicButton from "../misc/ItsaTopicButton";
 import { useState, useCallback } from "react";
 import { EditorState } from "draft-js";
 import Collection from "../../Collection";
@@ -9,10 +8,10 @@ import {
   Dialog,
   DialogTitle,
   DialogContent,
-  DialogActions,
-  Button
+  DialogActions
 } from "@material-ui/core";
 import MUIRichTextEditor from "mui-rte";
+import Button from "../controls/Button";
 
 interface NewCommentHeader {
   topicId: string;
@@ -39,7 +38,7 @@ const NewComment: React.FunctionComponent<NewCommentHeader> = ({
   );
 
   const saveComment = useCallback(
-    (commentData: string) => {
+    (commentData: string, commentText: string) => {
       const currentUserId = firebase.auth.currentUser.uid;
 
       const commRef = firebase.firestore
@@ -51,9 +50,11 @@ const NewComment: React.FunctionComponent<NewCommentHeader> = ({
         .doc();
       const comment: CommentModel = {
         text: commentData,
+        rawText: commentText,
         createDate: firebase.FieldValue.serverTimestamp() as any,
         id: commRef.id,
         creatorId: currentUserId,
+        likes: {},
         creatorPhotoId: currentUser.photoId,
         creatorName: currentUser.username,
         category,
@@ -80,9 +81,9 @@ const NewComment: React.FunctionComponent<NewCommentHeader> = ({
   );
   return (
     <div>
-      <ItsaTopicButton onClick={() => setShowNewComment(true)}>
+      <Button onClick={() => setShowNewComment(true)}>
         Contribute to the topic
-      </ItsaTopicButton>
+      </Button>
       <Dialog
         open={showNewComment}
         onClose={() => setShowNewComment(false)}
@@ -100,14 +101,12 @@ const NewComment: React.FunctionComponent<NewCommentHeader> = ({
               error={inputHasError}
               onChange={changeEditorState}
               inlineToolbar={true}
-              onSave={saveComment}
+              onSave={data => saveComment(data, "")}
             ></MUIRichTextEditor>
           </form>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setShowNewComment(false)} color="primary">
-            Cancel
-          </Button>
+          <Button onClick={() => setShowNewComment(false)}>Cancel</Button>
         </DialogActions>
       </Dialog>
     </div>

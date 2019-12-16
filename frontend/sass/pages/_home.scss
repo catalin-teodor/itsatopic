@@ -431,3 +431,79 @@
   text-align: center;
   color: #888b8d;
 }
+
+// ------------ TOPIC PAGE --------------
+.topic-image-container {
+  display: flex;
+}
+
+.topic-image {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.topic-description {
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+
+.btn {
+  font-weight: normal;
+}
+
+.topic-lower-side {
+  background-color: #eeeeee;
+  padding-top: 2em;
+  padding-left: 5em;
+  padding-right: 5em;
+}
+
+.topic-upper-side {
+  padding: 5em;
+}
+
+.row-reverse {
+  flex-direction: row-reverse;
+}
+
+.topic-comment-filters {
+  margin: 1em;
+}
+
+.topic-comment {
+  background-color: white;
+  margin: 2em;
+  padding: 2em;
+}
+
+.justify-content-between {
+  justify-content: space-between;
+}
+
+.topic-comment-like-count {
+  margin-right: 5px;
+}
+
+.topic-comment-like-button {
+  border: none;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  overflow: visible;
+
+  background: transparent;
+
+  /* inherit font & color from ancestor */
+  color: inherit;
+  font: inherit;
+
+  /* Normalize `line-height`. Cannot be changed from `normal` in Firefox 4+. */
+  line-height: normal;
+
+  /* Corrects font smoothing for webkit */
+  -webkit-font-smoothing: inherit;
+  -moz-osx-font-smoothing: inherit;
+
+  /* Corrects inability to style clickable `input` types in iOS */
+  -webkit-appearance: none;
+}

@@ -4,12 +4,14 @@ import Firebase, { FirebaseContext } from "../components/Firebase";
 import Collection from "../Collection";
 import PropType from "prop-types";
 import { TopicModel } from "../models/topic";
+import { CommentModel } from "../models/comment";
 
 const TopicContext = createContext(null);
 
 interface TopicServiceHeader {
   createTopic: (data: CreateTopicHeader) => Promise<void>;
   getTopic: (data: firebase.firestore.DocumentSnapshot) => TopicModel;
+  likeComment: (data: LikeCommentHeader) => Promise<void>;
 }
 
 export const TopicProvider = props => {
@@ -17,7 +19,8 @@ export const TopicProvider = props => {
 
   const value: TopicServiceHeader = {
     createTopic: props.createTopic || (data => createTopic(firebase, data)),
-    getTopic: props.getTopic || (data => getTopic(data))
+    getTopic: props.getTopic || (data => getTopic(data)),
+    likeComment: props.likeComment || (data => likeComment(firebase, data))
   };
 
   return (
@@ -30,6 +33,7 @@ export const TopicProvider = props => {
 TopicProvider.propTypes = {
   createTopic: PropType.func,
   getTopic: PropType.func,
+  likeComment: PropType.func,
   children: PropType.any
 };
 
@@ -83,4 +87,31 @@ const createTopic = async (
   };
   await topicRef.set(topicModel);
   return topicRef.id;
+};
+
+interface LikeCommentHeader {
+  comment: CommentModel;
+}
+
+const likeComment = async (
+  firebase: Firebase,
+  data: LikeCommentHeader
+): Promise<void> => {
+  const currentUser = firebase.auth.currentUser;
+  const isAlreadyLiking = Object.keys(data.comment.likes || {}).includes(
+    currentUser.uid
+  );
+  const updateDoc = {};
+  updateDoc[`likes.${currentUser.uid}`] = isAlreadyLiking
+    ? firebase.FieldValue.delete()
+    : true;
+
+  const commentRef = firebase.firestore
+    .collection(Collection.Categories)
+    .doc(data.comment.category)
+    .collection(Collection.Topics)
+    .doc(data.comment.topicId)
+    .collection(Collection.Comments)
+    .doc(data.comment.id);
+  return commentRef.update(updateDoc);
 };
