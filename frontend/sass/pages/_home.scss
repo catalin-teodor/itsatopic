@@ -507,3 +507,25 @@
   /* Corrects inability to style clickable `input` types in iOS */
   -webkit-appearance: none;
 }
+
+// ----------------- LOGIN PAGE -----------------------
+
+.login-button {
+  margin-top: 15px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// ------------------ REGISTER PAGE ------------------
+.register-profile-picture {
+  margin: auto;
+}
+
+.uploaded {
+  display: flex;
+  justify-content: center;
+
+  .cloudinary-thumbnail img {
+    border: none !important;
+  }
+}
