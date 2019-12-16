@@ -10,14 +10,30 @@ class ItsaTopicDocument extends Document {
   render() {
     return (
       <Html>
-        <Head />
+        <Head>
+              
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-154699599-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-154699599-1');
+</script>
+        
+        </Head>
         <body>
           <Main />
-          <NextScript />
+                    <NextScript />
           <script
             src="https://widget.cloudinary.com/v2.0/global/all.js"
             type="text/javascript"
           ></script>
+//
+//
+//
+
+
         </body>
       </Html>
     );
