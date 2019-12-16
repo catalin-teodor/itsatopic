@@ -138,7 +138,11 @@ const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
             </div>
           </div>
 
-          <TopicCommentsStateResults nonSearchItems={commentWidgets} />
+          <TopicCommentsStateResults
+            nonSearchItems={commentWidgets}
+            topicId={topicId}
+            category={category}
+          />
         </InstantSearch>
       </div>
     );

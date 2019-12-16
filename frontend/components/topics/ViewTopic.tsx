@@ -116,8 +116,6 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
             <div className="topic-description">
               <p>{topic.description}</p>
             </div>
-
-            <NewComment topicId={id} category={category} />
           </div>
 
           {/* <Grid container justify="space-around" alignItems="stretch">

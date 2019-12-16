@@ -489,10 +489,19 @@
 }
 
 .topic-comment-like-count {
-  margin-right: 5px;
+  margin-right: 10px;
+  margin-left: 10px;
 }
 
-.topic-comment-like-button {
+.edit-comment-save {
+  margin-right: 10px;
+}
+
+.comment-edit-button-text {
+  margin-left: 5px;
+}
+
+.normalize-button {
   border: none;
   margin: 0;
   padding: 0;
@@ -514,6 +523,15 @@
 
   /* Corrects inability to style clickable `input` types in iOS */
   -webkit-appearance: none;
+}
+
+.topic-new-comment-save-button {
+  margin-top: 10px;
+  margin-left: auto;
+}
+
+.topic-new-comment-save-container {
+  display: flex;
 }
 
 // ----------------- LOGIN PAGE -----------------------
