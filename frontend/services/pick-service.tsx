@@ -43,7 +43,6 @@ interface CreatePickHeader {
   price: number;
   pictures: string[];
   description: string;
-  vendorId: string;
   minimumInterested: number;
   relatedTopicId?: string;
   relatedPicks?: { [pickId: string]: any };
@@ -76,8 +75,9 @@ const createPick = async (
     .doc();
   const currentUser = firebase.auth.currentUser;
 
+  let shouldAddPickIdToTopic = false;
   let relatedTopicId = data.relatedTopicId;
-  if (relatedTopicId) {
+  if (!relatedTopicId) {
     const topicRef = firebase.firestore
       .collection(Collection.Categories)
       .doc(data.category)
@@ -96,6 +96,8 @@ const createPick = async (
     };
     await topicRef.set(topicModel);
     relatedTopicId = topicRef.id;
+  } else {
+    shouldAddPickIdToTopic = true;
   }
 
   const pickObj: PickModel = {
@@ -108,7 +110,7 @@ const createPick = async (
     id: pickRef.id,
     category: data.category,
     creatorId: currentUser.uid,
-    vendorId: data.vendorId,
+    vendorId: currentUser.uid,
     published: false,
     joined: {},
     minimumInterested: data.minimumInterested,
@@ -117,5 +119,15 @@ const createPick = async (
     createDate: firebase.FieldValue.serverTimestamp() as any
   };
   await pickRef.set(pickObj);
+  if (shouldAddPickIdToTopic) {
+    await firebase.firestore
+      .collection(Collection.Categories)
+      .doc(data.category)
+      .collection(Collection.Topics)
+      .doc(data.relatedTopicId)
+      .update({
+        associatedPickId: pickRef.id
+      });
+  }
   return pickRef.id;
 };

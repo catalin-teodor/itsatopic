@@ -4,59 +4,12 @@ import { useDocument, useCollection } from "react-firebase-hooks/firestore";
 import { useFirebase } from "../Firebase";
 import Collection from "../../Collection";
 import { TopicModel } from "../../models/topic";
-import NewComment from "./NewComment";
 import TopicComments from "./TopicComments";
-
-const useStyle = makeStyles({
-  upperSide: {
-    backgroundColor: "white",
-    display: "flex",
-    padding: 45
-  },
-
-  writingPadding: {
-    paddingTop: 2
-    // paddingBottom: 5
-  },
-
-  buttonMargin: {
-    marginTop: 10,
-    marginBottom: 10
-  },
-  imageContainer: {
-    marginTop: 20,
-    marginBottom: 5,
-    display: "flex"
-  },
-  image: {
-    marginLeft: "auto",
-    marginRight: "auto"
-  },
-  name: {
-    textAlign: "center",
-    marginLeft: "auto",
-    marginRight: "auto"
-  },
-  upperGridNumber: {
-    textAlign: "center"
-  },
-  upperGridDescription: {
-    textAlign: "center"
-  },
-  upperGridContainer: {
-    marginTop: 2,
-    marginBottom: 5
-  },
-  // Finished upper side
-  lowerSide: {},
-  lowerFilterGridContainer: {
-    margin: 2
-  },
-  lowerSideTitle: {
-    margin: 10,
-    textAlign: "center"
-  }
-});
+import { usePermissions } from "../../hooks/usePermissions";
+import { UserRole } from "../../models/user";
+import Link from "next/link";
+import NewPick from "../picks/NewPick";
+import { PickProvider } from "../../services/pick-service";
 
 interface ViewTopicHeader {
   id: string;
@@ -75,8 +28,11 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
     .collection(Collection.Topics)
     .doc(id);
   const [topicDoc, loadingTopic, errorTopic] = useDocument(topicQuery);
-
-  const classes = useStyle({});
+  const [
+    isVendor,
+    loadingPermissions,
+    errorLoadingPermissions
+  ] = usePermissions(UserRole.Vendor);
 
   if (loadingTopic) {
     return (
@@ -116,14 +72,29 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
             <div className="topic-description">
               <p>{topic.description}</p>
             </div>
-          </div>
 
-          {/* <Grid container justify="space-around" alignItems="stretch">
-            <Grid item>
-              <Image publicId={topic.pictures[0]} height="300" width="300" />
-            </Grid>
-            <Grid item xs={6}>
-               */}
+            {topic.associatedPickId ? (
+              <Link
+                href={`/communities/${category}/picks/${topic.associatedPickId}`}
+              >
+                <button className="btn btn-primary">Go to pick</button>
+              </Link>
+            ) : (
+              <></>
+            )}
+            {!topic.associatedPickId && isVendor ? (
+              <PickProvider>
+                <NewPick
+                  category={category}
+                  existingDescription={topic.description}
+                  existingTitle={topic.name}
+                  topicId={id}
+                />
+              </PickProvider>
+            ) : (
+              <></>
+            )}
+          </div>
 
           {/* TODO: Readd once we clarify the like concept */}
           {/* <Typography variant="subtitle1">17 people like this</Typography> */}

@@ -107,7 +107,7 @@ const NewComment: React.FunctionComponent<NewCommentHeader> = ({
           className="btn btn-default topic-new-comment-save-button"
           onClick={saveComment}
         >
-          Save
+          Post
         </button>
       </div>
     </div>

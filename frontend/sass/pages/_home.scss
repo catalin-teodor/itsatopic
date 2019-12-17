@@ -555,3 +555,17 @@
     border: none !important;
   }
 }
+
+// -------------- NEW PICK PAGE ---------------
+
+.new-pick-form {
+  .input-group,
+  .new-pick-select-photos,
+  .end-date-label {
+    margin-top: 20px;
+  }
+
+  .end-date-container {
+    margin-top: 0;
+  }
+}

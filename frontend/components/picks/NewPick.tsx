@@ -1,38 +1,23 @@
 import React, { useCallback, useState } from "react";
-import TextField from "@material-ui/core/TextField";
 import {
-  MuiPickersUtilsProvider,
-  KeyboardDatePicker
-} from "@material-ui/pickers";
-import MomentUtils from "@date-io/moment";
-import moment, { Moment } from "moment";
-import {
-  Select,
-  MenuItem,
-  FormGroup,
-  FormControlLabel,
-  Checkbox,
-  Button,
   DialogActions,
   DialogContent,
   Dialog,
-  DialogTitle,
-  Typography
+  DialogTitle
 } from "@material-ui/core";
-import { EditorState } from "draft-js";
+import { EditorState, ContentState } from "draft-js";
 import MUIRichTextEditor from "mui-rte";
-import { InstantSearch } from "react-instantsearch-dom";
 import { usePick } from "../../services/pick-service";
 import { Currency } from "../../models/pick";
 import { useRouter } from "next/router";
-import { usePermissions } from "../../hooks/usePermissions";
-import { UserRole } from "../../models/user";
-import algoliasearch from "algoliasearch/lite";
-import Autocomplete from "../Autocomplete";
-import ItsaTopicButton from "../misc/ItsaTopicButton";
+import DayPickerInput from "react-day-picker/DayPickerInput";
+require("react-day-picker/lib/style.css");
 
 interface NewPickHeader {
   category: string;
+  existingTitle?: string;
+  existingDescription?: string;
+  topicId: string;
 }
 
 const NewPick: React.FunctionComponent<NewPickHeader> = props => {
@@ -40,20 +25,24 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
   const [priceCurrency, setPriceCurrency] = useState(Currency.USD);
   const [priceValue, setPriceValue] = useState("0");
   const [minimumNumberValue, setMinimumNumberValue] = useState("0");
-  const [name, setName] = useState("");
-  const [vendorId, setVendorId] = useState("");
+  const [name, setName] = useState(props.existingTitle || "");
+  const [bufferValue, setBufferValue] = useState("0");
   const [photos, setPhotos] = useState([] as string[]);
   const [showPick, setShowPick] = useState(false);
   const [descriptionEditorState, setDescriptionEditorState] = useState(
-    EditorState.createEmpty()
+    props.existingDescription
+      ? EditorState.createWithContent(
+          ContentState.createFromText(props.existingDescription)
+        )
+      : EditorState.createEmpty()
   );
 
   const [nameHasError, setNameHasError] = useState(false);
   const [descriptionHasError, setDescriptionHasError] = useState(false);
   const [priceHasError, setPriceHasError] = useState(false);
   const [endDateHasError, setEndDateHasError] = useState(false);
+  const [bufferHasError, setBufferHasError] = useState(false);
   const [photosHaveError, setPhotosHaveError] = useState(false);
-  const [vendorHasError, setVendorHasError] = useState(false);
   const [minimumNumberHasError, setMinimumNumberHasError] = useState(false);
 
   const pickService = usePick();
@@ -77,10 +66,10 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
   );
 
   const changeEndDate = useCallback(
-    (date: Moment) => {
+    (date: Date) => {
       let hasError: boolean = false;
       if (date) {
-        setEndDate(date.toDate());
+        setEndDate(date);
       } else {
         hasError = true;
       }
@@ -109,6 +98,13 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
       setMinimumNumberValue(event.target.value);
     },
     [setMinimumNumberValue]
+  );
+
+  const changeBuffer = useCallback(
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      setBufferValue(event.target.value);
+    },
+    [setBufferValue]
   );
 
   //#endregion
@@ -149,6 +145,16 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
     return hasError;
   }, [priceValue, setPriceHasError]);
 
+  const blurBuffer = useCallback(() => {
+    let hasError: boolean = false;
+    const num = Number(bufferValue);
+    if (isNaN(num)) {
+      hasError = true;
+    }
+    setBufferHasError(hasError);
+    return hasError;
+  }, [bufferValue, setBufferHasError]);
+
   const blurMinimumNumber = useCallback(() => {
     let hasError: boolean = false;
     const num = Number(minimumNumberValue);
@@ -168,15 +174,6 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
     return hasError;
   }, [photos, setPhotosHaveError]);
 
-  const displayVendorError = useCallback(() => {
-    let hasError: boolean = false;
-    if (!vendorId) {
-      hasError = true;
-    }
-    setVendorHasError(hasError);
-    return hasError;
-  }, [vendorId, setVendorHasError]);
-
   //#endregion
 
   const selectProfilePicture = useCallback(
@@ -187,8 +184,10 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
         {
           cloudName: cloudName,
           uploadPreset: "pick_pictures",
-          multiple: true,
+          multiple: false,
           clientAllowedFormats: ["png", "jpg"],
+          croppingAspectRatio: 1,
+          showSkipCropButton: false,
           maxImageWidth: 2048,
           maxImageHeight: 2048,
           thumbnails: ".uploaded",
@@ -210,10 +209,6 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
     []
   );
 
-  const goHome = useCallback(() => {
-    router.push("/");
-  }, [router]);
-
   const cancel = useCallback(() => {
     setShowPick(false);
   }, [setShowPick]);
@@ -227,8 +222,7 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
         blurDescription() ||
         blurPrice() ||
         displayPhotosError() ||
-        displayVendorError() ||
-        changeEndDate(moment(endDate))
+        changeEndDate(endDate)
       ) {
         return;
       }
@@ -243,8 +237,8 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
           currency: priceCurrency,
           price: parseFloat(priceValue),
           pictures: photos,
+          relatedTopicId: props.topicId,
           category: props.category,
-          vendorId: vendorId,
           minimumInterested: parseInt(minimumNumberValue)
         })
         .then(pickId => {
@@ -261,8 +255,6 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
       descriptionHasError,
       priceHasError,
       priceCurrency,
-      vendorHasError,
-      vendorId,
       photosHaveError,
       endDateHasError,
       name,
@@ -280,31 +272,22 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
     ]
   );
 
-  const [hasPermissions, loadingPermissions, errorPermissions] = usePermissions(
-    UserRole.Moderator
-  );
-  if (loadingPermissions) {
-    return <p>Loading...</p>;
-  }
-
-  if (errorPermissions) {
-    return <p>Error loading!</p>;
-  }
-
-  if (!hasPermissions) {
-    return (
-      <div>
-        <p>You do not currently have permissions to access this page.</p>
-        <button onClick={goHome}>Go home</button>
-      </div>
-    );
-  }
+  const addErrorIfNecesarry = (
+    hasError: boolean,
+    existingClassName: string,
+    errorClass: string
+  ) => {
+    if (hasError) {
+      return (existingClassName += " " + errorClass);
+    }
+    return existingClassName;
+  };
 
   return (
     <div>
-      <ItsaTopicButton onClick={() => setShowPick(true)}>
-        New pick
-      </ItsaTopicButton>
+      <button className="btn btn-primary" onClick={() => setShowPick(true)}>
+        Create pick
+      </button>
       <Dialog
         open={showPick}
         onClose={() => setShowPick(false)}
@@ -312,22 +295,37 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
       >
         <DialogTitle id="new-pick-dialog-title">New pick</DialogTitle>
         <DialogContent>
-          <MuiPickersUtilsProvider utils={MomentUtils}>
-            <form noValidate autoComplete="off">
-              <TextField
+          <form noValidate autoComplete="off" className="new-pick-form">
+            <div
+              className={addErrorIfNecesarry(
+                nameHasError,
+                "input-group",
+                "has-error"
+              )}
+            >
+              <label htmlFor="pickName">Name</label>
+              <input
+                className={addErrorIfNecesarry(
+                  nameHasError,
+                  "form-control",
+                  "form-control-danger"
+                )}
                 id="pickName"
-                label="Name"
                 value={name}
                 required
-                error={nameHasError}
-                helperText={
-                  nameHasError
-                    ? "Name must be at least 3 characters long."
-                    : null
-                }
                 onChange={changeName}
                 onBlur={blurName}
-              ></TextField>
+              />
+              {nameHasError ? (
+                <div className="form-control-feedback">
+                  Please make sure you have entered a valid name.
+                </div>
+              ) : (
+                <></>
+              )}
+            </div>
+
+            <div className="input-group">
               <MUIRichTextEditor
                 label={
                   descriptionHasError
@@ -336,96 +334,156 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
                 }
                 error={descriptionHasError}
                 onChange={changeEditorState}
-                inlineToolbar={true}
               ></MUIRichTextEditor>
-              <KeyboardDatePicker
-                margin="normal"
-                required
-                minDate={new Date()}
-                id="endDate"
-                label="End date"
-                helperText={
-                  endDateHasError ? "An end date must be provided." : null
+            </div>
+
+            <label htmlFor="pickEndDate" className="end-date-label">
+              End date
+            </label>
+            <DayPickerInput
+              inputProps={{ class: "form-control" }}
+              classNames={{
+                container: "input-group end-date-container",
+                overlay: "",
+                overlayWrapper: "DayPickerInput-OverlayWrapper"
+              }}
+              dayPickerProps={{
+                disabledDays: {
+                  before: new Date()
                 }
-                value={endDate}
-                error={endDateHasError}
-                onChange={changeEndDate}
-                format="DD/MM/YYYY"
-              ></KeyboardDatePicker>
-              <FormGroup row>
-                <Select value={priceCurrency} onChange={selectCurrency}>
-                  <MenuItem value="USD">$</MenuItem>
-                  <MenuItem value="EUR">€</MenuItem>
-                  <MenuItem value="RON">RON</MenuItem>
-                </Select>
-                <TextField
-                  id="priceValueEntry"
-                  label="Price"
-                  required
-                  helperText={
-                    priceHasError ? "A valid price must be specified." : null
-                  }
-                  onBlur={blurPrice}
-                  error={priceHasError}
-                  value={priceValue}
-                  onChange={changePrice}
-                ></TextField>
-              </FormGroup>
-              <FormGroup row>
-                <TextField
-                  id="minimumInterestedEntry"
-                  label="Minimum number of people interested"
-                  required
-                  helperText={
-                    minimumNumberHasError
-                      ? "A valid number must be specified."
-                      : null
-                  }
-                  onBlur={blurMinimumNumber}
-                  error={minimumNumberHasError}
-                  value={minimumNumberValue}
-                  onChange={changeMinimumNumber}
-                ></TextField>
-              </FormGroup>
+              }}
+              onDayChange={(day, mod, input) => changeEndDate(day)}
+              value={endDate}
+            />
 
-              <InstantSearch
-                searchClient={algoliasearch(
-                  process.env.algoliaAppId,
-                  process.env.algoliaApiKey
-                )}
-                indexName="dev_users"
-              >
-                <Autocomplete
-                  onSuggestionSelected={vendor => {
-                    setVendorId(vendor.id);
-                    setVendorHasError(false);
-                  }}
-                  label="Vendor"
-                  placeholder="Choose a vendor"
-                  error={vendorHasError}
-                  helperText={vendorHasError ? "Please choose a vendor!" : ""}
-                ></Autocomplete>
-              </InstantSearch>
+            <div
+              className={addErrorIfNecesarry(
+                priceHasError,
+                "input-group",
+                "has-error"
+              )}
+            >
+              <label htmlFor="pickPrice">Price </label>
 
-              <button onClick={selectProfilePicture}>Select photos</button>
-              <div>
-                {photosHaveError ? (
-                  <p>At least one photo must be provided.</p>
-                ) : (
-                  <div></div>
-                )}
+              <div className="row">
+                <div className="col-md-5">
+                  <input
+                    className="form-control"
+                    value={priceCurrency}
+                    onChange={selectCurrency}
+                    id="pickCurrency"
+                  />
+                </div>
+
+                <div className="col-md-7">
+                  <input
+                    onBlur={blurPrice}
+                    className={addErrorIfNecesarry(
+                      priceHasError,
+                      "form-control",
+                      "form-control-danger"
+                    )}
+                    type="number"
+                    value={priceValue}
+                    onChange={changePrice}
+                    id="pickPrice"
+                  />
+                </div>
               </div>
-              <div className="uploaded"></div>
-            </form>
-          </MuiPickersUtilsProvider>
+              {priceHasError ? (
+                <div className="form-control-feedback">
+                  Please make sure you have entered a valid price.
+                </div>
+              ) : (
+                <></>
+              )}
+            </div>
+
+            <div
+              className={addErrorIfNecesarry(
+                minimumNumberHasError,
+                "input-group",
+                "has-error"
+              )}
+            >
+              <label htmlFor="pickMinimumInterested">
+                Minimum number of people interested
+              </label>
+              <input
+                className={addErrorIfNecesarry(
+                  minimumNumberHasError,
+                  "form-control",
+                  "form-control-danger"
+                )}
+                id="pickMinimumInterested"
+                value={minimumNumberValue}
+                required
+                type="number"
+                onChange={changeMinimumNumber}
+                onBlur={blurMinimumNumber}
+              />
+              {minimumNumberHasError ? (
+                <div className="form-control-feedback">
+                  Please make sure you have entered a valid number.
+                </div>
+              ) : (
+                <></>
+              )}
+            </div>
+
+            <div
+              className={addErrorIfNecesarry(
+                bufferHasError,
+                "input-group",
+                "has-error"
+              )}
+            >
+              <label htmlFor="pickBuffer">Buffer</label>
+              <input
+                className={addErrorIfNecesarry(
+                  bufferHasError,
+                  "form-control",
+                  "form-control-danger"
+                )}
+                id="pickBuffer"
+                onBlur={blurBuffer}
+                type="number"
+                value={bufferValue}
+                required
+                onChange={changeBuffer}
+              />
+              {bufferHasError ? (
+                <div className="form-control-feedback">
+                  Please make sure you have entered a valid number.
+                </div>
+              ) : (
+                <></>
+              )}
+            </div>
+
+            <button
+              className="btn btn-primary new-pick-select-photos"
+              onClick={selectProfilePicture}
+            >
+              Select photos
+            </button>
+            <div>
+              {photosHaveError ? (
+                <p>At least one photo must be provided.</p>
+              ) : (
+                <div></div>
+              )}
+            </div>
+            <div className="uploaded"></div>
+          </form>
         </DialogContent>
         <DialogActions>
-          <Button onClick={cancel} color="primary">
+          <button className="btn btn-default" onClick={cancel}>
             Cancel
-          </Button>
-          <Button onClick={submitForm} color="primary" autoFocus>
+          </button>
+          <button className="btn btn-primary" onClick={submitForm}>
             Create
-          </Button>
+          </button>
         </DialogActions>
       </Dialog>
     </div>
