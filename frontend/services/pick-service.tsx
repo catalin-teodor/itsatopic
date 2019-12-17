@@ -11,6 +11,7 @@ const PickContext = createContext(null);
 interface PickServiceHeader {
   createPick: (data: CreatePickHeader) => Promise<void>;
   getPick: (pickDoc: firebase.firestore.DocumentSnapshot) => PickModel;
+  likePick: (pick: PickModel) => Promise<void>;
 }
 
 export const PickProvider = props => {
@@ -18,17 +19,13 @@ export const PickProvider = props => {
 
   const value: PickServiceHeader = {
     createPick: props.createPick || (data => createPick(firebase, data)),
-    getPick: props.getPick || (data => getPick(data))
+    getPick: props.getPick || (data => getPick(data)),
+    likePick: props.likePick || (pick => likePick(firebase, pick))
   };
 
   return (
     <PickContext.Provider value={value}>{props.children}</PickContext.Provider>
   );
-};
-
-PickProvider.propTypes = {
-  createPick: PropType.func,
-  children: PropType.any
 };
 
 export const usePick = (): PickServiceHeader => {
@@ -62,6 +59,24 @@ const getPick = (pickDoc: firebase.firestore.DocumentSnapshot): PickModel => {
   pick.endDate = endDate;
   pick.createDate = createDate;
   return pick;
+};
+
+const likePick = async (firebase: Firebase, pick: PickModel) => {
+  const currentUser = firebase.auth.currentUser;
+  if (!currentUser) {
+    return;
+  }
+  const updateDoc = {};
+
+  updateDoc[`likes.${currentUser.uid}`] = pick.likes[currentUser.uid]
+    ? firebase.FieldValue.delete()
+    : true;
+  return firebase.firestore
+    .collection(Collection.Categories)
+    .doc(pick.category)
+    .collection(Collection.Picks)
+    .doc(pick.id)
+    .update(updateDoc);
 };
 
 const createPick = async (
@@ -106,6 +121,7 @@ const createPick = async (
     endDate: data.endDate,
     currency: data.currency,
     price: data.price,
+    likes: {},
     pictures: data.pictures,
     id: pickRef.id,
     category: data.category,

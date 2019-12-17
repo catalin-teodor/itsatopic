@@ -17,7 +17,8 @@ export interface PickModel {
   createDate: Date;
   vendorId: string;
   published: boolean;
-  joined: { [userId: string]: any };
+  joined: { [userId: string]: boolean };
+  likes: { [userId: string]: boolean };
   minimumInterested: number;
   relatedTopicId: string;
   relatedPicks: { [userId: string]: string }; // We should store the category id as the value

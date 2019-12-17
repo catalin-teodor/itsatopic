@@ -1,70 +1,19 @@
-import {
-  makeStyles,
-  Container,
-  Typography,
-  Grid,
-  LinearProgress
-} from "@material-ui/core";
+import { Container, Typography } from "@material-ui/core";
 import { Image } from "cloudinary-react";
 import { useDocument } from "react-firebase-hooks/firestore";
 import { useFirebase } from "../Firebase";
 import Collection from "../../Collection";
-import { ReactElement, useEffect, useState } from "react";
+import { ReactElement, useEffect, useState, useCallback } from "react";
 import PickListitem from "../picks/PickListitem";
 import { PickModel } from "../../models/pick";
 import JoinPick from "./JoinPick";
 import moment from "moment";
-
-const useStyle = makeStyles({
-  upperSide: {
-    backgroundColor: "white",
-    display: "flex",
-    padding: 15
-  },
-
-  writingPadding: {
-    paddingTop: 5,
-    paddingBottom: 5
-  },
-
-  buttonMargin: {
-    marginTop: 10,
-    marginBottom: 10
-  },
-  imageContainer: {
-    marginTop: 20,
-    marginBottom: 5,
-    display: "flex"
-  },
-  image: {
-    marginLeft: "auto",
-    marginRight: "auto"
-  },
-  name: {
-    textAlign: "center",
-    marginLeft: "auto",
-    marginRight: "auto"
-  },
-  upperGridNumber: {
-    textAlign: "center"
-  },
-  upperGridDescription: {
-    textAlign: "center"
-  },
-  upperGridContainer: {
-    marginTop: 2,
-    marginBottom: 5
-  },
-  // Finished upper side
-  lowerSide: {},
-  lowerFilterGridContainer: {
-    margin: 2
-  },
-  lowerSideTitle: {
-    margin: 10,
-    textAlign: "center"
-  }
-});
+import { usePick } from "../../services/pick-service";
+import { UserModel } from "../../models/user";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faHeart, faLink, faCompass } from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
+import { useCurrentUser } from "../../hooks/useCurrentUser";
 
 interface ViewPickHeader {
   id: string;
@@ -76,6 +25,9 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
   category
 }) => {
   const firebase = useFirebase();
+  const pickService = usePick();
+  const [currentUser] = useCurrentUser();
+
   const [pickDoc, loadingPick, errorPick] = useDocument(
     firebase.firestore
       .collection(Collection.Categories)
@@ -83,12 +35,13 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
       .collection(Collection.Picks)
       .doc(id)
   );
-  const classes = useStyle({});
 
   const [relatedPicks, setRelatedPicks] = useState<PickModel[]>();
   const [errorLoadingRelatedPicks, setErrorLoadingRelatedPicks] = useState(
     false
   );
+
+  const [joinedUsers, setJoinedUsers] = useState<UserModel[]>();
 
   useEffect(() => {
     // Load related picks
@@ -116,6 +69,29 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
       });
   }, [pickDoc]);
 
+  useEffect(() => {
+    // Load joined users
+    if (!pickDoc) {
+      return;
+    }
+
+    const userIds = (pickDoc.data() as PickModel).joined || {};
+    const userPromises = Object.keys(userIds).map(userId =>
+      firebase.firestore
+        .collection(Collection.Users)
+        .doc(userId)
+        .get()
+    );
+    Promise.all(userPromises).then(joinedUserDocs => {
+      const users = joinedUserDocs.map(doc => doc.data() as UserModel);
+      setJoinedUsers(users);
+    });
+  }, [pickDoc]);
+
+  const likePick = useCallback(() => {
+    pickService.likePick(pickDoc.data() as PickModel);
+  }, [pickService, pickDoc]);
+
   if (loadingPick) {
     return (
       <Container>
@@ -132,104 +108,200 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
     );
   }
 
-  const pick = pickDoc.data() as PickModel;
+  const pick = pickService.getPick(pickDoc);
+
+  let joinPicElements = (joinedUsers || []).slice(0, 3).map(user => {
+    return (
+      <div className="card-footer-avatar" key={user.photoId}>
+        <Image
+          publicId={user.photoId}
+          height="30"
+          width="30"
+          radius="max"
+          crop="fill"
+          className="card-avatar"
+        />
+      </div>
+    );
+  });
 
   let lowerSideComponent: ReactElement;
   let relatedTitle = (
-    <Typography variant="h6" className={classes.lowerSideTitle}>
-      RELATED
-    </Typography>
+    <h3 className="pick-lower-side-title text-center">RELATED</h3>
   );
   if (loadingPick || errorPick) {
     lowerSideComponent = <></>;
   } else if (!relatedPicks) {
     lowerSideComponent = (
-      <div className={classes.lowerSide}>
+      <div className="pick-lower-side">
         {relatedTitle}
         <Typography variant="body1">Loading related picks</Typography>
       </div>
     );
   } else if (errorLoadingRelatedPicks) {
     lowerSideComponent = (
-      <div className={classes.lowerSide}>
+      <div className="pick-lower-side">
         {relatedTitle}
         <Typography variant="body1">Error loading related picks</Typography>
       </div>
     );
+  }
+  if (!relatedPicks || relatedPicks.length === 0) {
+    lowerSideComponent = <></>;
   } else {
     const pickArray = relatedPicks.map(doc => (
-      <Grid item key={doc.id}>
-        <PickListitem pick={doc}></PickListitem>
-      </Grid>
+      <div className="related-pick">
+        <PickListitem pick={doc} key={doc.id}></PickListitem>
+      </div>
     ));
     lowerSideComponent = (
-      <div className={classes.lowerSide}>
+      <div className="pick-lower-side">
         {relatedTitle}
-        <Container>
-          <Grid container spacing={10}>
-            {pickArray}
-          </Grid>
-        </Container>
+        <div className="container">
+          <div className="row">{pickArray}</div>
+        </div>
       </div>
     );
   }
 
+  let numberOfInterestedPeople =
+    (Object.keys(pick.joined || {}).length / (pick.minimumInterested || 0)) *
+    100;
+  if (numberOfInterestedPeople > 100) {
+    numberOfInterestedPeople = 100;
+  }
+
+  const remainingDaysForPick = moment(pick.endDate).diff(new Date(), "days");
+
   return (
     <div>
-      <div className={classes.upperSide}>
-        <Container>
-          <Grid container justify="space-around" alignItems="stretch">
-            <Grid item>
-              <Image publicId={pick.pictures[0]} height="300" width="300" />
-            </Grid>
-            <Grid item>
-              <LinearProgress
-                variant="determinate"
-                value={
-                  ((Object.keys(pick.joined || {}).length || 0) /
-                    (pick.minimumInterested || 0)) *
-                  100
-                }
-                color="primary"
+      <div className="pick-upper-side">
+        <div className="container">
+          <div className="row">
+            <h1 className="h2 text-center pick-name">{pick.name}</h1>
+          </div>
+          <div className="row">
+            <div className="topic-image-container col-md-6 col-sm-12">
+              <Image
+                className="topic-image"
+                publicId={pick.pictures[0]}
+                height="300"
+                width="300"
               />
-              <Typography variant="caption">
-                {Object.keys(pick.joined || {}).length || 0}/
-                {pick.minimumInterested || 0} people interested in this product
-              </Typography>
+            </div>
+            <div className="col-md-6 col-sm-12">
+              <div className="progress pick-progress">
+                <div
+                  style={{ width: `${numberOfInterestedPeople}%` }}
+                  className="progress-bar"
+                  role="progressbar"
+                  aria-valuenow={Object.keys(pick.joined || {}).length}
+                  aria-valuemin={0}
+                  aria-valuemax={pick.minimumInterested}
+                ></div>
+              </div>
+              <p>
+                <strong>
+                  {Object.keys(pick.joined || {}).length}/
+                  {pick.minimumInterested}
+                </strong>{" "}
+                people interested in this product
+              </p>
 
-              <div className={classes.writingPadding}>
-                <Typography variant="subtitle1">
+              <div className="writing-padding">
+                <h3>
                   {pick.currency}
                   {pick.price}
-                </Typography>
-                <Typography variant="subtitle2">Recommended price</Typography>
+                </h3>
+                <p>recommended price</p>
               </div>
 
-              {pick.endDate ? (
-                <div className={classes.writingPadding}>
-                  <Typography variant="subtitle1">
-                    {moment(new Date()).diff(pick.endDate, "days")}
-                  </Typography>
-                  <Typography variant="subtitle2">days to go</Typography>
+              {remainingDaysForPick > 0 ? (
+                <div>
+                  <div className="writing-padding">
+                    <h4>{remainingDaysForPick}</h4>
+                    <p>days to go</p>
+                  </div>
+                  <button className="btn btn-primary pick-collect-button">
+                    Collect
+                  </button>
                 </div>
               ) : (
                 <></>
               )}
 
-              {moment(pick.endDate).isBefore(new Date()) ? (
-                <div className={classes.buttonMargin}>
-                  <JoinPick category={category} id={id}></JoinPick>
-                </div>
+              <div className="pick-joined-photos">
+                {joinPicElements}{" "}
+                {Object.keys(pick.joined).length > 4 ? (
+                  <span className="pick-joined-additional-number">
+                    +{Object.keys(pick.joined).length - 4}
+                  </span>
+                ) : (
+                  <></>
+                )}
+              </div>
+            </div>
+          </div>
+          <div className="row pick-secondary-buttons-row">
+            <div className="col-md-6 col-sm-6">
+              <button
+                onClick={likePick}
+                className="normalize-button vertically-center-aligned no-transform"
+                style={{
+                  color: currentUser && pick.likes[currentUser.id] ? "red" : ""
+                }}
+              >
+                <FontAwesomeIcon
+                  className="pick-sceondary-button-icon"
+                  size="2x"
+                  icon={faHeart}
+                />
+                <span>LIKE</span>
+              </button>
+            </div>
+            <div className="col-md-6 col-sm-6">
+              <button className="normalize-button">
+                <FontAwesomeIcon
+                  size="2x"
+                  className="pick-sceondary-button-icon"
+                  icon={faLink}
+                />
+              </button>
+              <button className="normalize-button">
+                <FontAwesomeIcon
+                  size="2x"
+                  className="pick-sceondary-button-icon"
+                  icon={faLink}
+                />
+              </button>
+              <button className="normalize-button border-right">
+                <FontAwesomeIcon
+                  size="2x"
+                  className="pick-sceondary-button-icon"
+                  icon={faLink}
+                />
+              </button>
+              {pick.relatedTopicId ? (
+                <Link
+                  href={`/communities/${pick.category}/topics/${pick.relatedTopicId}`}
+                >
+                  <button className="normalize-button vertically-center-aligned">
+                    <FontAwesomeIcon
+                      className="pick-sceondary-button-icon"
+                      size="2x"
+                      icon={faCompass}
+                    />
+                    <span>Go to topic</span>
+                  </button>
+                </Link>
               ) : (
                 <></>
               )}
-
-              {/* TODO: Readd once we clarify the like concept */}
-              {/* <Typography variant="subtitle1">17 people like this</Typography> */}
-            </Grid>
-          </Grid>
-        </Container>
+            </div>
+          </div>
+        </div>
       </div>
+
       {lowerSideComponent}
     </div>
   );

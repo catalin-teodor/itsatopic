@@ -569,3 +569,94 @@
     margin-top: 0;
   }
 }
+
+// -------------- PICK PAGE --------------
+
+.pick-progress {
+  height: 5px;
+  margin-top: 20px;
+  margin-bottom: 5px;
+
+  .progress-bar {
+    background-color: $gray-base;
+  }
+}
+
+.pick-collect-button {
+  width: 40%;
+  height: 40px;
+}
+
+.pick-lower-side {
+  background-color: #eeeeee;
+  padding-top: 2em;
+  padding-left: 5em;
+  padding-right: 5em;
+}
+
+.pick-upper-side {
+  padding: 2em;
+
+  .card-avatar {
+    height: 30px;
+    width: 30px;
+  }
+}
+
+.pick-name {
+  margin-bottom: 1em;
+}
+
+.pick-lower-side-title {
+  margin: 10px;
+}
+
+.writing-padding {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.related-pick {
+  margin: 3em;
+}
+
+.pick-joined-photos {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.pick-joined-additional-number {
+  margin-left: 20px;
+  font-size: 20px;
+}
+
+.pick-sceondary-button-icon {
+  margin-right: 20px;
+  margin-left: 20px;
+}
+
+.pick-secondary-buttons-row {
+  margin-top: 30px;
+}
+
+.pick-secondary-button-text {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.border-right {
+  border-right: 1px solid;
+}
+
+.vertically-center-aligned {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+.no-transform {
+  transform: none;
+}
