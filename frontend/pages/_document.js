@@ -7,6 +7,8 @@ class ItsaTopicDocument extends Document {
     return (
       <Html>
         <Head>
+          <title>It&apos;s a Topic</title>
+
           <link
             href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,700&display=swap"
             rel="stylesheet"

@@ -187,6 +187,7 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
                 publicId={pick.pictures[0]}
                 height="300"
                 width="300"
+                crop="fill"
               />
             </div>
             <div className="col-md-6 col-sm-12">
@@ -197,13 +198,13 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
                   role="progressbar"
                   aria-valuenow={Object.keys(pick.joined || {}).length}
                   aria-valuemin={0}
-                  aria-valuemax={pick.minimumInterested}
+                  aria-valuemax={pick.minimumInterested + pick.buffer}
                 ></div>
               </div>
               <p>
                 <strong>
                   {Object.keys(pick.joined || {}).length}/
-                  {pick.minimumInterested}
+                  {pick.minimumInterested + pick.buffer}
                 </strong>{" "}
                 people interested in this product
               </p>
@@ -222,9 +223,7 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
                     <h4>{remainingDaysForPick}</h4>
                     <p>days to go</p>
                   </div>
-                  <button className="btn btn-primary pick-collect-button">
-                    Collect
-                  </button>
+                  <JoinPick category={pick.category} id={pick.id} />
                 </div>
               ) : (
                 <></>

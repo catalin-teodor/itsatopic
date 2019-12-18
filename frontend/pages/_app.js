@@ -37,10 +37,6 @@ class MyApp extends App {
       <FirebaseContext.Provider value={new Firebase()}>
         <ThemeProvider theme={theme}>
           <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
-            <Head>
-              <title>It&apos;s a Topic</title>
-            </Head>
-
             <CssBaseline />
             <Header></Header>
             <Component {...pageProps} />
