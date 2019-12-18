@@ -664,10 +664,17 @@
 // -------------- NEW TOPIC PAGE ---------------
 
 .new-topic-form {
+  height: 640px;
+  width: 500px;
   .input-group,
   .new-topic-select-photos {
     margin-top: 20px;
   }
+}
+
+.new-topic-category-selector {
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 // ------------- TOPIC LIST PAGE -----------

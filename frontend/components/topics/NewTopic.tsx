@@ -7,10 +7,15 @@ import {
 } from "@material-ui/core";
 import { useRouter } from "next/router";
 import { useTopic } from "../../services/topic-service";
+import Select from "react-select";
 
 const NewTopic: React.FunctionComponent = () => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
+  const [category, setCategory] = useState({
+    value: "acoustics",
+    label: "Acoustics"
+  });
 
   const [photos, setPhotos] = useState([] as string[]);
 
@@ -21,6 +26,17 @@ const NewTopic: React.FunctionComponent = () => {
 
   const topicService = useTopic();
   const router = useRouter();
+
+  const categoryOptions = [
+    { value: "acoustics", label: "Acoustics" },
+    { value: "caligraphies", label: "Caligraphies" },
+    { value: "cooking", label: "Cooking" },
+    { value: "crafts", label: "Crafts" },
+    { value: "glamour", label: "Glamour" },
+    { value: "graphics", label: "Graphics" },
+    { value: "littles", label: "Littles" },
+    { value: "wheels", label: "Wheels" }
+  ];
 
   //#region Change handlers
 
@@ -118,16 +134,17 @@ const NewTopic: React.FunctionComponent = () => {
         return;
       }
 
-      // TODO: Select category
       topicService
         .createTopic({
           name,
           description,
-          category: "acoustics",
+          category: category.value,
           pictures: photos
         })
         .then(topicId => {
-          return router.replace(`/communities/acoustics/topics/${topicId}`);
+          return router.replace(
+            `/communities/${category.value}/topics/${topicId}`
+          );
         })
         .catch(e => {
           alert("There was an error creating the topic.");
@@ -230,6 +247,16 @@ const NewTopic: React.FunctionComponent = () => {
               ) : (
                 <></>
               )}
+            </div>
+
+            <div className="form-group new-topic-category-selector">
+              <label>Category</label>
+              <Select
+                options={categoryOptions}
+                value={category}
+                onChange={value => setCategory(value)}
+                placeholder="Category"
+              />
             </div>
 
             <button
