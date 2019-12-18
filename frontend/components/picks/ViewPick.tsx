@@ -165,7 +165,7 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
   }
 
   let numberOfInterestedPeople =
-    (Object.keys(pick.joined || {}).length / (pick.minimumInterested || 0)) *
+    (Object.keys(pick.joined || {}).length / (pick.minimumInterested + (pick.buffer ? pick.buffer : 0) || 0)) *
     100;
   if (numberOfInterestedPeople > 100) {
     numberOfInterestedPeople = 100;
@@ -198,13 +198,13 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
                   role="progressbar"
                   aria-valuenow={Object.keys(pick.joined || {}).length}
                   aria-valuemin={0}
-                  aria-valuemax={pick.minimumInterested + pick.buffer}
+                  aria-valuemax={pick.minimumInterested + pick.buffer ? pick.buffer : 0}
                 ></div>
               </div>
               <p>
                 <strong>
                   {Object.keys(pick.joined || {}).length}/
-                  {pick.minimumInterested + pick.buffer}
+                  {pick.minimumInterested + pick.buffer ? pick.buffer : 0}
                 </strong>{" "}
                 people interested in this product
               </p>
