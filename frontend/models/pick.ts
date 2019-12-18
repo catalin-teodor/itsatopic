@@ -17,6 +17,8 @@ export interface PickModel {
   createDate: Date;
   vendorId: string;
   published: boolean;
+  likeCount: number;
+  priority?: number;
   joined: { [userId: string]: boolean };
   likes: { [userId: string]: boolean };
   minimumInterested: number;
