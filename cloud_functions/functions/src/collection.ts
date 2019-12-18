@@ -5,5 +5,6 @@ export enum Collection {
   Joined = "joined",
   UserPrivate = "user_private",
   Users = "users",
-  Addresses = "addresses"
+  Addresses = "addresses",
+  Comments = "comments"
 }
