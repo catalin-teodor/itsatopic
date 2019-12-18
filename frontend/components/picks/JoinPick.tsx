@@ -99,11 +99,19 @@ const JoinPick = (props: JoinPickHeader) => {
   return (
     <div>
       {currentUserIsInPick ? (
-        <ItsaTopicButton onClick={leavePick}>Leave this pick</ItsaTopicButton>
+        <button
+          className="btn btn-primary pick-collect-button"
+          onClick={leavePick}
+        >
+          Uncollect
+        </button>
       ) : (
-        <ItsaTopicButton onClick={() => setDialogOpen(true)}>
-          Join this pick!
-        </ItsaTopicButton>
+        <button
+          className="btn btn-primary pick-collect-button"
+          onClick={() => setDialogOpen(true)}
+        >
+          Collect
+        </button>
       )}
       <Dialog
         open={dialogOpen}

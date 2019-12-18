@@ -41,6 +41,7 @@ interface CreatePickHeader {
   pictures: string[];
   description: string;
   minimumInterested: number;
+  buffer: number;
   relatedTopicId?: string;
   relatedPicks?: { [pickId: string]: any };
 }
@@ -130,6 +131,7 @@ const createPick = async (
     published: false,
     joined: {},
     minimumInterested: data.minimumInterested,
+    buffer: data.buffer ? data.buffer : 0,
     relatedPicks: data.relatedPicks || {},
     relatedTopicId,
     createDate: firebase.FieldValue.serverTimestamp() as any

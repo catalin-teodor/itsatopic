@@ -239,6 +239,7 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
           pictures: photos,
           relatedTopicId: props.topicId,
           category: props.category,
+          buffer: parseInt(bufferValue),
           minimumInterested: parseInt(minimumNumberValue)
         })
         .then(pickId => {
