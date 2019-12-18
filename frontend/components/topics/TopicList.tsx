@@ -4,6 +4,7 @@ import { useCollection } from "react-firebase-hooks/firestore/";
 import Collection from "../../Collection";
 import { useTopic } from "../../services/topic-service";
 import TopicListitem from "./TopicListitem";
+import NewTopic from "./NewTopic";
 
 interface TopicListHeader {
   category: string;
@@ -31,11 +32,18 @@ const TopicList: React.FunctionComponent<TopicListHeader> = props => {
   const topicElements = topics.docs.map(topicDoc => {
     const topic = topicProvider.getTopic(topicDoc);
     return (
-      <TopicListitem category={props.category} topic={topic}></TopicListitem>
+      <TopicListitem
+        key={topic.id}
+        category={props.category}
+        topic={topic}
+      ></TopicListitem>
     );
   });
   return (
     <div className="container">
+      <div className="row">
+        <NewTopic />
+      </div>
       <div className="row">{topicElements}</div>
     </div>
   );

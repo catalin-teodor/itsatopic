@@ -44,8 +44,6 @@ export const useTopic = (): TopicServiceHeader => {
 interface CreateTopicHeader {
   category: string;
   name: string;
-  endDate: Date;
-  price: number;
   pictures: string[];
   description: string;
 }
@@ -57,8 +55,22 @@ const getTopic = (pickDoc: firebase.firestore.DocumentSnapshot): TopicModel => {
     return null;
   }
 
-  data.createdAt = (data.createdAt as any).toDate();
-  data.editedAt = (data.editedAt as any).toDate();
+  if (!data.createdAt) {
+    data.createdAt = new Date();
+  } else if ((data.createdAt as any).toDate) {
+    data.createdAt = (data.createdAt as any).toDate();
+  } else {
+    data.createdAt = new Date(data.createdAt);
+  }
+
+  if (!data.editedAt) {
+    data.editedAt = new Date();
+  } else if ((data.editedAt as any).toDate) {
+    data.editedAt = (data.editedAt as any).toDate();
+  } else {
+    data.editedAt = new Date(data.editedAt);
+  }
+
   return data;
 };
 
@@ -74,7 +86,7 @@ const createTopic = async (
   const currentUser = firebase.auth.currentUser;
 
   const topicModel: TopicModel = {
-    associatedPickId: topicRef.id,
+    associatedPickId: null,
     categoryId: data.category,
     createdAt: firebase.FieldValue.serverTimestamp() as any,
     editedAt: firebase.FieldValue.serverTimestamp() as any,

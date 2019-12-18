@@ -660,3 +660,18 @@
 .no-transform {
   transform: none;
 }
+
+// -------------- NEW TOPIC PAGE ---------------
+
+.new-topic-form {
+  .input-group,
+  .new-topic-select-photos {
+    margin-top: 20px;
+  }
+}
+
+// ------------- TOPIC LIST PAGE -----------
+
+.new-topic-button {
+  margin: 20px;
+}

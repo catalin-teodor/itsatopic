@@ -43,18 +43,20 @@ const Header = () => {
     const hasProfilePicture = currentUser.photoId && currentUser.photoId !== "";
     userElement = (
       <>
-        <a href="#" className="nav-action nav-action-profile has-image">
-          {hasProfilePicture ? (
-            <Image
-              width="34"
-              height="34"
-              radius="max"
-              publicId={currentUser.photoId}
-            />
-          ) : (
-            <span>{currentUser.username.substring(0, 1)}</span>
-          )}
-        </a>
+        <Link href="/communities">
+          <a className="nav-action nav-action-profile has-image">
+            {hasProfilePicture ? (
+              <Image
+                width="34"
+                height="34"
+                radius="max"
+                publicId={currentUser.photoId}
+              />
+            ) : (
+              <span>{currentUser.username.substring(0, 1)}</span>
+            )}
+          </a>
+        </Link>
         <a href="#" className="nav-action nav-action-notifications">
           {/* TODO: Unhardcode notification count once notification system is in */}
           <span className="notifications-count">0</span>
@@ -85,7 +87,7 @@ const Header = () => {
                 <span className="hidden-xs">Home</span>
               </a>
             </Link>
-            <Link href="/topics">
+            <Link href="/topic">
               <a
                 className={
                   optionToHighlight === HeaderTabs.Topics ? "active" : ""
@@ -95,7 +97,7 @@ const Header = () => {
                 <span className="hidden-xs">Topic</span>
               </a>
             </Link>
-            <Link href="/communities">
+            <Link href="/">
               <a
                 className={
                   optionToHighlight === HeaderTabs.Picks ? "active" : ""

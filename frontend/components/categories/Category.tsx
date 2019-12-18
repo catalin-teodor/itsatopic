@@ -42,9 +42,9 @@ function TabPanel(props) {
 const useStyles = makeStyles({
   bigAvatar: {
     margin: "0 auto",
-    marginTop: -128,
-    width: 256,
-    height: 256
+    marginTop: -64,
+    width: 128,
+    height: 128
   },
   container: {
     marginTop: 0,
@@ -115,7 +115,7 @@ const Category: React.FunctionComponent<CategoryProps> = props => {
     <div>
       <Image
         publicId={categoryDoc.data().coverId}
-        height="512"
+        height="256"
         width="1920"
         crop="fill"
         gravity="center"
@@ -123,8 +123,8 @@ const Category: React.FunctionComponent<CategoryProps> = props => {
       <Avatar className={classes.bigAvatar}>
         <Image
           publicId={categoryDoc.data().photoId}
-          height="256"
-          width="256"
+          height="128"
+          width="128"
         ></Image>
       </Avatar>
       <Container>
@@ -143,8 +143,6 @@ const Category: React.FunctionComponent<CategoryProps> = props => {
         >
           <Tab label="Picks" />
           <Tab label="Topics" />
-          <Tab label="Polls" />
-          <Tab label="Members" />
         </Tabs>
         <TabPanel id={id} value={value}></TabPanel>
       </Container>
