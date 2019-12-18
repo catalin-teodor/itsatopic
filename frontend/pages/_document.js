@@ -16,8 +16,7 @@ class ItsaTopicDocument extends Document {
 <script dangerouslySetInnerHTML={{__html: `window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments)}
   gtag('js', new Date());
-
-  gtag('config', 'UA-154699599-1');`}} />        
+  gtag('config', 'UA-154699589-1');`}} />       
 
         </Head>
         <body>
