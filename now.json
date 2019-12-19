@@ -11,15 +11,11 @@
   "routes": [
     {
       "src": "/communities/([^/]+)/picks/([^/]+)",
-      "dest": "frontend/pick?category=$1&id=$2"
+      "dest": "frontend/pick/view?category=$1&id=$2"
     },
     {
       "src": "/communities/([^/]+)/topics/([^/]+)",
       "dest": "frontend/topic/view?category=$1&id=$2"
-    },
-    {
-      "src": "/communities/([^/]+)/topics",
-      "dest": "frontend/topic?category=$1"
     },
     {
       "src": "/communities/([^/]+)",
@@ -32,6 +28,14 @@
     {
       "src": "/forgotPassword",
       "dest": "frontend/forgotPassword.html"
+    },
+    {
+      "src": "/topics",
+      "dest": "frontend/topic.html"
+    },
+    {
+      "src": "/picks",
+      "dest": "frontend/pick.html"
     },
     {
       "src": "/profile",

@@ -97,7 +97,7 @@ const Header = () => {
                 <span className="hidden-xs">Topic</span>
               </a>
             </Link>
-            <Link href="/">
+            <Link href="/picks">
               <a
                 className={
                   optionToHighlight === HeaderTabs.Picks ? "active" : ""
