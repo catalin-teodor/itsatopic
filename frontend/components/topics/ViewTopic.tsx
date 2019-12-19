@@ -1,6 +1,6 @@
-import { makeStyles, Container, Typography, Grid } from "@material-ui/core";
+import { Container, Typography } from "@material-ui/core";
 import { Image } from "cloudinary-react";
-import { useDocument, useCollection } from "react-firebase-hooks/firestore";
+import { useDocument } from "react-firebase-hooks/firestore";
 import { useFirebase } from "../Firebase";
 import Collection from "../../Collection";
 import { TopicModel } from "../../models/topic";
@@ -10,6 +10,7 @@ import { UserRole } from "../../models/user";
 import Link from "next/link";
 import NewPick from "../picks/NewPick";
 import { PickProvider } from "../../services/pick-service";
+import Head from "next/head";
 
 interface ViewTopicHeader {
   id: string;
@@ -54,6 +55,9 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
 
   return (
     <div>
+      <Head>
+        <title>{topic.name} - It&apos;s a Topic</title>
+      </Head>
       <div className="container topic-upper-side">
         <div className="row">
           <div className="topic-image-container col-md-5 col-sm-12">

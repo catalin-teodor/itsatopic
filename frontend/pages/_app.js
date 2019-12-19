@@ -34,15 +34,20 @@ class MyApp extends App {
   render() {
     const { Component, pageProps } = this.props;
     return (
-      <FirebaseContext.Provider value={new Firebase()}>
-        <ThemeProvider theme={theme}>
-          <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
-            <CssBaseline />
-            <Header></Header>
-            <Component {...pageProps} />
-          </CloudinaryContext>
-        </ThemeProvider>
-      </FirebaseContext.Provider>
+      <>
+        <Head>
+          <title>It&apos;s a Topic</title>
+        </Head>
+        <FirebaseContext.Provider value={new Firebase()}>
+          <ThemeProvider theme={theme}>
+            <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
+              <CssBaseline />
+              <Header></Header>
+              <Component {...pageProps} />
+            </CloudinaryContext>
+          </ThemeProvider>
+        </FirebaseContext.Provider>
+      </>
     );
   }
 }
