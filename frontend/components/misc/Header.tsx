@@ -111,7 +111,7 @@ const Header = () => {
 
           <Link href="/">
             <a id="logo" className="headerbar-logo">
-              <img src="img/logo.svg" width="48px" />
+              <img src="/img/logo.svg" width="48px" />
             </a>
           </Link>
 
