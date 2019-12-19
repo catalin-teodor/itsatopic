@@ -1,5 +1,5 @@
 import React from "react";
-import CategoryCard from "./CategoryCard";
+import CategoryCard from "../categories/CategoryCard";
 import Collection from "../../Collection";
 import { useFirebase } from "../Firebase";
 import { CategoryProvider } from "../../services/category-service";
