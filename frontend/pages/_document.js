@@ -36,6 +36,19 @@ class ItsaTopicDocument extends Document {
             rel="stylesheet"
             href="https://fonts.googleapis.com/icon?family=Material+Icons"
           />
+
+          <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=UA-154699599-1"
+          ></script>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments)}
+  gtag('js', new Date());
+  gtag('config', 'UA-154699589-1');`
+            }}
+          />
         </Head>
         <body>
           <Main />
