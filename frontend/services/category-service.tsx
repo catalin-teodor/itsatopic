@@ -54,11 +54,19 @@ const unsubscribeFromCategory = (
 ): Promise<any> => {
   const currentUser = firebase.auth.currentUser;
   const updateDoc = {};
+  const userUpdateDoc = {};
   updateDoc[`members.${currentUser.uid}`] = firebase.FieldValue.delete();
-  return firebase.firestore
-    .collection(Collection.Categories)
-    .doc(category.id)
-    .update(updateDoc);
+  userUpdateDoc[`communities.${category.id}`] = firebase.FieldValue.delete();
+  const batch = firebase.firestore.batch();
+  batch.update(
+    firebase.firestore.collection(Collection.Categories).doc(category.id),
+    updateDoc
+  );
+  batch.update(
+    firebase.firestore.collection(Collection.Users).doc(currentUser.uid),
+    userUpdateDoc
+  );
+  return batch.commit();
 };
 
 /**
@@ -72,9 +80,17 @@ const unsubscribeFromCategory = (
 const subscribeToCategory = (firebase: Firebase, category) => {
   const currentUser = firebase.auth.currentUser;
   const updateDoc = {};
+  const userUpdateDoc = {};
   updateDoc[`members.${currentUser.uid}`] = true;
-  return firebase.firestore
-    .collection(Collection.Categories)
-    .doc(category.id)
-    .update(updateDoc);
+  userUpdateDoc[`communities.${category.id}`] = true;
+  const batch = firebase.firestore.batch();
+  batch.update(
+    firebase.firestore.collection(Collection.Categories).doc(category.id),
+    updateDoc
+  );
+  batch.update(
+    firebase.firestore.collection(Collection.Users).doc(currentUser.uid),
+    userUpdateDoc
+  );
+  return batch.commit();
 };

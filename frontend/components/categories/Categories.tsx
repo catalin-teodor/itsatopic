@@ -2,7 +2,7 @@ import React, { useState, useCallback } from "react";
 import { useFirebase } from "../Firebase";
 import { useCollection } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
-import CategoryCard from "../profile/CategoryCard";
+import CategoryCard from "./CategoryCard";
 import Link from "next/link";
 
 interface CategoriesHeader {
