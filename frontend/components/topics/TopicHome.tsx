@@ -76,17 +76,31 @@ const TopicHome: React.FunctionComponent = () => {
     <Container>
       <Grid container spacing={6} className={classes.gridContainer}>
         <Grid item onClick={() => setCurrentTab(TopicTabs.Feed)}>
-          <Typography variant="subtitle1" component="h3">
+          <Typography
+            variant="subtitle1"
+            component="h3"
+            color={currentTab == TopicTabs.Feed ? "initial" : "textSecondary"}
+          >
             Your feed
           </Typography>
         </Grid>
         <Grid item onClick={() => setCurrentTab(TopicTabs.New)}>
-          <Typography variant="subtitle1" component="h3" color="textSecondary">
+          <Typography
+            variant="subtitle1"
+            component="h3"
+            color={currentTab == TopicTabs.New ? "initial" : "textSecondary"}
+          >
             New
           </Typography>
         </Grid>
         <Grid item onClick={() => setCurrentTab(TopicTabs.Popular)}>
-          <Typography variant="subtitle1" component="h3" color="textSecondary">
+          <Typography
+            variant="subtitle1"
+            component="h3"
+            color={
+              currentTab == TopicTabs.Popular ? "initial" : "textSecondary"
+            }
+          >
             Most popular
           </Typography>
         </Grid>
