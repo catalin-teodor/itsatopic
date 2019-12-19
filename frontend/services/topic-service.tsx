@@ -44,8 +44,6 @@ export const useTopic = (): TopicServiceHeader => {
 interface CreateTopicHeader {
   category: string;
   name: string;
-  endDate: Date;
-  price: number;
   pictures: string[];
   description: string;
 }
@@ -83,6 +81,7 @@ const createTopic = async (
     name: data.name,
     participants: {},
     pictures: data.pictures,
+    participantCount: 0,
     id: topicRef.id
   };
   await topicRef.set(topicModel);

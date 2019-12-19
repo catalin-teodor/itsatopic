@@ -1,8 +1,8 @@
 import { connectHits } from "react-instantsearch-dom";
 import { PickModel } from "../../models/pick";
-import PickListitem from "../picks/PickListitem";
+import PickListitem from "./PickListitem";
 
-const HomePickHits = ({ hits }) => {
+const PickHomeHits = ({ hits }) => {
   const picks = hits as PickModel[];
   const pickWidgets = picks.map(pick => (
     <PickListitem
@@ -15,4 +15,4 @@ const HomePickHits = ({ hits }) => {
   return <div className="row">{pickWidgets}</div>;
 };
 
-export default connectHits(HomePickHits);
+export default connectHits(PickHomeHits);

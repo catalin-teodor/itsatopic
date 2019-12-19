@@ -11,7 +11,7 @@ interface TopicListitemHeader {
   category?: string;
 }
 
-const TopicListitem: React.FunctionComponent<TopicListitemHeader> = ({
+const TopicListItem: React.FunctionComponent<TopicListitemHeader> = ({
   topic
 }) => {
   const firebase = useFirebase();
@@ -94,4 +94,4 @@ const TopicListitem: React.FunctionComponent<TopicListitemHeader> = ({
   );
 };
 
-export default TopicListitem;
+export default TopicListItem;

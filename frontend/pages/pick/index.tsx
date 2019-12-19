@@ -1,29 +1,17 @@
 import React from "react";
 import { NextPage } from "next";
-import ViewPick from "../../components/picks/ViewPick";
-import { PickProvider } from "../../services/pick-service";
 import { UserProvider } from "../../services/user-service";
-import { BraintreeProvider } from "../../services/braintree-service";
+import { PickProvider } from "../../services/pick-service";
+import PickHome from "../../components/picks/PickHome";
 
-interface PickPageProps {
-  category: string;
-  id: string;
-}
-
-const PickPage: NextPage<PickPageProps> = props => {
+const PickPage: NextPage = () => {
   return (
-    <PickProvider>
-      <UserProvider>
-        <BraintreeProvider>
-          <ViewPick category={props.category} id={props.id} />
-        </BraintreeProvider>
-      </UserProvider>
-    </PickProvider>
+    <UserProvider>
+      <PickProvider>
+        <PickHome />
+      </PickProvider>
+    </UserProvider>
   );
-};
-
-PickPage.getInitialProps = async ctx => {
-  return { id: ctx.query.id as string, category: ctx.query.category as string };
 };
 
 export default PickPage;

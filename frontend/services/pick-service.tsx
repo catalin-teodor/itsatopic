@@ -107,6 +107,7 @@ const createPick = async (
       creatorId: currentUser.uid,
       name: data.name,
       participants: {},
+      participantCount: 0,
       id: topicRef.id
     };
     await topicRef.set(topicModel);
