@@ -18,6 +18,10 @@
       "dest": "frontend/topic/view?category=$1&id=$2"
     },
     {
+      "src": "/communities/edit",
+      "dest": "frontend/communities?startEdit=true"
+    },
+    {
       "src": "/communities/([^/]+)",
       "dest": "frontend/communities?id=$1"
     },

@@ -59,7 +59,7 @@ const Register = () => {
         );
         await batch.commit();
       }
-      router.replace("/");
+      router.replace("/communities/edit");
     };
 
     if (user) {
