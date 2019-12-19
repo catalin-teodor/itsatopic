@@ -6,5 +6,6 @@ export enum Collection {
   UserPrivate = "user_private",
   Users = "users",
   Addresses = "addresses",
-  Comments = "comments"
+  Comments = "comments",
+  Topics = "topics"
 }

@@ -96,7 +96,7 @@ const PickHome: React.FunctionComponent = () => {
         <TabPanel
           value={currentTab}
           searchClient={searchClient}
-          indexName="dev_picks"
+          indexName={process.env.algoliaPickIndex}
           communityQuery={communityQuery}
         />
       </PickProvider>

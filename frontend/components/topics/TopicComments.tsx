@@ -3,7 +3,7 @@ import { useCollection } from "react-firebase-hooks/firestore";
 import Collection from "../../Collection";
 import { useFirebase } from "../Firebase";
 import { CommentModel } from "../../models/comment";
-import { Typography, Input, Select } from "@material-ui/core";
+import { Typography } from "@material-ui/core";
 import TopicComment from "./comments/TopicComment";
 import TopicCommentSearchBox from "./comments/TopicCommentSearchBox";
 import { InstantSearch, Configure } from "react-instantsearch-dom";
@@ -89,7 +89,7 @@ const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
     commentsElement = (
       <div className="container">
         <InstantSearch
-          indexName="dev_comments"
+          indexName={process.env.algoliaCommentIndex}
           searchClient={searchClient}
           stalledSearchDelay={200}
         >

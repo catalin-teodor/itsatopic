@@ -1,7 +1,6 @@
 import React from "react";
 import {
   InstantSearch,
-  SearchBox,
   Hits,
   Index,
   connectStateResults
@@ -9,25 +8,12 @@ import {
 import algoliasearch from "algoliasearch";
 import SearchHit from "./SearchHit";
 import SearchInput from "./misc/SearchInput";
-import { Paper, Typography } from "@material-ui/core";
+import { Typography } from "@material-ui/core";
 import SearchResults from "./SearchResults";
-
-// const Search = () => {
-//   return (
-//     <InstantSearch indexName="dev_users" searchClient={}>
-//       <div className="right-panel">
-//         <SearchBox />
-//         <Hits hitComponent={SearchHit} />
-//       </div>
-//     </InstantSearch>
-//   );
-// };
-
-// export default Search;
 
 const Search = () => (
   <InstantSearch
-    indexName="dev_users"
+    indexName={process.env.algoliaUserIndex}
     searchClient={algoliasearch(
       process.env.algoliaAppId,
       process.env.algoliaApiKey
@@ -37,7 +23,7 @@ const Search = () => (
     <Content>
       <AllResults>
         <div>
-          <Index indexName="dev_users">
+          <Index indexName={process.env.algoliaUserIndex}>
             <IndexResults>
               <div>
                 <Typography variant="subtitle1">Users: </Typography>
@@ -45,7 +31,7 @@ const Search = () => (
               </div>
             </IndexResults>
           </Index>
-          <Index indexName="dev_picks">
+          <Index indexName={process.env.algoliaPickIndex}>
             <IndexResults>
               <div>
                 <Typography variant="subtitle1">>Picks: </Typography>
@@ -53,7 +39,7 @@ const Search = () => (
               </div>
             </IndexResults>
           </Index>
-          <Index indexName="dev_topics">
+          <Index indexName={process.env.algoliaTopicIndex}>
             <IndexResults>
               <div>
                 <Typography variant="subtitle1">>Topics: </Typography>
@@ -83,9 +69,9 @@ const AllResults = connectStateResults(({ allSearchResults, children }) => {
   return !hasResults ? (
     <div>
       <div>No results</div>
-      <Index indexName="dev_users" />
-      <Index indexName="dev_picks" />
-      <Index indexName="dev_topics" />
+      <Index indexName={process.env.algoliaUserIndex} />
+      <Index indexName={process.env.algoliaPickIndex} />
+      <Index indexName={process.env.algoliaTopicIndex} />
     </div>
   ) : (
     <div>{children}</div>

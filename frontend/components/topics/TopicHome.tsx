@@ -94,7 +94,7 @@ const TopicHome: React.FunctionComponent = () => {
       <TabPanel
         value={currentTab}
         searchClient={searchClient}
-        indexName="dev_topics"
+        indexName={process.env.algoliaTopicIndex}
         communityQuery={communityQuery}
       />
     </Container>

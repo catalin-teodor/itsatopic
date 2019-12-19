@@ -1,5 +1,7 @@
 import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
+admin.initializeApp();
+
 import { syncUserWithAlgolia, updateUserPhotoId } from "./users";
 import { Collection } from "./collection";
 import {
@@ -13,10 +15,15 @@ import {
   deleteUserFromJoinedObject as deleteUserFromJoinedObjectCallback
 } from "./braintree";
 import { Workers } from "./workers";
-import { syncPickWithAlgolia } from "./picks";
-import { syncTopicWithAlgolia, syncCommentsWithAlgolia } from "./topics";
-
-admin.initializeApp();
+import { syncPickWithAlgolia, updatePickLikeCount } from "./picks";
+import {
+  syncTopicWithAlgolia,
+  syncCommentsWithAlgolia,
+  updateParticipantCount,
+  incrementCommentCount,
+  decrementCommentCount,
+  updateCommentLikeCount
+} from "./topics";
 
 const workers: Workers = {
   proceedToFinalPayment: proceedToFinalPayment,
@@ -98,6 +105,11 @@ export const addPicksToAlgolia = functions
     });
   });
 
+export const updatePickLikeCountFunction = functions
+  .region("europe-west1")
+  .firestore.document("categories/{categoryId}/picks/{pickId}")
+  .onUpdate(updatePickLikeCount);
+
 export const addTopicsToAlgolia = functions
   .region("europe-west1")
   .firestore.document("categories/{categoryId}/topics/{topicId}")
@@ -108,6 +120,32 @@ export const addTopicsToAlgolia = functions
       );
     });
   });
+
+export const updateTopicParticipantCount = functions
+  .region("europe-west1")
+  .firestore.document("categories/{categoryId}/topics/{topicId}")
+  .onWrite(updateParticipantCount);
+
+export const updateTopicCommentLikeCount = functions
+  .region("europe-west1")
+  .firestore.document(
+    "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
+  )
+  .onUpdate(updateCommentLikeCount);
+
+export const incrementTopicCommentCount = functions
+  .region("europe-west1")
+  .firestore.document(
+    "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
+  )
+  .onCreate(incrementCommentCount);
+
+export const decrementTopicCommentCount = functions
+  .region("europe-west1")
+  .firestore.document(
+    "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
+  )
+  .onDelete(decrementCommentCount);
 
 export const addCommentsToAlgolia = functions
   .region("europe-west1")

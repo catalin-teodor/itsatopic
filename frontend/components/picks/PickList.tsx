@@ -55,7 +55,13 @@ const PickList: React.FunctionComponent<PickListHeader> = props => {
 
   const pickElements = picks.docs.map(pickDoc => {
     const pick = pickProvider.getPick(pickDoc);
-    return <PickListitem category={props.category} pick={pick}></PickListitem>;
+    return (
+      <PickListitem
+        key={pick.id}
+        category={props.category}
+        pick={pick}
+      ></PickListitem>
+    );
   });
   return (
     <div className="container">
