@@ -179,6 +179,17 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
     <div>
       <Head>
         <title>{pick.name} - It&apos;s a topic</title>
+        <meta
+          property="og:url"
+          content={`https://itsatopic.com/communities/${pick.category}/picks/${pick.id}`}
+        />
+        <meta property="og:title" content={pick.name} />
+        <meta property="og:description" content={pick.description} />
+        {pick.pictures.length > 0 ? (
+          <meta property="og:image" content={pick.pictures[0]} />
+        ) : (
+          <></>
+        )}
       </Head>
       <div className="pick-upper-side">
         <div className="container">

@@ -57,6 +57,17 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
     <div>
       <Head>
         <title>{topic.name} - It&apos;s a Topic</title>
+        <meta
+          property="og:url"
+          content={`https://itsatopic.com/communities/${topic.categoryId}/topics/${topic.id}`}
+        />
+        <meta property="og:title" content={topic.name} />
+        <meta property="og:description" content={topic.description} />
+        {topic.pictures.length > 0 ? (
+          <meta property="og:image" content={topic.pictures[0]} />
+        ) : (
+          <></>
+        )}
       </Head>
       <div className="container topic-upper-side">
         <div className="row">
@@ -99,10 +110,6 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
               <></>
             )}
           </div>
-
-          {/* TODO: Readd once we clarify the like concept */}
-          {/* <Typography variant="subtitle1">17 people like this</Typography> */}
-          {/* </sid> */}
         </div>
       </div>
       <div className="topic-lower-side">
