@@ -1,0 +1,97 @@
+//
+// Textfont
+// --------------------------------------------------
+
+$textfont-folder : 'textfont/';
+$textfont-path : $fonts-path + $textfont-folder;
+
+// Gotham
+
+@font-face {
+  font-family: 'Gotham';
+  src: url($textfont-path + 'Gotham-Thin.eot');
+  src: url($textfont-path + 'Gotham-Thin.eot?#iefix') format('embedded-opentype'),
+  url($textfont-path + 'Gotham-Thin.woff') format('woff'),
+  url($textfont-path + 'Gotham-Thin.ttf') format('truetype'),
+  url($textfont-path + 'Gotham-Thin.svg#Gotham-Thin') format('svg');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src:  url($textfont-path + 'Gotham-Light.eot');
+  src:  url($textfont-path + 'Gotham-Light.eot?#iefix') format('embedded-opentype'),
+        url($textfont-path + 'Gotham-Light.woff') format('woff'),
+        url($textfont-path + 'Gotham-Light.ttf') format('truetype'),
+        url($textfont-path + 'Gotham-Light.svg#Graphik-Light') format('svg');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src:  url($textfont-path + 'Gotham-LightItalic.eot');
+  src:  url($textfont-path + 'Gotham-LightItalic.eot?#iefix') format('embedded-opentype'),
+  url($textfont-path + 'Gotham-LightItalic.woff') format('woff'),
+  url($textfont-path + 'Gotham-LightItalic.ttf') format('truetype'),
+  url($textfont-path + 'Gotham-LightItalic.svg#Gotham-LightItalic') format('svg');
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url($textfont-path + 'Gotham-Book.eot');
+  src: url($textfont-path + 'Gotham-Book.eot?#iefix') format('embedded-opentype'),
+       url($textfont-path + 'Gotham-Book.woff') format('woff'),
+       url($textfont-path + 'Gotham-Book.ttf') format('truetype'),
+       url($textfont-path + 'Gotham-Book.svg#Gotham-Book') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src:  url($textfont-path + 'Gotham-Medium.eot'),
+        url($textfont-path + 'Gotham-Medium.eot?#iefix') format('embedded-opentype'),
+        url($textfont-path + 'Gotham-Medium.otf')  format('opentype'),
+        url($textfont-path + 'Gotham-Medium.woff') format('woff'),
+        url($textfont-path + 'Gotham-Medium.ttf')  format('truetype'),
+        url($textfont-path + 'Gotham-Medium.svg#Gotham-Medium') format('svg');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url($textfont-path + 'Gotham-Bold.eot');
+  src: url($textfont-path + 'Gotham-Bold.eot?#iefix') format('embedded-opentype'),
+       url($textfont-path + 'Gotham-Bold.woff') format('woff'),
+       url($textfont-path + 'Gotham-Bold.ttf') format('truetype'),
+       url($textfont-path + 'Gotham-Bold.svg#Gotham-Bold') format('svg');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url($textfont-path + 'Gotham-BoldItalic.eot');
+  src: url($textfont-path + 'Gotham-BoldItalic.eot?#iefix') format('embedded-opentype'),
+       url($textfont-path + 'Gotham-BoldItalic.woff') format('woff'),
+       url($textfont-path + 'Gotham-BoldItalic.ttf') format('truetype'),
+       url($textfont-path + 'Gotham-BoldItalic.svg#Gotham-BoldItalic') format('svg');
+  font-weight: bold;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url($textfont-path + 'Gotham-Black.eot');
+  src: url($textfont-path + 'Gotham-Black.eot?#iefix') format('embedded-opentype'),
+  url($textfont-path + 'Gotham-Black.woff') format('woff'),
+  url($textfont-path + 'Gotham-Black.ttf') format('truetype'),
+  url($textfont-path + 'Gotham-Black.svg#Gotham-Black') format('svg');
+  font-weight: 700;
+  font-style: normal;
+}

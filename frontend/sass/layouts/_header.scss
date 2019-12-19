@@ -1,0 +1,358 @@
+//
+// Header
+// --------------------------------------------------
+
+.header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  left: 0;
+  background-color: rgba(255, 255, 255, 0.95);
+  z-index: 1001;
+  height: 68px;
+  box-shadow: 0px 3px 8px -4px rgba(0, 0, 0, 0.15);
+}
+
+.headerbar {
+  display: flex;
+  height: 68px;
+  position: relative;
+}
+
+.headerbar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  margin-left: -24px;
+  height: 100%;
+}
+
+.headerbar-nav {
+  display: flex;
+  align-items: center;
+
+  a {
+    color: #adadad;
+    font-size: 16px;
+    margin-right: 20px;
+
+    &:hover {
+      color: $gray-dark;
+    }
+
+    i {
+      font-size: 24px;
+
+      @media (min-width: $screen-sm-min) {
+        font-size: 20px;
+      }
+    }
+  }
+
+  .active {
+    color: $gray-base;
+  }
+}
+
+.headerbar-user {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  position: relative;
+
+  .nav-action {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 48px;
+    border-radius: 50%;
+    color: $gray-base;
+    cursor: pointer;
+    height: 34px;
+    position: relative;
+    margin: 0 4px;
+    width: 34px;
+    z-index: 3;
+    //opacity: .3;
+    transition: opacity 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-action-profile {
+    background-color: #ebebeb;
+    color: $gray-dark;
+    //opacity: 1;
+    background-size: 34px;
+  }
+
+  .nav-action-notifications {
+    //opacity: 1;
+    background-color: #bfbfbf;
+    color: #fff;
+    transition: background-color 0.2s ease-in-out;
+  }
+
+  .nav-action-search {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+  }
+
+  .has-image {
+    span {
+      display: none;
+    }
+  }
+}
+
+.search-wrapper {
+  position: relative;
+  margin: 0 4px;
+
+  input[type="text"] {
+    width: 240px;
+    height: 34px;
+    line-height: 34px;
+    padding: 0 20px 0 34px;
+    background: #f2f2f2;
+    border: none;
+    font-size: 14px;
+    border: 0;
+    border-radius: 17px;
+    color: #707070;
+
+    &:focus {
+      background: #f2f2f2;
+      outline: none;
+    }
+  }
+
+  input[type="submit"] {
+    width: 25px;
+    height: 25px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .search-icon {
+    height: 100%;
+    width: 30px;
+    position: absolute;
+    left: 4px;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+}
+
+// scroll
+.scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: -ms-autohiding-scrollbar;
+}
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+
+// hamburger menu
+
+.sidebar-menu {
+  height: calc(100% - 90px);
+  position: fixed;
+  z-index: 99;
+  left: 0;
+  width: 278px;
+  margin-top: 45px;
+  transform: translateX(-278px);
+  transition: transform 250ms ease-in-out;
+  background: $gray-dark;
+  color: #fff;
+  overflow-y: auto;
+  @extend %box-shadow;
+
+  @media (max-width: $screen-xs-max) {
+    margin-top: 30px;
+    height: calc(100% - 60px);
+  }
+}
+
+.sidebar-menu-inner {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: $gray-dark;
+
+  > li {
+    list-style: none;
+    border-top: 1px solid $gray-dark;
+    color: #fff;
+    text-align: left;
+    font-size: 16px;
+
+    > a {
+      background: $gray;
+      color: #fff;
+      padding: 10px 20px;
+      display: block;
+      position: relative;
+
+      &:hover {
+      }
+
+      > i {
+        font-size: 18px;
+        margin-right: 10px;
+        width: 24px;
+        text-align: center;
+      }
+
+      span:after {
+        font-family: "Font Awesome 5 Pro";
+        font-size: 16px;
+        font-weight: bold;
+        content: "\f107";
+        display: block;
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        margin-top: -11px;
+        z-index: 1;
+        letter-spacing: 0;
+        transform: rotate(180deg);
+      }
+
+      &.collapsed > span:after {
+        transform: rotate(0deg);
+      }
+    }
+  }
+}
+
+.sub-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li {
+    list-style: none;
+    border-top: 1px solid $gray;
+
+    > a {
+      color: #fff;
+      padding: 10px 20px;
+      display: block;
+    }
+  }
+}
+
+input[type="checkbox"]:checked ~ .sidebar-menu {
+  transform: translateX(0);
+}
+
+input[type="checkbox"].open-sidebar-menu {
+  transition: all 0.3s;
+  box-sizing: border-box;
+  display: none;
+}
+
+.sidebar-icon-toggle {
+  transition: all 0.3s;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: absolute;
+  z-index: 99;
+  top: 28px;
+  left: 24px;
+  height: 22px;
+  width: 22px;
+
+  @media (max-width: $screen-xs-max) {
+    top: 20px;
+    left: 20px;
+  }
+}
+.spinner {
+  transition: all 0.3s;
+  box-sizing: border-box;
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background-color: #fff;
+}
+.horizontal {
+  transition: all 0.3s;
+  box-sizing: border-box;
+  position: relative;
+  float: left;
+  margin-top: 3px;
+}
+.diagonal.part-1 {
+  position: relative;
+  transition: all 0.3s;
+  box-sizing: border-box;
+  float: left;
+}
+.diagonal.part-2 {
+  transition: all 0.3s;
+  box-sizing: border-box;
+  position: relative;
+  float: left;
+  margin-top: 3px;
+}
+
+input[type="checkbox"]:checked ~ .sidebar-icon-toggle > .horizontal {
+  transition: all 0.3s;
+  box-sizing: border-box;
+  opacity: 0;
+}
+input[type="checkbox"]:checked ~ .sidebar-icon-toggle > .diagonal.part-1 {
+  transition: all 0.3s;
+  box-sizing: border-box;
+  transform: rotate(135deg);
+  margin-top: 8px;
+}
+input[type="checkbox"]:checked ~ .sidebar-icon-toggle > .diagonal.part-2 {
+  transition: all 0.3s;
+  box-sizing: border-box;
+  transform: rotate(-135deg);
+  margin-top: -9px;
+}
+
+// end
+
+@keyframes enter-floating-menu {
+  from {
+    top: -52px;
+  }
+  to {
+    top: 0;
+  }
+}
+
+.sticky-head {
+  @media (min-width: $screen-sm-min) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 990;
+    -webkit-animation: enter-floating-menu 0.3s 1;
+    animation: enter-floating-menu 0.3s 1;
+    @include box-shadow(0 5px 15px 0px rgba(0, 0, 0, 0.15));
+
+    .headerbar-nav .sub-categories-wrap {
+      top: 55px;
+    }
+  }
+}

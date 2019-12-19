@@ -1,0 +1,174 @@
+//
+// Grid helpers
+// --------------------------------------------------
+
+
+// Row medium
+
+.row-md{
+    margin-left: - ($grid-gutter-width / 3);
+    margin-right: - ($grid-gutter-width / 3);
+
+    & > [class^="col-"],
+    & > [class*=" col-"]{
+        padding-left: ($grid-gutter-width / 3);
+        padding-right: ($grid-gutter-width / 3);
+    }
+}
+
+// Row small
+
+.row-sm{
+    margin-left: - ($grid-gutter-width / 5);
+    margin-right: - ($grid-gutter-width / 5);
+
+    & > [class^="col-"],
+    & > [class*=" col-"]{
+        padding-left: ($grid-gutter-width / 5);
+        padding-right: ($grid-gutter-width / 5);
+    }
+}
+
+// Row extra small
+
+.row-xs{
+    margin-left: - ($grid-gutter-width / 10);
+    margin-right: - ($grid-gutter-width / 10);
+
+    & > [class^="col-"],
+    & > [class*=" col-"]{
+        padding-left: ($grid-gutter-width / 10);
+        padding-right: ($grid-gutter-width / 10);
+    }
+}
+
+// Row extra small
+
+.row-px{
+    margin-left: - ($grid-gutter-width / 30);
+    margin-right: - ($grid-gutter-width / 30);
+
+    & > [class^="col-"],
+    & > [class*=" col-"]{
+        padding-left: 0;
+        padding-right: 0;
+        //padding-left: ($grid-gutter-width / 30);
+        //padding-right: ($grid-gutter-width / 30);
+    }
+}
+
+// Row table
+
+.row.row-table {
+	width: 100%;
+	//width: calc(100% + 30px);
+	margin: 0;
+}
+
+.row-table {
+    display: table;
+    table-layout: fixed;
+}
+
+.row-full-height { height: 100%; }
+
+
+// Row flex
+
+.row-flex,
+.row-flex > div[class*='col-'] {
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-flex: 1 1 auto;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+}
+
+.row-flex-wrap {
+    -webkit-flex-flow: row wrap;
+    -ms-flex-flow: row wrap;
+    flex-flow: row wrap;
+    -webkit-flex: 0;
+    -ms-flex: 0;
+    flex: 0;
+    align-content: flex-start;
+
+    &:before,
+    &:after {
+        display: flex;
+    }
+}
+
+/*
+.row-flex > div[class*='col-'],
+.container-flex > div[class*='col-'] {
+  // hack adjust for wrapping
+  margin-left: -.2px;
+  margin-right: -.2px;
+}
+*/
+
+.flex-col {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: 1 100%;
+    -ms-flex: 1 100%;
+    flex: 1 100%;
+    -webkit-flex-flow: column nowrap;
+    -ms-flex-flow: column nowrap;
+    flex-flow: column nowrap;
+}
+
+.flex-grow {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex: 2;
+    -ms-flex: 2;
+    flex: 2;
+}
+
+
+// Columns
+
+.col-center {
+    float: none;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.col-top, 
+.col-middle, 
+.col-bottom {
+    float: none;
+    display: table-cell;
+}
+
+.col-top 	{ vertical-align: top; }
+.col-middle { vertical-align: middle; }
+.col-bottom { vertical-align: bottom; }
+
+
+// Grid with 1px border
+
+.col-group {
+    background: #fff;
+    border-top: 1px solid #eee;
+    border-left: 1px solid #eee;
+}
+
+.col-item {
+    border-right: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding-top: 8px;
+    padding-bottom: 8px;
+
+}
+
+.col-item-title {
+    //color: $gray;
+    //font-weight: normal;
+    font-size: 14px;
+    margin: 0;
+    display: block;
+}

@@ -1,0 +1,307 @@
+//
+// Navs
+// --------------------------------------------------
+
+
+.nav-wrap {
+  background: #eee;
+  position: relative;
+
+  .btn-bulk {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+  }
+}
+
+.nav-list {
+  font-size: 16px;
+
+  & > li {
+    float: left;
+
+    & > a {
+      color: $gray-base;
+    }
+
+    & > a:hover,
+    & > a:focus{
+      background: #eee;
+    }
+
+    .active,
+    .active:hover,
+    .active:focus {
+      background: $gray-base;
+      color: #fff;
+    }
+  }
+}
+
+.nav-pills {
+  & > li {
+    font-size: 16px;
+
+    &.active > a,
+    &.active > a:hover,
+    &.active > a:focus {
+      background-color: $gray-light;
+      color: $gray-base;
+
+      .badge-transparent{
+        background: transparent;
+        color: $gray;
+      }
+
+      .badge {
+        background: $gray-dark;
+        color: #fff;
+      }
+    }
+
+    & > a{
+      color: #fff;
+      border-radius: 0;
+      background: $gray;
+      padding: 10px 15px;
+
+      &:hover,
+      &:focus {
+        background: $gray;
+      }
+    }
+  }
+
+  &.nav-stacked {
+    > li + li {
+      border-top: 1px solid $gray-dark;
+    }
+
+    .active .nav-pills-item {
+      &:before {
+        content: '';
+        position: absolute;
+        width: 6px;
+        height: 100%;
+        left: 8px;
+        top: 0;
+        background: #fff;
+      }
+    }
+  }
+
+  .nav-pills-item{
+    position: relative;
+    padding: 10px 15px 10px 25px;
+    margin-bottom: -2px;
+
+    &.nav-pills-item-has-badge {
+      padding-right: 35px;
+    }
+
+    .badge {
+      margin-top: -9px;
+      position: absolute;
+      top: 50%;
+      right: 6px;
+      background: $gray-dark;
+      color: #fff;
+    }
+  }
+
+
+}
+
+.nav-cats {
+  //display: flex;
+  //flex-wrap: wrap;
+  //justify-content: space-between;
+  display: block;
+
+  &:before,
+  &:after {
+    //display: none;
+  }
+
+  > li {
+    //flex: 0 1 49%;
+    width: 49%;
+    margin-bottom: 2px;
+    margin-left: 2px;
+
+    @media screen and (min-width: $screen-sm-min) {
+      //flex: 0 1 33%;
+      width: 33%;
+    }
+
+    > a {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+
+  > li + li {
+
+  }
+}
+
+.nav-line {
+  & > li {
+    float: left;
+    font-size: 16px;
+
+    & > a {
+      color: $gray-base;
+      //text-transform: uppercase;
+      //border-radius: 2px;
+    }
+
+    & > a:hover,
+    & > a:focus{
+      background: transparent;
+      color: $gray-base;
+
+      &:before{
+        content:'';
+        background: rgba($brand-primary,0.2);
+        height: 2px;
+        position: absolute;
+        bottom: 0;
+        left: 15px;
+        right: 15px;
+      }
+    }
+
+    .active,
+    .active:hover,
+    .active:focus {
+      color: $brand-primary;
+
+      &:before{
+        content:'';
+        background: $brand-primary;
+        height: 2px;
+        position: absolute;
+        bottom: 0;
+        left: 15px;
+        right: 15px;
+      }
+    }
+  }
+}
+
+
+.list-nav{
+  min-width: 200px;
+
+  .list-nav-item{
+    position: relative;
+
+    &.list-nav-item-has-badge {
+      padding-right: 36px;
+    }
+
+    .badge {
+      margin-top: -9px;
+      position: absolute;
+      top: 50%;
+      right: 6px;
+    }
+  }
+}
+
+.subnav {
+  position: relative;
+  background-color: $gray-base;
+}
+
+.subnav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+
+  .subnav-text,
+  .subnav-item {
+    color: #fff;
+    font-size: 13px;
+    display: flex;
+    position: relative;
+    flex: 0 0 auto;
+    //padding: 16px 16px;
+
+    > a {
+      color: #fff;
+      padding: 13px 15px;
+      position: relative;
+    }
+
+    > a:hover,
+    > a:focus {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .active {
+      color: #fff;
+      font-weight: bold;
+
+      &:before {
+        content: '';
+        background: #fff;
+        height: 4px;
+        position: absolute;
+        bottom: 0;
+        left: 16px;
+        right: 16px;
+      }
+    }
+
+    @media (min-width: $screen-md-min) {
+      font-size: 14px;
+
+
+    }
+
+    @media (min-width: $screen-lg-min) {
+      font-size: 14px;
+    }
+
+  }
+
+}
+
+.aside-nav {
+  font-size: 14px;
+
+  > li {
+
+    > a {
+      color: $gray;
+      padding: 6px 12px;
+
+      &:hover,
+      &:focus {
+        background: transparent;
+        color: $gray-base;
+
+      }
+    }
+
+    &.active a{
+      color: $gray-base;
+      position: relative;
+
+      &:before {
+        content: '';
+        position: absolute;
+        top: 5px;
+        bottom: 5px;
+        left: 0;
+        border-left: 3px solid $brand-primary;
+      }
+    }
+  }
+}

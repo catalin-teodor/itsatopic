@@ -1,0 +1,283 @@
+//
+// Forms
+// --------------------------------------------------
+
+.form-control{
+  	@include box-shadow(none !important);
+	@include transition(all 200ms ease-in-out);
+	border-radius: 0;
+	border-color: #e1dfdd;
+
+	&:hover{
+	  	@include box-shadow(none);
+	}
+
+	&:focus{
+	  	@include box-shadow(none !important);
+	}
+}
+
+select.form-control {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-position: right 50%;
+  background-repeat: no-repeat;
+  background-image: url('data:image/svg+xml;utf8,<?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" version="1"><path d="M4 8L0 4h8z"/></svg>');
+  padding: .5em;
+  padding-right: 1.5em
+}
+
+textarea {
+	clear: both;
+	display: block;
+}
+
+fieldset {
+	margin: 0;
+	border: none;
+}
+
+label { 
+	color: $gray;
+	font-weight: normal; 
+}
+
+.control-label-sm {
+	font-size: 12px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  margin: 3px 0 0;
+}
+
+.collapsing.width  {
+	@include transition(width 0.35s ease);
+	width: 0;
+	height: auto;
+}
+
+.form-control-feedback {
+	font-size: $font-size-small;
+	margin-top: 5px;
+	position: relative;
+	text-align: left;
+	width: auto;
+	height: auto;
+	line-height: 18px; //$line-height-base
+}
+
+.form-text {
+	display: block;
+	margin-top: ($spacer * .25);
+}
+
+.form-value {
+	display: block;
+	width: 100%;
+	height: 34px;
+	padding: 6px 0;
+	font-size: 14px;
+	line-height: 1.42857;
+	color: $gray-base;
+	border-bottom: 1px solid #e1dfdd;
+}
+
+// Form size
+
+.input-xs,
+.input-group-xs > .form-control,
+.input-group-xs > .input-group-addon,
+.input-group-xs > .input-group-btn > .btn {
+	height: 24px;
+	padding: 1px 5px;
+	font-size: 12px;
+}
+
+.input-sm,
+.input-group-sm > .form-control,
+.input-group-sm > .input-group-addon,
+.input-group-sm > .input-group-btn > .btn {
+	padding: 4px 10px;
+	height: 30.67px;
+}
+
+.input-md,
+.input-group-md > .form-control,
+.input-group-md > .input-group-addon,
+.input-group-md > .input-group-btn > .btn {
+	height: 39.33px;
+	padding: 8px 12px;
+	font-size: 15px;
+}
+
+.input-lg,
+.input-group-lg > .form-control,
+.input-group-lg > .input-group-addon,
+.input-group-lg > .input-group-btn > .btn {
+	height: 42.67px;
+	padding: 10px 16px;
+	font-size: 16px;
+}
+
+.form-control-success,
+.form-control-warning,
+.form-control-danger,
+.form-control-error {
+	padding-right: ($input-padding-x * 3);
+	background-repeat: no-repeat;
+	background-position: center right ($input-height / 4);
+	background-size: ($input-height / 2) ($input-height / 2);
+}
+
+.form-control[disabled] {
+	background: #f2f2f2;
+}
+
+.form-sm {
+	label { font-size: 13px; }
+	.form-group { margin-bottom: 10px; }
+}
+
+
+
+// Form validation states
+.has-success {
+
+	.form-control {
+		border-color: $brand-success;
+	}
+
+	.form-control-feedback {
+		color: $brand-success;
+	}
+
+	.form-control-success {
+		background-image: $form-icon-success;
+	}
+}
+
+.has-warning {
+
+	.form-control {
+		border-color: $brand-warning;
+	}
+
+	.form-control-feedback {
+		color: $brand-warning;
+	}
+
+	.form-control-warning {
+		background-image: $form-icon-warning;
+	}
+}
+
+.has-danger,
+.has-error {
+
+	.form-control {
+		border-color: $brand-danger;
+	}
+
+	.form-control-feedback {
+		color: $brand-danger;
+	}
+
+	.form-control-danger {
+		background-image: $form-icon-danger;
+		background-color: #ffe1e1;
+		z-index: 3;
+	}
+}
+
+.has-success,
+.has-warning,
+.has-danger,
+.has-error {
+	.control-label{
+		color: $gray;
+	}
+}
+
+.is-form-error {
+	background-color: #ffe1e1;
+	border: 1px solid $brand-danger;
+}
+
+.is-mandatory {
+	color: $brand-danger;
+}
+
+
+.form-inline {
+
+	.form-group {
+		@media (min-width: $screen-sm-min) {
+			margin-right: 16px;
+		}
+	}
+
+	.form-control {
+		min-width: 200px;
+	}
+
+	@media (max-width: $screen-sm) {
+		.form-control + .form-control{
+			margin-top: 5px;
+
+		}
+	}
+}
+
+
+// Material Design form
+
+.md-form {
+	position: relative;
+	margin-top: 1.5rem;
+	margin-bottom: 1.5rem;
+}
+
+.md-form label {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transition: transform .2s ease-out,color .2s ease-out;
+	transform-origin: 0 100%;
+	transform: translateY(6px);
+	cursor: text;
+	color: #757575;
+}
+
+.md-form label.active {
+	transform: translateY(-24px) scale(.8);
+	font-size: 1rem;
+}
+
+.md-form input,
+.md-form textarea {
+	transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+	outline: 0;
+	box-shadow: none;
+	border: none;
+	border-bottom: 1px solid #e1dfdd;
+	border-radius: 0;
+	//box-sizing: content-box;
+	background-color: transparent;
+}
+
+.md-form .form-control {
+	//margin: 0 0 .5rem 0;
+	border-radius: 0;
+	padding-left: 0;
+	padding-right: 0;
+	background-color: transparent;
+	height: auto;
+}
+
+.md-form input:focus:not([readonly]),
+.md-form textarea:focus:not([readonly]) {
+	box-shadow: 0 1px 0 0 $gray-base !important;
+	border-bottom: 1px solid $gray-base;
+}
+

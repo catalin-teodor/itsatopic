@@ -1,0 +1,139 @@
+//
+// Pagination
+// --------------------------------------------------
+
+.pagination-bar {
+  background: #fff;
+  border: 1px solid #eee;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+}
+
+.pagination-nav {
+  padding: 10px;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #eee;
+}
+
+.pagination {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+
+  i { font-size: 18px; }
+
+  //> li:first-child { margin-right: auto; }
+  //> li:last-child { margin-left: auto; }
+
+  > li > a,
+  > li > span {
+    color: $gray-base;
+    border-radius: 0 !important;
+    border-color: #eee;
+    margin: 0 4px !important;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:focus,
+    &.focus {
+      background-color: #fff;
+      border-color: #dfe2e6;
+    }
+
+    &:hover {
+      background-color: #fff;
+      border-color: #eee;
+      color: $gray-base;
+    }
+
+    &:active,
+    &.active {
+      background-color: #f2f2f2;
+
+      &:hover,
+      &:focus,
+      &.focus {
+        background-color: #f2f2f2;
+        border-color: #c5c5c5;
+      }
+    }
+  }
+
+  > li:first-child a { margin-right: auto; }
+  > li:last-child a { margin-left: auto; }
+
+  > li:first-child a,
+  > li:last-child a {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .pagination-active > a,
+  .pagination-active > span {
+    background: $gray-base;
+    border-color: $gray-base;
+    color: #fff;
+    font-weight: 600;
+
+    &:focus,
+    &.focus {
+      background: $gray-base;
+      border-color: $gray-base;
+      color: #fff;
+    }
+
+    &:hover {
+      background: $gray-base;
+      border-color: $gray-base;
+      color: #fff;
+    }
+  }
+
+  .pagination-disabled > a {
+    &,
+    &:hover,
+    &:focus,
+    &.focus,
+    &:active,
+    &.active {
+      background-color: #eee;
+      border-color: #eee;
+      color: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  .pagination-more > span{
+    background: transparent;
+    border-color: transparent;
+    padding: 4px 6px;
+
+    &:focus,
+    &.focus {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    &:hover {
+      background: transparent;
+      border-color: transparent;
+    }
+  }
+}
+
+
+.pagination-entries,
+.pagination-show {
+  color: $gray-base;
+  font-size: 13px;
+}

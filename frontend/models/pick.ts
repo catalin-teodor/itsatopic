@@ -9,10 +9,18 @@ export interface PickModel {
   name: string;
   description: string;
   currency: Currency;
-  startDate: Date;
   endDate?: Date;
-  enableComments: boolean;
   price: number;
   pictures: string[];
   category: string;
+  creatorId: string;
+  createDate: Date;
+  vendorId: string;
+  published: boolean;
+  joined: { [userId: string]: boolean };
+  likes: { [userId: string]: boolean };
+  minimumInterested: number;
+  buffer: number;
+  relatedTopicId: string;
+  relatedPicks: { [userId: string]: string }; // We should store the category id as the value
 }

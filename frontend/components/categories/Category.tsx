@@ -8,6 +8,13 @@ import CommunityPicks from "../picks/CommunityPicks";
 import CommunityPolls from "../polls/CommunityPolls";
 import CommunityTopics from "../topics/CommunityTopics";
 import CommunityMembers from "./Members";
+import Avatar from "@material-ui/core/Avatar";
+import Typography from "@material-ui/core/Typography";
+import Container from "@material-ui/core/Container";
+import Tabs from "@material-ui/core/Tabs";
+import Tab from "@material-ui/core/Tab";
+
+import { makeStyles } from "@material-ui/core/styles";
 
 enum CategoryPages {
   Picks,
@@ -16,6 +23,35 @@ enum CategoryPages {
   Members
 }
 
+function TabPanel(props) {
+  const { id, value, index, ...other } = props;
+  switch (value) {
+    case CategoryPages.Picks:
+      return <CommunityPicks category={id}></CommunityPicks>;
+    case CategoryPages.Polls:
+      return <CommunityPolls category={id}></CommunityPolls>;
+
+    case CategoryPages.Topics:
+      return <CommunityTopics category={id}></CommunityTopics>;
+    case CategoryPages.Members:
+      return <CommunityMembers category={id}></CommunityMembers>;
+  }
+  return <CommunityPicks category={id}></CommunityPicks>;
+}
+
+const useStyles = makeStyles({
+  bigAvatar: {
+    margin: "0 auto",
+    marginTop: -64,
+    width: 128,
+    height: 128
+  },
+  container: {
+    marginTop: 0,
+    textAlign: "center"
+  }
+});
+
 interface CategoryProps {
   id?: string;
 }
@@ -23,6 +59,12 @@ interface CategoryProps {
 const Category: React.FunctionComponent<CategoryProps> = props => {
   const router = useRouter();
   const firebase = useFirebase();
+  const classes = useStyles({});
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
 
   const [id, setId] = useState<string>(router.query.id as string);
   if (!id) {
@@ -73,24 +115,37 @@ const Category: React.FunctionComponent<CategoryProps> = props => {
     <div>
       <Image
         publicId={categoryDoc.data().coverId}
-        height="512"
+        height="256"
         width="1920"
+        crop="fill"
+        gravity="center"
       ></Image>
-      <Image
-        publicId={categoryDoc.data().photoId}
-        height="128"
-        width="128"
-      ></Image>
-      <h1>{categoryDoc.data().name}</h1>
-      <em>{categoryDoc.data().tagLine}</em>
-      <ul>
-        <li onClick={() => selectCategory(CategoryPages.Picks)}>Picks</li>
-        <li onClick={() => selectCategory(CategoryPages.Topics)}>Topics</li>
-        <li onClick={() => selectCategory(CategoryPages.Polls)}>Polls</li>
-        <li onClick={() => selectCategory(CategoryPages.Members)}>Members</li>
-      </ul>
-
-      <div id="currentTab">{widgetToUse}</div>
+      <Avatar className={classes.bigAvatar}>
+        <Image
+          publicId={categoryDoc.data().photoId}
+          height="128"
+          width="128"
+        ></Image>
+      </Avatar>
+      <Container>
+        <Typography variant="h3" align="center" component="h1">
+          {categoryDoc.data().name}
+        </Typography>
+        <Typography variant="h6" align="center" component="h2">
+          {categoryDoc.data().tagLine}
+        </Typography>
+        <Tabs
+          value={value}
+          onChange={handleChange}
+          indicatorColor="primary"
+          textColor="primary"
+          centered
+        >
+          <Tab label="Picks" />
+          <Tab label="Topics" />
+        </Tabs>
+        <TabPanel id={id} value={value}></TabPanel>
+      </Container>
     </div>
   );
 };

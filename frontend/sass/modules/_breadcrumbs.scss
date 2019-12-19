@@ -1,0 +1,50 @@
+//
+// Breadcrumbs
+// --------------------------------------------------
+
+.breadcrumb-wrap {
+  @media (max-width: $screen-sm-max) {
+    display: none;
+  }
+}
+
+.breadcrumb {
+  background: transparent;
+  border-radius: 0;
+  font-size: 12px;
+  margin: 0;
+  padding: 10px 0;
+  display: flex;
+
+  a {
+    color: $gray;
+
+  }
+
+  > .active {
+    color: $gray-base;
+  }
+
+  > li + li:before {
+    content: "\f105";
+    font-family: "Font Awesome 5 Pro";
+  }
+}
+
+.breadcrumb-light {
+  background: #fff;
+}
+
+.breadcrumb-dark {
+  background: $gray-base;
+
+  a {
+    color: $gray-lighter;
+
+  }
+
+  > .active {
+    color: #fff;
+  }
+
+}

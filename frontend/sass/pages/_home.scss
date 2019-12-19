@@ -1,0 +1,684 @@
+//
+// Home
+// --------------------------------------------------
+
+.product-card,
+.topic-card {
+  margin-bottom: 30px;
+
+  .card-header {
+    height: 48px;
+  }
+
+  .card-body {
+    a {
+      color: #888;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .card-footer {
+    padding: 15px;
+    border-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+
+    a {
+      color: #888;
+    }
+
+    .footer-left-side {
+      width: 70%;
+      position: relative;
+    }
+  }
+}
+
+.product-card {
+  .product-details-name {
+    color: #b3b3b3;
+    font-size: 15px;
+    font-weight: 400;
+    height: 24px;
+    margin: 20px 0 0;
+    min-width: 270px;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .product-details-brand {
+    font-size: 15px;
+    color: #b3b3b3;
+    font-weight: 400;
+    height: 19px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+}
+
+.topic-card {
+  .topic-details-name {
+    color: #b3b3b3;
+    font-size: 15px;
+    font-weight: 400;
+    height: 24px;
+    margin: 20px 0 0;
+    min-width: 270px;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .topic-details-brand {
+    font-size: 15px;
+    color: #b3b3b3;
+    font-weight: 400;
+    height: 19px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+}
+
+.category-card {
+  margin: 10px;
+  padding: 10px;
+  position: relative;
+
+  .overlay {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    top: 0;
+    right: 0;
+  }
+
+  .checked-overlay {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .check-icon {
+    position: absolute;
+    margin: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    display: none;
+    color: white;
+  }
+
+  .checked-check-icon {
+    display: block;
+  }
+
+  .topic-details-name {
+    min-width: 270px;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #b3b3b3;
+  }
+
+  .card-img {
+    display: flex;
+
+    .media-photo {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+.category-section {
+  .btn {
+    margin: 10px;
+  }
+}
+
+.buy-button-container {
+  height: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-buy-button {
+  background-color: $gray-base;
+  display: flex;
+  align-items: center;
+  right: 0;
+  height: 48px;
+  position: absolute;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0 40px 0 20px;
+  transition: transform 350ms;
+  transform: translate(20px, 0);
+
+  &:after {
+    content: "\f061";
+    font-family: "Font Awesome 5 Pro";
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    height: 100%;
+    opacity: 0;
+    position: absolute;
+    right: 18px;
+    top: 0;
+    width: 16px;
+    transform: translateZ(0);
+    transition-property: transform, opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-in-out;
+  }
+
+  &:hover {
+    background-color: darken($gray-base, 5%);
+    color: #fff;
+    transform: translate(0, 0);
+
+    &:after {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .price-icon {
+      opacity: 1;
+    }
+  }
+
+  &.no-price {
+    background-color: #bfbfbf;
+  }
+
+  .price-icon {
+    margin: 2px 6px 0 0;
+    font-size: 16px;
+    opacity: 0.7;
+  }
+}
+
+.user-actions {
+  margin-left: auto;
+  display: flex;
+}
+
+.like-action-link {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+
+  .like-action-icon {
+    color: $gray-base;
+    font-size: 20px;
+    opacity: 0.3;
+    margin-right: 4px;
+    transition: opacity 350ms ease-in-out;
+  }
+
+  .icon-heart-red {
+    color: $brand-danger;
+  }
+
+  &:hover {
+    .like-action-icon {
+      opacity: 1;
+    }
+  }
+}
+
+.collect-action-link {
+  .collect-action-icon {
+    color: $gray-base;
+    font-size: 22px;
+    opacity: 0.3;
+    margin-right: 4px;
+    transition: opacity 350ms ease-in-out;
+  }
+
+  &:hover {
+    .collect-action-icon {
+      opacity: 1;
+    }
+  }
+}
+
+.comment-action-link {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+
+  .comment-action-icon {
+    color: $gray-base;
+    font-size: 20px;
+    opacity: 0.3;
+    margin-right: 4px;
+    transition: opacity 350ms ease-in-out;
+  }
+
+  &:hover {
+    .comment-action-icon {
+      opacity: 1;
+    }
+  }
+}
+
+.trending-content {
+  color: #888;
+
+  .trending-content-icon {
+    color: $gray-base;
+    font-size: 16px;
+    opacity: 0.2;
+    margin-right: 6px;
+  }
+
+  span {
+    color: #b3b3b3;
+  }
+}
+
+.feed-card-footer {
+  position: absolute;
+  top: -16px;
+  left: 0;
+}
+
+.card-footer-avatar {
+  border-radius: 15px;
+  float: left;
+  margin: 0 -10px 0 0;
+
+  > div {
+    background-size: contain;
+    border-radius: 17px;
+    border: 2px solid #fff;
+    height: 30px;
+    width: 30px;
+    margin: 0;
+  }
+}
+
+.new-in-link {
+  display: block;
+  margin: 0 0 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.liked-by-footer {
+  display: flex;
+  align-items: center;
+  color: #b3b3b3;
+  position: absolute;
+  top: -16px;
+  left: 0;
+
+  .card-footer-avatar {
+    margin: 0 6px 0 0;
+  }
+}
+
+.load-more-btn {
+  background-color: #e3e3e3;
+  color: #999999;
+  padding: 32px 24px;
+
+  &:hover {
+    background-color: #d9d9d9;
+  }
+}
+
+.card-avatar {
+  background-size: contain;
+  border-radius: 32px;
+  border: 2px solid #fff;
+  height: 64px;
+  width: 64px;
+  display: block;
+  margin: 0;
+}
+
+.user-card {
+  margin-bottom: 30px;
+
+  .card-avatar {
+    margin: 0 auto 10px;
+  }
+
+  .user-name {
+    font-size: 16px;
+    color: $gray-base;
+    margin-bottom: 10px;
+  }
+
+  .user-info-stats {
+    margin-bottom: 10px;
+
+    a {
+      color: #adadad;
+
+      &:hover {
+        color: $gray-darker;
+      }
+    }
+  }
+}
+
+.panel-prod {
+  display: flex;
+  flex-direction: row;
+  height: 120px;
+  position: relative;
+  z-index: 1;
+}
+
+.prod-preview-container {
+  display: flex;
+  flex-grow: 1;
+  text-align: center;
+  position: relative;
+  transform: translateZ(0);
+
+  &:before {
+    content: "";
+    display: block;
+    height: 100%;
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
+  &:hover:before {
+    opacity: 1;
+  }
+
+  .prod-preview-image {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 20px 18%;
+  }
+}
+
+.loader {
+  margin: 30px 0;
+  text-align: center;
+  color: #888b8d;
+}
+
+// ------------ TOPIC PAGE --------------
+.topic-image-container {
+  display: flex;
+}
+
+.topic-image {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.topic-description {
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+
+.btn {
+  font-weight: normal;
+}
+
+.topic-lower-side {
+  background-color: #eeeeee;
+  padding-top: 2em;
+  padding-left: 5em;
+  padding-right: 5em;
+}
+
+.topic-upper-side {
+  padding: 5em;
+}
+
+.row-reverse {
+  flex-direction: row-reverse;
+}
+
+.topic-comment-filters {
+  margin: 1em;
+}
+
+.topic-comment {
+  background-color: white;
+  margin: 2em;
+  padding: 2em;
+}
+
+.justify-content-between {
+  justify-content: space-between;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.sort-by {
+  margin-right: 10px;
+}
+
+.topic-comment-like-count {
+  margin-right: 10px;
+  margin-left: 10px;
+}
+
+.edit-comment-save {
+  margin-right: 10px;
+}
+
+.comment-edit-button-text {
+  margin-left: 5px;
+}
+
+.normalize-button {
+  border: none;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  overflow: visible;
+
+  background: transparent;
+
+  /* inherit font & color from ancestor */
+  color: inherit;
+  font: inherit;
+
+  /* Normalize `line-height`. Cannot be changed from `normal` in Firefox 4+. */
+  line-height: normal;
+
+  /* Corrects font smoothing for webkit */
+  -webkit-font-smoothing: inherit;
+  -moz-osx-font-smoothing: inherit;
+
+  /* Corrects inability to style clickable `input` types in iOS */
+  -webkit-appearance: none;
+}
+
+.topic-new-comment-save-button {
+  margin-top: 10px;
+  margin-left: auto;
+}
+
+.topic-new-comment-save-container {
+  display: flex;
+}
+
+// ----------------- LOGIN PAGE -----------------------
+
+.login-button {
+  margin-top: 15px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// ------------------ REGISTER PAGE ------------------
+.register-profile-picture {
+  margin: auto;
+}
+
+.uploaded {
+  display: flex;
+  justify-content: center;
+
+  .cloudinary-thumbnail img {
+    border: none !important;
+  }
+}
+
+// -------------- NEW PICK PAGE ---------------
+
+.new-pick-form {
+  .input-group,
+  .new-pick-select-photos,
+  .end-date-label {
+    margin-top: 20px;
+  }
+
+  .end-date-container {
+    margin-top: 0;
+  }
+}
+
+// -------------- PICK PAGE --------------
+
+.pick-progress {
+  height: 5px;
+  margin-top: 20px;
+  margin-bottom: 5px;
+
+  .progress-bar {
+    background-color: $gray-base;
+  }
+}
+
+.pick-collect-button {
+  width: 40%;
+  height: 40px;
+}
+
+.pick-lower-side {
+  background-color: #eeeeee;
+  padding-top: 2em;
+  padding-left: 5em;
+  padding-right: 5em;
+}
+
+.pick-upper-side {
+  padding: 2em;
+
+  .card-avatar {
+    height: 30px;
+    width: 30px;
+  }
+}
+
+.pick-name {
+  margin-bottom: 1em;
+}
+
+.pick-lower-side-title {
+  margin: 10px;
+}
+
+.writing-padding {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.related-pick {
+  margin: 3em;
+}
+
+.pick-joined-photos {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.pick-joined-additional-number {
+  margin-left: 20px;
+  font-size: 20px;
+}
+
+.pick-sceondary-button-icon {
+  margin-right: 20px;
+  margin-left: 20px;
+}
+
+.pick-secondary-buttons-row {
+  margin-top: 30px;
+}
+
+.pick-secondary-button-text {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.border-right {
+  border-right: 1px solid;
+}
+
+.vertically-center-aligned {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+.no-transform {
+  transform: none;
+}
+
+// -------------- NEW TOPIC PAGE ---------------
+
+.new-topic-form {
+  height: 640px;
+  width: 500px;
+  .input-group,
+  .new-topic-select-photos {
+    margin-top: 20px;
+  }
+}
+
+.new-topic-category-selector {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+// ------------- TOPIC LIST PAGE -----------
+
+.new-topic-button {
+  margin: 20px;
+}

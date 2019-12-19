@@ -1,0 +1,118 @@
+//
+// Owl Carousel Override
+// --------------------------------------------------
+
+.owl-carousel .fadeOut{
+  -webkit-animation: fadeOut 0.3s 1;
+  animation: fadeOut 0.3s 1;
+}
+
+.owl-carousel .owl-item img{
+	display: inline-block;
+	width: auto;
+    //overflow: hidden;
+}
+
+.owl-theme .owl-dots .owl-dot span {
+	background: #ccc;
+}
+
+.owl-theme .owl-dots .owl-dot.active span,
+.owl-theme .owl-dots .owl-dot:hover span {
+	background: #999;
+}
+
+.owl-theme .owl-nav { margin-top: 0; }
+
+.owl-theme .owl-nav [class*='owl-']{
+	@include transition(all 200ms ease-in-out);
+	@include box-shadow(0 2px 8px rgba(0,0,0,.1));
+	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.04);
+	background: #fafafa !important;
+	border-radius: 2px !important;
+	background-clip: padding-box;
+	opacity: .9;
+	color: $gray !important;
+	font-size: 22px !important;
+	position: absolute;
+	top: 50%;
+	padding: 0 !important;
+	margin: 0;
+	margin-top: -20px;
+	width: 40px;
+	height: 40px;
+	line-height: 44px;
+
+    &:hover{
+		background: #fff !important;
+		color: $link-color !important;
+		@include box-shadow (0 2px 6px 0 rgba(0,0,0,0.16), 0 0 0 1px rgba(0,0,0,0.04));
+		opacity: 1;
+    }
+}
+
+.owl-theme .owl-nav .disabled{
+  opacity: 0.6;
+}
+
+.owl-nav .owl-prev{
+	left: -26px;
+}
+
+.owl-nav .owl-next{
+	right: -26px;
+}
+
+.carousel {
+	position: relative;
+
+	&.owl-theme .owl-nav [class*='owl-'] {
+		background: transparent !important;
+		box-shadow: none;
+		font-size: 36px !important;
+		margin-top: -57px;
+	}
+
+	.owl-nav .owl-prev {
+		left: -40px;
+	}
+
+	.owl-nav .owl-next {
+		right: -40px;
+	}
+
+}
+
+.similar-carousel {
+	position: relative;
+
+	&.owl-theme .owl-nav {
+		margin: 0 0 0 0;
+		position: absolute;
+		top: -46px;
+		right: 0px;
+	}
+
+	&.owl-theme .owl-nav [class*='owl-'] {
+		opacity: 1;
+		width: 32px;
+		height: 32px;
+		font-size: 18px !important;
+		margin: 0;
+		padding: 0;
+		box-shadow: none;
+		border-radius: 50% !important;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid #707070;
+	}
+
+	.owl-nav .owl-prev {
+		left: -74px;
+	}
+
+	.owl-nav .owl-next {
+		right: 0;
+	}
+}

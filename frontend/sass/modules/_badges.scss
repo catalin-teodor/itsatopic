@@ -1,0 +1,31 @@
+//
+// Badges
+// --------------------------------------------------
+
+.badge{
+  background-color: $gray-dark;
+  font-weight: normal;
+
+}
+
+.badge-transparent {
+  background: transparent;
+  color: $gray;
+  min-width: 0;
+}
+
+.badge-default{
+  background: #999;
+  color: #fff;
+}
+
+.badge-alpha{
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.2);
+  color: #999;
+}
+
+.badge-info {
+  margin-left: 4px;
+  cursor: help;
+}

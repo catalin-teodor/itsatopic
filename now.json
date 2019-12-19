@@ -10,8 +10,40 @@
   ],
   "routes": [
     {
-      "src": "/categories/([^/]+)",
-      "dest": "frontend/categories?id=$1"
+      "src": "/communities/([^/]+)/picks/([^/]+)",
+      "dest": "frontend/pick?category=$1&id=$2"
+    },
+    {
+      "src": "/communities/([^/]+)/topics/([^/]+)",
+      "dest": "frontend/topic/view?category=$1&id=$2"
+    },
+    {
+      "src": "/communities/([^/]+)/topics",
+      "dest": "frontend/topic?category=$1"
+    },
+    {
+      "src": "/communities/([^/]+)",
+      "dest": "frontend/communities?id=$1"
+    },
+    {
+      "src": "/login",
+      "dest": "frontend/login.html"
+    },
+    {
+      "src": "/forgotPassword",
+      "dest": "frontend/forgotPassword.html"
+    },
+    {
+      "src": "/profile",
+      "dest": "frontend/profile.html"
+    },
+    {
+      "src": "/register",
+      "dest": "frontend/register.html"
+    },
+    {
+      "src": "/setUsername",
+      "dest": "frontend/setUsername.html"
     },
     {
       "src": "/(.*)",
@@ -21,13 +53,25 @@
   "env": {
     "devFirebaseConfig": "@devfirebaseconfig",
     "prodFirebaseConfig": "@prodfirebaseconfig",
-    "cloudinaryCloudName": "@cloudinarycloudname"
+    "cloudinaryCloudName": "@cloudinarycloudname",
+    "algoliaAppId": "@algoliaappid",
+    "algoliaApiKey": "@algoliaapikey",
+    "devBraintreeUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/generatePaymenmtKey",
+    "prodBraintreeUrl": "",
+    "devJoinPickUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/joinPick",
+    "prodJoinPickUrl": ""
   },
   "build": {
     "env": {
       "devFirebaseConfig": "@devfirebaseconfig",
       "prodFirebaseConfig": "@prodfirebaseconfig",
-      "cloudinaryCloudName": "@cloudinarycloudname"
+      "cloudinaryCloudName": "@cloudinarycloudname",
+      "algoliaAppId": "@algoliaappid",
+      "algoliaApiKey": "@algoliaapikey",
+      "devBraintreeUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/generatePaymenmtKey",
+      "prodBraintreeUrl": "",
+      "devJoinPickUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/joinPick",
+      "prodJoinPickUrl": ""
     }
   }
 }

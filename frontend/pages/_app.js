@@ -1,6 +1,14 @@
 import React from "react";
 import App from "next/app";
+import Head from "next/head";
+import CssBaseline from "@material-ui/core/CssBaseline";
 import { CloudinaryContext } from "cloudinary-react";
+import Firebase, { FirebaseContext } from "../components/Firebase";
+import Header from "../components/misc/Header";
+import theme from "../utils/theme";
+import { ThemeProvider } from "@material-ui/core/styles";
+
+import "../sass/app.scss";
 
 class MyApp extends App {
   // Only uncomment this method if you have blocking data requirements for
@@ -15,12 +23,26 @@ class MyApp extends App {
   //   return { ...appProps }
   // }
 
+  componentDidMount() {
+    // Remove the server-side injected CSS.
+    const jssStyles = document.querySelector("#jss-server-side");
+    if (jssStyles) {
+      jssStyles.parentElement.removeChild(jssStyles);
+    }
+  }
+
   render() {
     const { Component, pageProps } = this.props;
     return (
-      <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
-        <Component {...pageProps} />
-      </CloudinaryContext>
+      <FirebaseContext.Provider value={new Firebase()}>
+        <ThemeProvider theme={theme}>
+          <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
+            <CssBaseline />
+            <Header></Header>
+            <Component {...pageProps} />
+          </CloudinaryContext>
+        </ThemeProvider>
+      </FirebaseContext.Provider>
     );
   }
 }

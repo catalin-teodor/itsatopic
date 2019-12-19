@@ -1,89 +1,103 @@
-import React, { useCallback } from "react";
+import React, { useCallback, ReactElement } from "react";
 import { Image } from "cloudinary-react";
 import { useAuthState } from "react-firebase-hooks/auth";
-import Collection from "../../Collection";
 import { useFirebase } from "../Firebase/context";
 import { useCategory } from "../../services/category-service";
-import { useCollection } from "react-firebase-hooks/firestore";
+import { useRouter } from "next/router";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
+
 interface CategoryCardProps {
   onClick?: () => any;
+  isEditing: boolean;
   category: any;
 }
 
 const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
   const firebase = useFirebase();
-  const [user] = useAuthState(firebase.auth);
+  const router = useRouter();
+  const categoryService = useCategory();
+  const [user, userIsLoading, userError] = useAuthState(firebase.auth);
 
-  /**
-   * Unsubscribes the current user from the given category.
-   *
-   * @param {Firebase} firebase
-   * @param {*} category
-   *
-   * @returns {Promise}
-   */
-  const unsubscribeFromCategory = (category: any): Promise<any> => {
-    const currentUser = firebase.auth.currentUser;
-    const updateDoc = {};
-    updateDoc[`members.${currentUser.uid}`] = firebase.FieldValue.delete();
-    return firebase.firestore
-      .collection(Collection.Categories)
-      .doc(category.id)
-      .update(updateDoc);
-  };
+  const toggleCategory = useCallback(() => {
+    const category = props.category;
+    if (category.members && category.members[user.uid]) {
+      return categoryService.unsubscribeFromCategory(props.category);
+    }
+    return categoryService.subscribeToCategory(props.category);
+  }, [user, categoryService, props.category]);
 
-  /**
-   * Subscribes the current user to the given category.
-   *
-   * @param {Firebase} firebase
-   * @param {*} category
-   *
-   * @returns {Promise}
-   */
-  const subscribeToCategory = category => {
-    console.log("asd");
-    const currentUser = firebase.auth.currentUser;
-    const updateDoc = {};
-    updateDoc[`members.${currentUser.uid}`] = true;
-    return firebase.firestore
-      .collection(Collection.Categories)
-      .doc(category.id)
-      .update(updateDoc);
-  };
+  if (userIsLoading) {
+    return <div>Loading</div>;
+  }
 
-  const toggleCategory = useCallback(
-    category => {
-      if (category.members && category.members[user.uid]) {
-        return unsubscribeFromCategory(props.category);
-      }
-      return subscribeToCategory(props.category);
-    },
-    [user, unsubscribeFromCategory, subscribeToCategory]
-  );
+  if (!user) {
+    router.replace("/login");
+    return <div>Loading...</div>;
+  }
 
-  const text =
-    props.category.members && props.category.members[user.uid]
-      ? "remove from favourites"
-      : "add to favourites";
+  let isFavorite = false;
+  if (!userError) {
+    isFavorite = props.category.members && props.category.members[user.uid];
+  }
 
-  let categoryCardStyle = {
-    display: "inline-block",
-    textAlign: "center" as "center",
-    padding: "10px"
-  };
+  let overlayClass = "overlay";
+  let checkClass = "check-icon";
 
-  return (
-    <div className="category-card" style={categoryCardStyle}>
-      <Link href={"categories/" + props.category.id}>
-        <Image publicId={props.category.coverId} width="240" height="190" />
+  if (isFavorite) {
+    overlayClass += ` checked-overlay`;
+    checkClass += ` checked-check-icon`;
+  }
+
+  let returnElement: ReactElement;
+  if (props.isEditing) {
+    returnElement = (
+      <div className="col-md-4 col-sm-6">
+        <div className="card category-card" onClick={toggleCategory}>
+          <div className="card-header">
+            <h3 className="topic-details-name">{props.category.name}</h3>
+          </div>
+          <div className="card-img">
+            <Image
+              publicId={props.category.photoId}
+              className="media-photo media-cover"
+              width="300"
+              height="300"
+              crop="fill"
+            />
+          </div>
+          <div className="card-body"></div>
+          <div className={overlayClass}></div>
+          <FontAwesomeIcon icon={faCheck} size="4x" className={checkClass} />
+        </div>
+      </div>
+    );
+  } else {
+    returnElement = (
+      <Link href={`/communities/${props.category.id}`}>
+        <div className="col-md-4 col-sm-6">
+          <div className="card category-card">
+            <div className="card-header">
+              <h3 className="topic-details-name">{props.category.name}</h3>
+            </div>
+            <div className="card-img">
+              <Image
+                publicId={props.category.photoId}
+                className="media-photo media-cover"
+                width="300"
+                height="300"
+                crop="fill"
+              />
+            </div>
+            <div className="card-body"></div>
+          </div>
+        </div>
       </Link>
-      <Link href={"categories/" + props.category.id}>
-        <p>{props.category.name}</p>
-      </Link>
-      <button onClick={() => toggleCategory(props.category)}>{text}</button>
-    </div>
-  );
+    );
+  }
+
+  return returnElement;
 });
 CategoryCard.displayName = "Category Card";
 

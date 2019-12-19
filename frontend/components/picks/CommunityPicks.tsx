@@ -1,6 +1,8 @@
 import React from "react";
 import NewPick from "./NewPick";
 import { PickProvider } from "../../services/pick-service";
+import PickList from "./PickList";
+import { makeStyles } from "@material-ui/core";
 
 interface CommunityPicksProps {
   category: string;
@@ -9,7 +11,7 @@ interface CommunityPicksProps {
 const CommunityPicks: React.FunctionComponent<CommunityPicksProps> = props => {
   return (
     <PickProvider>
-      <NewPick category={props.category} />
+      <PickList category={props.category} />
     </PickProvider>
   );
 };

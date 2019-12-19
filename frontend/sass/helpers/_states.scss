@@ -1,0 +1,16 @@
+//
+// States
+// --------------------------------------------------
+
+.is-hidden {
+  display:none !important;
+}
+
+.is-invisible {
+  visibility: hidden !important;
+}
+
+.is-disabled,
+.is-readonly {
+  cursor: not-allowed !important;
+}

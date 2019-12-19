@@ -1,0 +1,54 @@
+//
+// Spacer 
+// --------------------------------------------------
+
+// Mixins
+
+@mixin make-spacer($columns: $grid-columns, $spacer: $grid-gutter-width/6) {
+  @for $i from 1 through $columns {
+    .space-#{$i} {
+      margin-bottom: $spacer * $i !important;
+    }
+
+    .space-top-#{$i} {
+      margin-top: $spacer * $i !important;
+    }
+  }
+}
+
+@mixin make-spacer-sm($columns: $grid-columns, $spacer: $grid-gutter-width/6) {
+  @for $i from 1 through $columns {
+    .space-sm-#{$i} {
+      margin-bottom: ($spacer * $i) !important;
+    }
+
+    .space-top-sm-#{$i} {
+      margin-top: ($spacer * $i) !important;
+    }
+  }
+}
+
+@mixin make-spacer-md($columns: $grid-columns, $spacer: $grid-gutter-width/6) {
+  @for $i from 1 through $columns {
+    .space-md-#{$i} {
+      margin-bottom: ($spacer * $i) !important;
+    }
+
+    .space-top-md-#{$i} {
+      margin-top: ($spacer * $i) !important;
+    }
+  }
+}
+
+// General spacer
+@include make-spacer;
+
+// Spacer visible between 768px and 991px
+@media (min-width: $screen-sm-min) and (max-width: $screen-sm-max) {
+  @include make-spacer-sm;
+}
+
+// Spacer visible between 992px and 1199px
+@media (min-width: $screen-md-min) and (max-width: $screen-md-max) {
+  @include make-spacer-md;
+}

@@ -1,0 +1,58 @@
+//
+// Footer
+// --------------------------------------------------
+
+.footer {
+	background: #fff;
+	color: #adadad;
+	padding: 40px 0;
+
+	a {
+		color: #adadad;
+
+		&:hover {
+			color: $gray-dark;
+		}
+	}
+
+	.footer-tagline {
+		font-size: 18px;
+		margin-bottom: 30px;
+		color: $gray-dark;
+	}
+
+	.footer-links,
+	.footer-primary-links,
+	.footer-social {
+		list-style: none;
+		padding: 0;
+
+		> li {
+			display: inline-block;
+
+			a {
+				margin-right: 20px;
+			}
+		}
+	}
+
+	.footer-primary-links,
+	.footer-social {
+		@media (min-width: $screen-sm-min) {
+			display: flex;
+			justify-content: flex-end;
+		}
+	}
+
+	.footer-primary-links {
+		font-size: 18px;
+
+		a:hover {
+			border-bottom: 1px solid;
+		}
+	}
+
+	.footer-social {
+		i { font-size: 24px; }
+	}
+}

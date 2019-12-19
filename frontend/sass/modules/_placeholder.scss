@@ -1,0 +1,38 @@
+//
+// Placeholder
+// --------------------------------------------------
+// see on etsy
+
+.placeholder {
+  background-color: #F5F5F5;
+  position: relative;
+
+  &:before {
+    content: '';
+    display: block;
+    height: 0;
+  }
+}
+
+.placeholder-landscape:before {
+  padding: 0 0 76% 0;
+}
+
+.placeholder-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+.img-hover-effect:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  background-color: #000;
+  opacity: 0;
+}
