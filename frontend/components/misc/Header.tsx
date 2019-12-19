@@ -1,5 +1,5 @@
 import React, { ReactElement, useEffect, useState } from "react";
-import Search from "../Search";
+import Search from "../search/Search";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { Image } from "cloudinary-react";
 import Link from "next/link";
