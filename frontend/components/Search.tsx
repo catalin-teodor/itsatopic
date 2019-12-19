@@ -14,6 +14,7 @@ import SearchResults from "./SearchResults";
 const Search = () => (
   <InstantSearch
     indexName={process.env.algoliaUserIndex}
+    stalledSearchDelay={400}
     searchClient={algoliasearch(
       process.env.algoliaAppId,
       process.env.algoliaApiKey

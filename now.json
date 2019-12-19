@@ -61,9 +61,9 @@
     "algoliaAppId": "@algoliaappid",
     "algoliaApiKey": "@algoliaapikey",
     "devBraintreeUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/generatePaymenmtKey",
-    "prodBraintreeUrl": "",
+    "prodBraintreeUrl": "https://europe-west1-itsatopic-prod.cloudfunctions.net/generatePaymenmtKey",
     "devJoinPickUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/joinPick",
-    "prodJoinPickUrl": ""
+    "prodJoinPickUrl": "https://europe-west1-itsatopic-prod.cloudfunctions.net/joinPick"
   },
   "build": {
     "env": {
@@ -73,9 +73,9 @@
       "algoliaAppId": "@algoliaappid",
       "algoliaApiKey": "@algoliaapikey",
       "devBraintreeUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/generatePaymenmtKey",
-      "prodBraintreeUrl": "",
+      "prodBraintreeUrl": "https://europe-west1-itsatopic-prod.cloudfunctions.net/generatePaymenmtKey",
       "devJoinPickUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/joinPick",
-      "prodJoinPickUrl": ""
+      "prodJoinPickUrl": "https://europe-west1-itsatopic-prod.cloudfunctions.net/joinPick"
     }
   }
 }
