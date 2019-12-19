@@ -10,4 +10,5 @@ export interface TopicModel {
   editedAt?: Date;
   commentCount?: number;
   participants?: { [userId: string]: boolean };
+  participantCount: number;
 }

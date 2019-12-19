@@ -7,6 +7,7 @@ import { CategoryProvider } from "../../services/category-service";
 
 interface CategoriesProps {
   id?: string;
+  startEdit: boolean;
 }
 
 const CategoriesPage: NextPage<CategoriesProps> = props => {
@@ -15,7 +16,7 @@ const CategoriesPage: NextPage<CategoriesProps> = props => {
   if (props.id) {
     returnElement = <Category id={props.id}></Category>;
   } else {
-    returnElement = <Categories />;
+    returnElement = <Categories startEdit={props.startEdit || false} />;
   }
   return (
     <FirebaseContext.Provider value={new Firebase()}>
@@ -25,7 +26,7 @@ const CategoriesPage: NextPage<CategoriesProps> = props => {
 };
 
 CategoriesPage.getInitialProps = async ctx => {
-  return { id: ctx.query.id as any };
+  return { id: ctx.query.id as any, startEdit: ctx.query.startEdit as any };
 };
 
 export default CategoriesPage;

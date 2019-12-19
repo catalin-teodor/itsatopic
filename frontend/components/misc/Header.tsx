@@ -1,5 +1,5 @@
 import React, { ReactElement, useEffect, useState } from "react";
-import Search from "../Search";
+import Search from "../search/Search";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { Image } from "cloudinary-react";
 import Link from "next/link";
@@ -97,7 +97,7 @@ const Header = () => {
                 <span className="hidden-xs">Topic</span>
               </a>
             </Link>
-            <Link href="/">
+            <Link href="/pick">
               <a
                 className={
                   optionToHighlight === HeaderTabs.Picks ? "active" : ""
@@ -111,7 +111,7 @@ const Header = () => {
 
           <Link href="/">
             <a id="logo" className="headerbar-logo">
-              <img src="img/logo.svg" width="48px" />
+              <img src="/img/logo.svg" width="48px" />
             </a>
           </Link>
 

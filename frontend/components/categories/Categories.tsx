@@ -5,9 +5,15 @@ import Collection from "../../Collection";
 import CategoryCard from "../profile/CategoryCard";
 import Link from "next/link";
 
-const Categories = () => {
+interface CategoriesHeader {
+  startEdit?: boolean;
+}
+
+const Categories: React.FunctionComponent<CategoriesHeader> = ({
+  startEdit
+}) => {
   const firebase = useFirebase();
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState(startEdit || false);
 
   const [snapshot, loading, error] = useCollection(
     firebase.firestore.collection(Collection.Categories)

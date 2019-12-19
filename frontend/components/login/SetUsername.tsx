@@ -1,5 +1,5 @@
-import React, { useState, useContext, useEffect } from "react";
-import Firebase, { FirebaseContext } from "../Firebase";
+import React, { useState, useEffect } from "react";
+import { useFirebase } from "../Firebase";
 import { useRouter } from "next/router";
 import { useAuthState } from "react-firebase-hooks/auth";
 import Collection from "../../Collection";
@@ -14,10 +14,7 @@ const SetUsername = () => {
 
   const [usernameHasBeenFocused, didFocusUsername] = useState(false);
 
-  /**
-   * @type Firebase
-   */
-  const firebase = useContext(FirebaseContext);
+  const firebase = useFirebase();
   const [user, userLoading] = useAuthState(firebase.auth);
 
   useEffect(() => {
@@ -62,7 +59,7 @@ const SetUsername = () => {
           },
           { merge: true }
         );
-      router.replace("/");
+      router.replace("/communities/edit");
     } catch (e) {
       console.error(e);
       alert(e);
@@ -73,28 +70,39 @@ const SetUsername = () => {
     return <p>User loading...</p>;
   }
 
+  const hasError = usernameHasBeenFocused && !isValidUsername(username);
   return (
-    <div>
-      <style jsx>{`
-        .error {
-          border-style: solid;
-          border-color: red;
-        }
-      `}</style>
-      <h1>Hi{" " + fullName},</h1>
-      <img src={photoUrl} alt="User profile picture" />
-      <label htmlFor="username">Username</label>
-      <input
-        type="text"
-        id="username"
-        placeholder="Username"
-        className={
-          !usernameHasBeenFocused || isValidUsername(username) ? "" : "error"
-        }
-        onBlur={usernameFocusHandler}
-        onChange={event => setUsername(event.target.value)}
+    <div className="container set-username-container">
+      <h3 className="text-center">Hi{" " + fullName},</h3>
+      <img
+        src={photoUrl}
+        className="set-username-profile-picture"
+        alt="User profile picture"
       />
-      <button type="button" onClick={start}>
+      <div
+        className={
+          "input-group username-input " + (hasError ? "has-error" : "")
+        }
+      >
+        <label htmlFor="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          placeholder="Username"
+          className={"form-control " + (hasError ? "danger" : "")}
+          onBlur={usernameFocusHandler}
+          onChange={event => setUsername(event.target.value)}
+        />
+        {hasError ? (
+          <div className="form-control-feedback">
+            Please make sure the username is at least 4 characters long.
+          </div>
+        ) : (
+          <></>
+        )}
+      </div>
+
+      <button className="btn btn-primary" type="button" onClick={start}>
         Start
       </button>
     </div>

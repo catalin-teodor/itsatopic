@@ -22,7 +22,9 @@ export const usePermissions = (
     UserRole.Manager
   ];
   const requiredRoleIndex = indexOrder.indexOf(requiredRole);
-  const currentUserRoleIndex = indexOrder.indexOf(user.role);
+  const currentUserRoleIndex = indexOrder.indexOf(
+    user ? user.role : UserRole.Visitor
+  );
 
   return [requiredRoleIndex <= currentUserRoleIndex, false, null];
 };

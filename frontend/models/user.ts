@@ -11,4 +11,5 @@ export interface UserModel {
   photoId?: string;
   username?: string;
   role?: UserRole;
+  communities: { [communityId: string]: boolean };
 }

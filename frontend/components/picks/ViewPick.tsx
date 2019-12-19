@@ -14,6 +14,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart, faLink, faCompass } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
+import Head from "next/head";
 
 interface ViewPickHeader {
   id: string;
@@ -165,7 +166,8 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
   }
 
   let numberOfInterestedPeople =
-    (Object.keys(pick.joined || {}).length / (pick.minimumInterested + (pick.buffer ? pick.buffer : 0) || 0)) *
+    (Object.keys(pick.joined || {}).length /
+      (pick.minimumInterested + (pick.buffer ? pick.buffer : 0) || 0)) *
     100;
   if (numberOfInterestedPeople > 100) {
     numberOfInterestedPeople = 100;
@@ -175,6 +177,20 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
 
   return (
     <div>
+      <Head>
+        <title>{pick.name} - It&apos;s a topic</title>
+        <meta
+          property="og:url"
+          content={`https://itsatopic.com/communities/${pick.category}/picks/${pick.id}`}
+        />
+        <meta property="og:title" content={pick.name} />
+        <meta property="og:description" content={pick.description} />
+        {pick.pictures.length > 0 ? (
+          <meta property="og:image" content={pick.pictures[0]} />
+        ) : (
+          <></>
+        )}
+      </Head>
       <div className="pick-upper-side">
         <div className="container">
           <div className="row">
@@ -198,7 +214,9 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
                   role="progressbar"
                   aria-valuenow={Object.keys(pick.joined || {}).length}
                   aria-valuemin={0}
-                  aria-valuemax={pick.minimumInterested + pick.buffer ? pick.buffer : 0}
+                  aria-valuemax={
+                    pick.minimumInterested + pick.buffer ? pick.buffer : 0
+                  }
                 ></div>
               </div>
               <p>

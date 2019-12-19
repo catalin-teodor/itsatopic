@@ -1,6 +1,6 @@
-import { makeStyles, Container, Typography, Grid } from "@material-ui/core";
+import { Container, Typography } from "@material-ui/core";
 import { Image } from "cloudinary-react";
-import { useDocument, useCollection } from "react-firebase-hooks/firestore";
+import { useDocument } from "react-firebase-hooks/firestore";
 import { useFirebase } from "../Firebase";
 import Collection from "../../Collection";
 import { TopicModel } from "../../models/topic";
@@ -10,6 +10,7 @@ import { UserRole } from "../../models/user";
 import Link from "next/link";
 import NewPick from "../picks/NewPick";
 import { PickProvider } from "../../services/pick-service";
+import Head from "next/head";
 
 interface ViewTopicHeader {
   id: string;
@@ -54,6 +55,20 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
 
   return (
     <div>
+      <Head>
+        <title>{topic.name} - It&apos;s a Topic</title>
+        <meta
+          property="og:url"
+          content={`https://itsatopic.com/communities/${topic.categoryId}/topics/${topic.id}`}
+        />
+        <meta property="og:title" content={topic.name} />
+        <meta property="og:description" content={topic.description} />
+        {topic.pictures.length > 0 ? (
+          <meta property="og:image" content={topic.pictures[0]} />
+        ) : (
+          <></>
+        )}
+      </Head>
       <div className="container topic-upper-side">
         <div className="row">
           <div className="topic-image-container col-md-5 col-sm-12">
@@ -95,10 +110,6 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
               <></>
             )}
           </div>
-
-          {/* TODO: Readd once we clarify the like concept */}
-          {/* <Typography variant="subtitle1">17 people like this</Typography> */}
-          {/* </sid> */}
         </div>
       </div>
       <div className="topic-lower-side">

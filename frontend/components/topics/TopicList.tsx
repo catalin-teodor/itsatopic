@@ -3,21 +3,38 @@ import { useFirebase } from "../Firebase";
 import { useCollection } from "react-firebase-hooks/firestore/";
 import Collection from "../../Collection";
 import { useTopic } from "../../services/topic-service";
-import TopicListitem from "./TopicListitem";
+import TopicListItem from "./TopicListitem";
 import NewTopic from "./NewTopic";
 
+export enum TopicSortOrder {
+  New,
+  Popular
+}
+
 interface TopicListHeader {
-  category: string;
+  category?: string;
+  sortOrder: TopicSortOrder;
 }
 
 const TopicList: React.FunctionComponent<TopicListHeader> = props => {
   const firebase = useFirebase();
   const topicProvider = useTopic();
 
-  let firestoreRef: firebase.firestore.Query = firebase.firestore
-    .collection(Collection.Categories)
-    .doc(props.category)
-    .collection(Collection.Topics);
+  const orderField =
+    props.sortOrder == TopicSortOrder.New ? "createdAt" : "participantCount";
+
+  let firestoreRef: firebase.firestore.Query;
+  if (props.category) {
+    firestoreRef = firebase.firestore
+      .collection(Collection.Categories)
+      .doc(props.category)
+      .collection(Collection.Topics)
+      .orderBy(orderField, "desc");
+  } else {
+    firestoreRef = firebase.firestore
+      .collectionGroup(Collection.Topics)
+      .orderBy(orderField, "desc");
+  }
 
   const [topics, loadingTopics, errorTopics] = useCollection(firestoreRef);
 
@@ -32,11 +49,11 @@ const TopicList: React.FunctionComponent<TopicListHeader> = props => {
   const topicElements = topics.docs.map(topicDoc => {
     const topic = topicProvider.getTopic(topicDoc);
     return (
-      <TopicListitem
+      <TopicListItem
         key={topic.id}
         category={props.category}
         topic={topic}
-      ></TopicListitem>
+      ></TopicListItem>
     );
   });
   return (

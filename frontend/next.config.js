@@ -17,7 +17,11 @@ module.exports = withCSS(
         : process.env.devJoinPickUrl,
       algoliaAppId: process.env.algoliaAppId,
       algoliaApiKey: process.env.algoliaApiKey,
-      cloudinaryCloudName: process.env.cloudinaryCloudName
+      cloudinaryCloudName: process.env.cloudinaryCloudName,
+      algoliaPickIndex: !isProd ? "dev_picks" : "prod_picks",
+      algoliaCommentIndex: !isProd ? "dev_comments" : "prod_comments",
+      algoliaTopicIndex: !isProd ? "dev_topics" : "prod_topics",
+      algoliaUserIndex: !isProd ? "dev_users" : "prod_users"
     }
   })
 );

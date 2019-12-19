@@ -95,6 +95,7 @@ const createTopic = async (
     name: data.name,
     participants: {},
     pictures: data.pictures,
+    participantCount: 0,
     id: topicRef.id
   };
   await topicRef.set(topicModel);

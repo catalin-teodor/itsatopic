@@ -7,8 +7,8 @@ const ALGOLIA_ID = functions.config().algolia.app_id;
 const ALGOLIA_ADMIN_KEY = functions.config().algolia.api_key;
 const algoliaClient = algoliasearch(ALGOLIA_ID, ALGOLIA_ADMIN_KEY);
 
-// TODO: Automate dev and prod here
-const userIndex = algoliaClient.initIndex("dev_users");
+const isProd = admin.instanceId().app.options.projectId === "itsatopic-prod";
+const userIndex = algoliaClient.initIndex(isProd ? "prod_users" : "dev_users");
 
 /**
  * Adds/removes/updates the user in Algolia based on the changes in the Firestore document.

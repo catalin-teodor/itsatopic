@@ -682,3 +682,23 @@
 .new-topic-button {
   margin: 20px;
 }
+
+// ---------------- SET USERNAME PAGE ------------
+
+.set-username-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.set-username-profile-picture {
+  border-radius: 50px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.username-input {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}

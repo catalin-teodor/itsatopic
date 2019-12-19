@@ -108,6 +108,7 @@ const createPick = async (
       creatorId: currentUser.uid,
       name: data.name,
       participants: {},
+      participantCount: 0,
       id: topicRef.id
     };
     await topicRef.set(topicModel);
@@ -123,6 +124,7 @@ const createPick = async (
     currency: data.currency,
     price: data.price,
     likes: {},
+    likeCount: 0,
     pictures: data.pictures,
     id: pickRef.id,
     category: data.category,
