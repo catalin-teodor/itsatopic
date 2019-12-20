@@ -66,7 +66,7 @@ const Header = () => {
   } else {
     userElement = (
       <Link href="/login">
-        <Button>Login</Button>
+        <button className="btn btn-primary">Login</button>
       </Link>
     );
   }
