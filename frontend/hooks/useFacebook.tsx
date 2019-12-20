@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const useFacebook = () => {
+  const [didAddFacebook, setDidAddFacebook] = useState(false);
   useEffect(() => {
     (window as any).fbAsyncInit = function() {
       (window as any).FB.init({
@@ -16,9 +17,12 @@ const useFacebook = () => {
     script.async = true;
     script.defer = true;
     document.body.appendChild(script);
+    setDidAddFacebook(true);
     return () => {
-      document.body.removeChild(script);
-      delete (window as any).fbAsyncInit;
+      if (didAddFacebook) {
+        document.body.removeChild(script);
+        delete (window as any).fbAsyncInit;
+      }
     };
   }, []);
 };
