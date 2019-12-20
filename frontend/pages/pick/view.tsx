@@ -10,6 +10,7 @@ import { PickModel } from "../../models/pick";
 import app from "firebase/app";
 import "firebase/auth";
 import "firebase/firestore";
+import Firebase from "../../components/Firebase";
 
 interface ViewPickPageProps {
   pick: PickModel;
@@ -30,6 +31,9 @@ const ViewPickPage: NextPage<ViewPickPageProps> = props => {
 ViewPickPage.getInitialProps = async ctx => {
   const category = ctx.query.category as string;
   const id = ctx.query.id as string;
+
+  // Run initializeApp
+  const fb = new Firebase();
   const pickDoc = await app
     .firestore()
     .collection(Collection.Categories)

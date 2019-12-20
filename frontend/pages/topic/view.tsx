@@ -10,6 +10,7 @@ import "firebase/auth";
 import "firebase/firestore";
 import { TopicModel } from "../../models/topic";
 import Collection from "../../Collection";
+import Firebase from "../../components/Firebase";
 
 interface ViewTopicPageProps {
   topic: TopicModel;
@@ -30,6 +31,9 @@ const ViewTopicPage: NextPage<ViewTopicPageProps> = props => {
 ViewTopicPage.getInitialProps = async ctx => {
   const category = ctx.query.category as string;
   const id = ctx.query.id as string;
+
+  // Run initializeApp
+  const fb = new Firebase();
   const topic = await app
     .firestore()
     .collection(Collection.Categories)
