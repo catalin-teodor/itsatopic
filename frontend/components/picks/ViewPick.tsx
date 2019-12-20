@@ -22,14 +22,10 @@ import usePinterest from "../../hooks/usePinterest";
 import useFacebook from "../../hooks/useFacebook";
 
 interface ViewPickHeader {
-  id: string;
-  category: string;
+  initialPick: PickModel;
 }
 
-const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
-  id,
-  category
-}) => {
+const ViewPick: React.FunctionComponent<ViewPickHeader> = ({ initialPick }) => {
   const firebase = useFirebase();
   const pickService = usePick();
   const [currentUser] = useCurrentUser();
@@ -39,9 +35,9 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
   const [pickDoc, loadingPick, errorPick] = useDocument(
     firebase.firestore
       .collection(Collection.Categories)
-      .doc(category)
+      .doc(initialPick.category)
       .collection(Collection.Picks)
-      .doc(id)
+      .doc(initialPick.id)
   );
 
   const [relatedPicks, setRelatedPicks] = useState<PickModel[]>();
@@ -133,14 +129,6 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
     });
   }, []);
 
-  if (loadingPick) {
-    return (
-      <Container>
-        <Typography variant="body1">Loading pick</Typography>
-      </Container>
-    );
-  }
-
   if (errorPick) {
     return (
       <Container>
@@ -149,7 +137,7 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
     );
   }
 
-  const pick = pickService.getPick(pickDoc);
+  const pick = pickDoc ? pickService.getPick(pickDoc) : initialPick;
 
   let joinPicElements = (joinedUsers || []).slice(0, 3).map(user => {
     return (
@@ -344,7 +332,7 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
                   href={`/communities/${pick.category}/topics/${pick.relatedTopicId}`}
                 >
                   <button
-                    aria-labelledBy="goToTopicButton"
+                    aria-labelledby="goToTopicButton"
                     className="normalize-button vertically-center-aligned"
                   >
                     <FontAwesomeIcon

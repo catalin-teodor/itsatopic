@@ -13,35 +13,21 @@ import { PickProvider } from "../../services/pick-service";
 import Head from "next/head";
 
 interface ViewTopicHeader {
-  id: string;
-  category: string;
+  initialTopic: TopicModel;
 }
 
 const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
-  id,
-  category
+  initialTopic
 }) => {
   const firebase = useFirebase();
 
   const topicQuery = firebase.firestore
     .collection(Collection.Categories)
-    .doc(category)
+    .doc(initialTopic.categoryId)
     .collection(Collection.Topics)
-    .doc(id);
+    .doc(initialTopic.id);
   const [topicDoc, loadingTopic, errorTopic] = useDocument(topicQuery);
-  const [
-    isVendor,
-    loadingPermissions,
-    errorLoadingPermissions
-  ] = usePermissions(UserRole.Vendor);
-
-  if (loadingTopic) {
-    return (
-      <Container>
-        <Typography variant="body1">Loading topic</Typography>
-      </Container>
-    );
-  }
+  const [isVendor] = usePermissions(UserRole.Vendor);
 
   if (errorTopic) {
     return (
@@ -51,7 +37,8 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
     );
   }
 
-  const topic = topicDoc.data() as TopicModel;
+  const topic = topicDoc ? (topicDoc.data() as TopicModel) : initialTopic;
+  const pictureUrl = `https://res.cloudinary.com/itsatopic/image/upload/v1576673980/${topic.pictures[0]}`;
 
   return (
     <div>
@@ -64,7 +51,7 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
         <meta property="og:title" content={topic.name} />
         <meta property="og:description" content={topic.description} />
         {topic.pictures.length > 0 ? (
-          <meta property="og:image" content={topic.pictures[0]} />
+          <meta property="og:image" content={pictureUrl} />
         ) : (
           <></>
         )}
@@ -90,7 +77,7 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
 
             {topic.associatedPickId ? (
               <Link
-                href={`/communities/${category}/picks/${topic.associatedPickId}`}
+                href={`/communities/${topic.categoryId}/picks/${topic.associatedPickId}`}
               >
                 <button className="btn btn-primary">Go to pick</button>
               </Link>
@@ -100,10 +87,10 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
             {!topic.associatedPickId && isVendor ? (
               <PickProvider>
                 <NewPick
-                  category={category}
+                  category={topic.categoryId}
                   existingDescription={topic.description}
                   existingTitle={topic.name}
-                  topicId={id}
+                  topicId={topic.id}
                 />
               </PickProvider>
             ) : (
@@ -113,7 +100,7 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
         </div>
       </div>
       <div className="topic-lower-side">
-        <TopicComments topicId={id} category={category} />
+        <TopicComments topicId={topic.id} category={topic.categoryId} />
       </div>
     </div>
   );
