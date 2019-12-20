@@ -17,6 +17,7 @@ import {
   Button
 } from "@material-ui/core";
 import ItsaTopicButton from "../misc/ItsaTopicButton";
+import { useAuthState } from "react-firebase-hooks/auth";
 interface JoinPickHeader {
   category: string;
   id: string;
@@ -42,6 +43,8 @@ const JoinPick = (props: JoinPickHeader) => {
       .doc(props.id)
   );
 
+  const [authState] = useAuthState(firebase.auth);
+
   useEffect(() => {
     if (loadingPick || pickError) {
       return;
@@ -49,8 +52,11 @@ const JoinPick = (props: JoinPickHeader) => {
     const pick = pickService.getPick(pickDoc);
     setPick(pick);
 
-    const currentUserIsInPick =
-      pick.joined && pick.joined[firebase.auth.currentUser.uid];
+    let currentUserIsInPick = false;
+    if (authState) {
+      currentUserIsInPick = pick.joined && pick.joined[authState.uid];
+    }
+
     setCurrentUserIsInPick(currentUserIsInPick);
   }, [pickDoc]);
 
@@ -94,6 +100,10 @@ const JoinPick = (props: JoinPickHeader) => {
 
   if (loadingCurrentUser) {
     return <p>Loading...</p>;
+  }
+
+  if (!authState) {
+    return <></>;
   }
 
   return (
