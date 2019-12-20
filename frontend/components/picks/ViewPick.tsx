@@ -318,13 +318,22 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
               </button>
             </div>
             <div className="col-md-6 col-sm-6">
-              <button className="normalize-button" onClick={shareToFacebook}>
+              <button
+                aria-label="Share on Facebook"
+                className="normalize-button"
+                onClick={shareToFacebook}
+              >
                 <FacebookIcon className="pick-sceondary-button-icon" />
               </button>
-              <button className="normalize-button" onClick={shareToTwitter}>
+              <button
+                aria-label="Share on Twitter"
+                className="normalize-button"
+                onClick={shareToTwitter}
+              >
                 <TwitterIcon className="pick-sceondary-button-icon" />
               </button>
               <button
+                aria-label="Pin on Pinterest"
                 className="normalize-button border-right"
                 onClick={() => shareToPinterest(pictureUrl)}
               >
@@ -334,13 +343,16 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
                 <Link
                   href={`/communities/${pick.category}/topics/${pick.relatedTopicId}`}
                 >
-                  <button className="normalize-button vertically-center-aligned">
+                  <button
+                    aria-labelledBy="goToTopicButton"
+                    className="normalize-button vertically-center-aligned"
+                  >
                     <FontAwesomeIcon
                       className="pick-sceondary-button-icon"
                       size="2x"
                       icon={faCompass}
                     />
-                    <span>Go to topic</span>
+                    <span id="goToTopicButton">Go to topic</span>
                   </button>
                 </Link>
               ) : (
