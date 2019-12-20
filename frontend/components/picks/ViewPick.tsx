@@ -256,14 +256,14 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
                   aria-valuenow={Object.keys(pick.joined || {}).length}
                   aria-valuemin={0}
                   aria-valuemax={
-                    pick.minimumInterested + pick.buffer ? pick.buffer : 0
+                    pick.minimumInterested + (pick.buffer ? pick.buffer : 0)
                   }
                 ></div>
               </div>
               <p>
                 <strong>
                   {Object.keys(pick.joined || {}).length}/
-                  {pick.minimumInterested + pick.buffer ? pick.buffer : 0}
+                  {pick.minimumInterested + (pick.buffer ? pick.buffer : 0)}
                 </strong>{" "}
                 people interested in this product
               </p>
