@@ -525,13 +525,31 @@
   -webkit-appearance: none;
 }
 
-.topic-new-comment-save-button {
+.topic-new-comment-button {
   margin-top: 10px;
+  margin-left: 10px;
+}
+
+.topic-new-comment-buttons-container {
   margin-left: auto;
+}
+
+.comment-collapsed-text {
+  color: $gray-base;
 }
 
 .topic-new-comment-save-container {
   display: flex;
+}
+
+.comment-reply-button {
+  margin-left: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.comment-reply-text {
+  margin-left: 5px;
 }
 
 // ----------------- LOGIN PAGE -----------------------

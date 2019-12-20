@@ -5,19 +5,24 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTopic } from "../../../services/topic-service";
 import { faThumbsUp, faEdit } from "@fortawesome/free-solid-svg-icons";
 import { useFirebase } from "../../Firebase";
-import { useState, useCallback } from "react";
+import { useState, useCallback, CSSProperties } from "react";
 import { EditorState, convertToRaw, convertFromRaw } from "draft-js";
 import Collection from "../../../Collection";
+import ReplyIcon from "@material-ui/icons/Reply";
+import NewComment from "../NewComment";
 
 interface TopicCommentHeader {
   comment: CommentModel;
+  style?: CSSProperties;
 }
 
 const TopicComment: React.FunctionComponent<TopicCommentHeader> = ({
-  comment
+  comment,
+  style
 }) => {
   const firebase = useFirebase();
 
+  const [isWritingReply, setIsWritingReply] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editorState, setEditorState] = useState(
     EditorState.createWithContent(convertFromRaw(JSON.parse(comment.text)))
@@ -69,81 +74,103 @@ const TopicComment: React.FunctionComponent<TopicCommentHeader> = ({
   }, []);
 
   return (
-    <div className="container topic-comment">
-      <div className="row">
-        <div className="col-md-1">
-          <Image
-            radius="max"
-            publicId={comment.creatorPhotoId}
-            height={35}
-            width={35}
-          ></Image>
-        </div>
-        <div className="col-md-11">
-          <div className="row d-flex justify-content-between">
-            <div className="col-md-6">
-              <span>{comment.creatorName}</span>
-            </div>
-            <div className="col-md-6 d-flex row-reverse">
-              <span>{commentCreateDate.toDateString()}</span>
-            </div>
+    <div>
+      <div className="container topic-comment" style={style}>
+        <div className="row">
+          <div className="col-md-1">
+            <Image
+              radius="max"
+              publicId={comment.creatorPhotoId}
+              height={35}
+              width={35}
+            ></Image>
           </div>
-          <div className="row">
-            <MUIRichTextEditor
-              value={comment.text}
-              onChange={setEditorState}
-              toolbar={isEditing}
-              readOnly={!isEditing}
-            ></MUIRichTextEditor>
-          </div>
-          <div className="row">
-            <div className="d-flex justify-content-between">
-              <button
-                className="normalize-button"
-                onClick={() => topicProvider.likeComment({ comment })}
-              >
-                <span>Helpful?</span>
-                <FontAwesomeIcon
-                  icon={faThumbsUp}
-                  className="topic-comment-like-count"
-                />
-                <span>{Object.keys(comment.likes || {}).length}</span>
-              </button>
-              <div>
-                {isEditing ? (
-                  <div>
-                    <button
-                      className="btn btn-primary edit-comment-save"
-                      onClick={saveComment}
-                    >
-                      Save
-                    </button>
-                    <button
-                      className="btn btn-default"
-                      onClick={() => setIsEditing(false)}
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                ) : (
-                  <></>
-                )}
-                {comment.creatorId === currentUserUid && !isEditing ? (
+          <div className="col-md-11">
+            <div className="row d-flex justify-content-between">
+              <div className="col-md-6">
+                <span>{comment.creatorName}</span>
+              </div>
+              <div className="col-md-6 d-flex row-reverse">
+                <span>{commentCreateDate.toDateString()}</span>
+              </div>
+            </div>
+            <div className="row">
+              <MUIRichTextEditor
+                value={comment.text}
+                onChange={setEditorState}
+                toolbar={isEditing}
+                readOnly={!isEditing}
+              ></MUIRichTextEditor>
+            </div>
+            <div className="row">
+              <div className="d-flex justify-content-between">
+                <div className="d-flex">
                   <button
                     className="normalize-button"
-                    onClick={() => setIsEditing(true)}
+                    onClick={() => topicProvider.likeComment({ comment })}
                   >
-                    <FontAwesomeIcon icon={faEdit}></FontAwesomeIcon>
-                    <span className="comment-edit-button-text">Edit</span>
+                    <span>Helpful?</span>
+                    <FontAwesomeIcon
+                      icon={faThumbsUp}
+                      className="topic-comment-like-count"
+                    />
+                    <span>{Object.keys(comment.likes || {}).length}</span>
                   </button>
-                ) : (
-                  <></>
-                )}
+                  <button
+                    className="normalize-button comment-reply-button"
+                    onClick={() => setIsWritingReply(!isWritingReply)}
+                  >
+                    <ReplyIcon />
+                    <span className="comment-reply-text">Reply</span>
+                  </button>
+                </div>
+                <div>
+                  {isEditing ? (
+                    <div>
+                      <button
+                        className="btn btn-primary edit-comment-save"
+                        onClick={saveComment}
+                      >
+                        Save
+                      </button>
+                      <button
+                        className="btn btn-default"
+                        onClick={() => setIsEditing(false)}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <></>
+                  )}
+                  {comment.creatorId === currentUserUid && !isEditing ? (
+                    <button
+                      className="normalize-button"
+                      onClick={() => setIsEditing(!isEditing)}
+                    >
+                      <FontAwesomeIcon icon={faEdit}></FontAwesomeIcon>
+                      <span className="comment-edit-button-text">Edit</span>
+                    </button>
+                  ) : (
+                    <></>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+      {isWritingReply ? (
+        <NewComment
+          style={style}
+          category={comment.category}
+          topicId={comment.topicId}
+          parentCommentId={comment.id}
+          finishedCallback={() => setIsWritingReply(false)}
+        />
+      ) : (
+        <></>
+      )}
     </div>
   );
 };

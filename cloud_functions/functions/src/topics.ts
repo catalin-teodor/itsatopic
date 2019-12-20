@@ -227,3 +227,67 @@ export const decrementCommentCount = async (
     return null;
   }
 };
+
+export const addChildrenToComment = async (
+  snapshot: FirebaseFirestore.DocumentSnapshot,
+  context: functions.EventContext
+) => {
+  try {
+    const docData = snapshot.data();
+    if (!docData) {
+      return null;
+    }
+
+    if (!docData.parentCommentId) {
+      return null;
+    }
+
+    const parentCommentRef = await admin
+      .firestore()
+      .collection(Collection.Categories)
+      .doc(docData.category)
+      .collection(Collection.Topics)
+      .doc(docData.topicId)
+      .collection(Collection.Comments)
+      .doc(docData.parentCommentId);
+
+    const updateDoc = {} as any;
+    updateDoc[`children.${snapshot.id}`] = true;
+    return parentCommentRef.update(updateDoc);
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+};
+
+export const removeChildrenFromComment = async (
+  snapshot: FirebaseFirestore.DocumentSnapshot,
+  context: functions.EventContext
+) => {
+  try {
+    const docData = snapshot.data();
+    if (!docData) {
+      return null;
+    }
+
+    if (!docData.parentCommentId) {
+      return null;
+    }
+
+    const parentCommentRef = await admin
+      .firestore()
+      .collection(Collection.Categories)
+      .doc(docData.category)
+      .collection(Collection.Topics)
+      .doc(docData.topicId)
+      .collection(Collection.Comments)
+      .doc(docData.parentCommentId);
+
+    const updateDoc = {} as any;
+    updateDoc[`children.${snapshot.id}`] = admin.firestore.FieldValue.delete();
+    return parentCommentRef.update(updateDoc);
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+};
