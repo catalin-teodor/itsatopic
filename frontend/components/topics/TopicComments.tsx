@@ -4,7 +4,6 @@ import Collection from "../../Collection";
 import { useFirebase } from "../Firebase";
 import { CommentModel } from "../../models/comment";
 import { Typography } from "@material-ui/core";
-import TopicComment from "./comments/TopicComment";
 import TopicCommentSearchBox from "./comments/TopicCommentSearchBox";
 import { InstantSearch, Configure } from "react-instantsearch-dom";
 import algoliasearch from "algoliasearch";
@@ -79,13 +78,6 @@ const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
       process.env.algoliaApiKey
     );
 
-    let commentWidgets = comments.docs.map(commentDoc => {
-      const comment = commentDoc.data() as CommentModel;
-      return (
-        <TopicComment key={commentDoc.id} comment={comment}></TopicComment>
-      );
-    });
-
     commentsElement = (
       <div className="container">
         <InstantSearch
@@ -139,7 +131,7 @@ const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
           </div>
 
           <TopicCommentsStateResults
-            nonSearchItems={commentWidgets}
+            nonSearchItems={comments.docs.map(d => d.data() as CommentModel)}
             topicId={topicId}
             category={category}
           />

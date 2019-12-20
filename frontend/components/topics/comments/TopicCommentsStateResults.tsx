@@ -1,12 +1,13 @@
 import { connectStateResults } from "react-instantsearch-dom";
 import TopicCommentHits from "./TopicCommentHits";
-import { ReactElement } from "react";
 import NewComment from "../NewComment";
+import { CommentModel } from "../../../models/comment";
+import TopicCommentsView from "./TopicCommentsView";
 
 interface TopicCommentsStateResultsHeader {
   searchState: any;
   searchResults: any;
-  nonSearchItems: ReactElement[];
+  nonSearchItems: CommentModel[];
   topicId: string;
   category: string;
 }
@@ -22,7 +23,7 @@ const TopicCommentsStateResults: React.FunctionComponent<TopicCommentsStateResul
     return (
       <div className="row">
         <NewComment topicId={topicId} category={category} />
-        {nonSearchItems}
+        <TopicCommentsView comments={nonSearchItems} />
       </div>
     );
   }

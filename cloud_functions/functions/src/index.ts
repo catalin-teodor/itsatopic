@@ -22,7 +22,9 @@ import {
   updateParticipantCount,
   incrementCommentCount,
   decrementCommentCount,
-  updateCommentLikeCount
+  updateCommentLikeCount,
+  addChildrenToComment,
+  removeChildrenFromComment
 } from "./topics";
 
 const workers: Workers = {
@@ -146,6 +148,20 @@ export const decrementTopicCommentCount = functions
     "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
   )
   .onDelete(decrementCommentCount);
+
+export const addChildrenToTopicComments = functions
+  .region("europe-west1")
+  .firestore.document(
+    "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
+  )
+  .onCreate(addChildrenToComment);
+
+export const removeChildrenFromTopicComments = functions
+  .region("europe-west1")
+  .firestore.document(
+    "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
+  )
+  .onDelete(removeChildrenFromComment);
 
 export const addCommentsToAlgolia = functions
   .region("europe-west1")

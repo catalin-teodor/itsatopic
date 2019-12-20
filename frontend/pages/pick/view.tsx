@@ -4,10 +4,15 @@ import ViewPick from "../../components/picks/ViewPick";
 import { PickProvider } from "../../services/pick-service";
 import { UserProvider } from "../../services/user-service";
 import { BraintreeProvider } from "../../services/braintree-service";
+import Collection from "../../Collection";
+import { PickModel } from "../../models/pick";
+
+import app from "firebase/app";
+import "firebase/auth";
+import "firebase/firestore";
 
 interface ViewPickPageProps {
-  category: string;
-  id: string;
+  pick: PickModel;
 }
 
 const ViewPickPage: NextPage<ViewPickPageProps> = props => {
@@ -15,7 +20,7 @@ const ViewPickPage: NextPage<ViewPickPageProps> = props => {
     <PickProvider>
       <UserProvider>
         <BraintreeProvider>
-          <ViewPick category={props.category} id={props.id} />
+          <ViewPick initialPick={props.pick} />
         </BraintreeProvider>
       </UserProvider>
     </PickProvider>
@@ -23,7 +28,16 @@ const ViewPickPage: NextPage<ViewPickPageProps> = props => {
 };
 
 ViewPickPage.getInitialProps = async ctx => {
-  return { id: ctx.query.id as string, category: ctx.query.category as string };
+  const category = ctx.query.category as string;
+  const id = ctx.query.id as string;
+  const pickDoc = await app
+    .firestore()
+    .collection(Collection.Categories)
+    .doc(category)
+    .collection(Collection.Picks)
+    .doc(id)
+    .get();
+  return { pick: pickDoc.data() as PickModel };
 };
 
 export default ViewPickPage;

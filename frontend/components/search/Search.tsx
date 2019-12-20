@@ -67,7 +67,7 @@ const AllResults = connectStateResults(({ allSearchResults, children }) => {
   const hasResults =
     allSearchResults &&
     Object.values(allSearchResults).some(
-      results => results && results.nbHits && results.nbHits > 0
+      (results: any) => results && results.nbHits && results.nbHits > 0
     );
   return !hasResults ? (
     <div>

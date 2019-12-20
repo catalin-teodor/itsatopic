@@ -11,30 +11,33 @@ import moment from "moment";
 import { usePick } from "../../services/pick-service";
 import { UserModel } from "../../models/user";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHeart, faLink, faCompass } from "@fortawesome/free-solid-svg-icons";
+import { faHeart, faCompass } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import Head from "next/head";
+import TwitterIcon from "@material-ui/icons/Twitter";
+import PinterestIcon from "@material-ui/icons/Pinterest";
+import FacebookIcon from "@material-ui/icons/Facebook";
+import usePinterest from "../../hooks/usePinterest";
+import useFacebook from "../../hooks/useFacebook";
 
 interface ViewPickHeader {
-  id: string;
-  category: string;
+  initialPick: PickModel;
 }
 
-const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
-  id,
-  category
-}) => {
+const ViewPick: React.FunctionComponent<ViewPickHeader> = ({ initialPick }) => {
   const firebase = useFirebase();
   const pickService = usePick();
   const [currentUser] = useCurrentUser();
+  usePinterest();
+  useFacebook();
 
   const [pickDoc, loadingPick, errorPick] = useDocument(
     firebase.firestore
       .collection(Collection.Categories)
-      .doc(category)
+      .doc(initialPick.category)
       .collection(Collection.Picks)
-      .doc(id)
+      .doc(initialPick.id)
   );
 
   const [relatedPicks, setRelatedPicks] = useState<PickModel[]>();
@@ -93,13 +96,38 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
     pickService.likePick(pickDoc.data() as PickModel);
   }, [pickService, pickDoc]);
 
-  if (loadingPick) {
-    return (
-      <Container>
-        <Typography variant="body1">Loading pick</Typography>
-      </Container>
+  const shareToTwitter = useCallback(() => {
+    const uri = `https://itsatopic.com/categories/${
+      pickDoc.data().category
+    }/picks/${pickDoc.data().id}`;
+    window.open(
+      `https://twitter.com/intent/tweet?url=${encodeURI(uri)}`,
+      "_blank"
     );
-  }
+  }, [pickDoc]);
+
+  const shareToPinterest = useCallback((pictureUrl: string) => {
+    const pinUtils = (window as any).PinUtils;
+    if (!pinUtils) {
+      return;
+    }
+
+    pinUtils.pinOne({
+      media: pictureUrl
+    });
+  }, []);
+
+  const shareToFacebook = useCallback(() => {
+    const fb = (window as any).FB;
+    if (!fb) {
+      return;
+    }
+
+    fb.ui({
+      method: "share",
+      hashtag: "#itsatopic"
+    });
+  }, []);
 
   if (errorPick) {
     return (
@@ -109,7 +137,7 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
     );
   }
 
-  const pick = pickService.getPick(pickDoc);
+  const pick = pickDoc ? pickService.getPick(pickDoc) : initialPick;
 
   let joinPicElements = (joinedUsers || []).slice(0, 3).map(user => {
     return (
@@ -151,8 +179,8 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
     lowerSideComponent = <></>;
   } else {
     const pickArray = relatedPicks.map(doc => (
-      <div className="related-pick">
-        <PickListitem pick={doc} key={doc.id}></PickListitem>
+      <div className="related-pick" key={doc.id}>
+        <PickListitem pick={doc}></PickListitem>
       </div>
     ));
     lowerSideComponent = (
@@ -174,6 +202,7 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
   }
 
   const remainingDaysForPick = moment(pick.endDate).diff(new Date(), "days");
+  const pictureUrl = `https://res.cloudinary.com/itsatopic/image/upload/v1576663933/${pick.pictures[0]}`;
 
   return (
     <div>
@@ -186,7 +215,7 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
         <meta property="og:title" content={pick.name} />
         <meta property="og:description" content={pick.description} />
         {pick.pictures.length > 0 ? (
-          <meta property="og:image" content={pick.pictures[0]} />
+          <meta property="og:image" content={pictureUrl} />
         ) : (
           <></>
         )}
@@ -215,14 +244,14 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
                   aria-valuenow={Object.keys(pick.joined || {}).length}
                   aria-valuemin={0}
                   aria-valuemax={
-                    pick.minimumInterested + pick.buffer ? pick.buffer : 0
+                    pick.minimumInterested + (pick.buffer ? pick.buffer : 0)
                   }
                 ></div>
               </div>
               <p>
                 <strong>
                   {Object.keys(pick.joined || {}).length}/
-                  {pick.minimumInterested + pick.buffer ? pick.buffer : 0}
+                  {pick.minimumInterested + (pick.buffer ? pick.buffer : 0)}
                 </strong>{" "}
                 people interested in this product
               </p>
@@ -277,38 +306,41 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({
               </button>
             </div>
             <div className="col-md-6 col-sm-6">
-              <button className="normalize-button">
-                <FontAwesomeIcon
-                  size="2x"
-                  className="pick-sceondary-button-icon"
-                  icon={faLink}
-                />
+              <button
+                aria-label="Share on Facebook"
+                className="normalize-button"
+                onClick={shareToFacebook}
+              >
+                <FacebookIcon className="pick-sceondary-button-icon" />
               </button>
-              <button className="normalize-button">
-                <FontAwesomeIcon
-                  size="2x"
-                  className="pick-sceondary-button-icon"
-                  icon={faLink}
-                />
+              <button
+                aria-label="Share on Twitter"
+                className="normalize-button"
+                onClick={shareToTwitter}
+              >
+                <TwitterIcon className="pick-sceondary-button-icon" />
               </button>
-              <button className="normalize-button border-right">
-                <FontAwesomeIcon
-                  size="2x"
-                  className="pick-sceondary-button-icon"
-                  icon={faLink}
-                />
+              <button
+                aria-label="Pin on Pinterest"
+                className="normalize-button border-right"
+                onClick={() => shareToPinterest(pictureUrl)}
+              >
+                <PinterestIcon className="pick-sceondary-button-icon" />
               </button>
               {pick.relatedTopicId ? (
                 <Link
                   href={`/communities/${pick.category}/topics/${pick.relatedTopicId}`}
                 >
-                  <button className="normalize-button vertically-center-aligned">
+                  <button
+                    aria-labelledby="goToTopicButton"
+                    className="normalize-button vertically-center-aligned"
+                  >
                     <FontAwesomeIcon
                       className="pick-sceondary-button-icon"
                       size="2x"
                       icon={faCompass}
                     />
-                    <span>Go to topic</span>
+                    <span id="goToTopicButton">Go to topic</span>
                   </button>
                 </Link>
               ) : (

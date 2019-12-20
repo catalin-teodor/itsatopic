@@ -1,5 +1,3 @@
-import React from "react";
-import { useState } from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { useFirebase } from "../components/Firebase";
 import { useDocument } from "react-firebase-hooks/firestore/";
@@ -8,6 +6,9 @@ import { UserModel } from "../models/user";
 
 export const useCurrentUser = (): [UserModel, boolean, any] => {
   const firebase = useFirebase();
+  if (!firebase) {
+    return [null, true, null];
+  }
   const [user, loading, error] = useAuthState(firebase.auth);
 
   if (loading) {

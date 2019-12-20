@@ -7,6 +7,7 @@ export interface CommentModel {
   creatorName: string;
   creatorPhotoId: string;
   parentCommentId?: string;
+  children: { [commentId: string]: boolean };
   category: string;
   topicId: string;
   likes: { [userId: string]: boolean };
