@@ -132,6 +132,8 @@ const EditProfile: React.FunctionComponent = () => {
         uploadPreset: "profile_pictures",
         multiple: false,
         cropping: true,
+        sources: ["local", "url", "image_search", "facebook"],
+        googleApiKey: process.env.googleImageSearchApiKey,
         gravity: "faces",
         croppingAspectRatio: 1,
         clientAllowedFormats: ["png", "jpg"],

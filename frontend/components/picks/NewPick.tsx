@@ -187,6 +187,8 @@ const NewPick: React.FunctionComponent<NewPickHeader> = props => {
           multiple: false,
           clientAllowedFormats: ["png", "jpg"],
           croppingAspectRatio: 1,
+          sources: ["local", "url", "image_search", "facebook"],
+          googleApiKey: process.env.googleImageSearchApiKey,
           showSkipCropButton: false,
           maxImageWidth: 2048,
           maxImageHeight: 2048,

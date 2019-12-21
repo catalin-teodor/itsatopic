@@ -238,7 +238,7 @@ const Login = () => {
               Sign in with Google
             </button>
           </div>
-          <div className="row d-flex">
+          {/* <div className="row d-flex">
             <button
               className="btn btn-default btn-sm login-button"
               onClick={loginWithFacebook}
@@ -253,7 +253,7 @@ const Login = () => {
             >
               Sign in with Twitter
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
