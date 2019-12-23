@@ -5,6 +5,7 @@ import CssBaseline from "@material-ui/core/CssBaseline";
 import { CloudinaryContext } from "cloudinary-react";
 import Firebase, { FirebaseContext } from "../components/Firebase";
 import Header from "../components/misc/Header";
+import Footer from "../components/misc/Footer";
 import theme from "../utils/theme";
 import { ThemeProvider } from "@material-ui/core/styles";
 
@@ -44,6 +45,9 @@ class MyApp extends App {
               <CssBaseline />
               <Header></Header>
               <Component {...pageProps} />
+              <footer>
+                <Footer />
+              </footer>
             </CloudinaryContext>
           </ThemeProvider>
         </FirebaseContext.Provider>

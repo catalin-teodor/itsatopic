@@ -720,3 +720,16 @@
   margin-top: 20px;
   margin-bottom: 20px;
 }
+
+// ------------- FOOTER ------------
+
+footer {
+  position: relative;
+  bottom: 0;
+  background-color: white;
+}
+
+.footer-icon {
+  color: $gray-base;
+  margin-left: 20px;
+}
