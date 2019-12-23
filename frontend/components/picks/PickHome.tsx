@@ -69,7 +69,7 @@ const PickHome: React.FunctionComponent = () => {
     currentUser && Object.keys(currentUser.communities || {}).length > 0
       ? "category:" +
         Object.keys(currentUser.communities).reduce(
-          (acc, newValue) => acc + `ORcategory:${newValue}`
+          (acc, newValue) => acc + ` OR category:${newValue}`
         )
       : null;
 

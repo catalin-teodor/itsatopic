@@ -80,6 +80,8 @@ const TopicComment: React.FunctionComponent<TopicCommentHeader> = ({
           <div className="col-md-1">
             <Image
               radius="max"
+              crop="fit"
+              gravity="faces"
               publicId={comment.creatorPhotoId}
               height={35}
               width={35}

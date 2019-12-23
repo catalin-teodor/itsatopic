@@ -51,7 +51,7 @@ const TopicListItem: React.FunctionComponent<TopicListitemHeader> = ({
             height="30"
             width="30"
             radius="max"
-            crop="fill"
+            crop="fit"
           />
         </div>
       </div>

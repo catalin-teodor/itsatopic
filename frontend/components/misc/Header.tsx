@@ -68,8 +68,10 @@ const Header = () => {
           {hasProfilePicture ? (
             <Image
               width="34"
+              gravity="faces"
               height="34"
               radius="max"
+              crop="fit"
               publicId={currentUser.photoId}
             />
           ) : (

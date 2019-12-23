@@ -3,11 +3,10 @@ import { Image } from "cloudinary-react";
 import { PickModel } from "../../models/pick";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faComment } from "@fortawesome/free-solid-svg-icons";
+import { faHeart, faPlusCircle } from "@fortawesome/free-solid-svg-icons";
 import { useFirebase } from "../Firebase";
 import Collection from "../../Collection";
 import { UserModel } from "../../models/user";
-import { TopicModel } from "../../models/topic";
 
 interface PickListitemHeader {
   pick: PickModel;
@@ -19,7 +18,6 @@ const PickListitem: React.FunctionComponent<PickListitemHeader> = ({
 }) => {
   const firebase = useFirebase();
   const [profilePics, setProfilePics] = useState<string[]>([]);
-  const [topicCommentCount, setTopicCommentCount] = useState(0);
 
   useEffect(() => {
     // Get profile pictures for joined people
@@ -42,25 +40,6 @@ const PickListitem: React.FunctionComponent<PickListitemHeader> = ({
     });
   }, [pick.joined]);
 
-  useEffect(() => {
-    // Get comment count for topic
-    if (!pick.relatedTopicId || !pick.category) {
-      return;
-    }
-    firebase.firestore
-      .collection(Collection.Categories)
-      .doc(pick.category)
-      .collection(Collection.Topics)
-      .doc(pick.relatedTopicId)
-      .get()
-      .then(topicDoc => {
-        const topic = topicDoc.data() as TopicModel;
-        if (topic.commentCount) {
-          setTopicCommentCount(topic.commentCount);
-        }
-      });
-  }, [pick.relatedTopicId]);
-
   const communityCapitalized =
     pick.category.charAt(0).toUpperCase() + pick.category.slice(1);
 
@@ -73,7 +52,7 @@ const PickListitem: React.FunctionComponent<PickListitemHeader> = ({
             height="30"
             width="30"
             radius="max"
-            crop="fill"
+            crop="fit"
           />
         </div>
       </div>
@@ -84,6 +63,24 @@ const PickListitem: React.FunctionComponent<PickListitemHeader> = ({
     <Link href={`/communities/${pick.category}/picks/${pick.id}`}>
       <div className="col-md-4 col-sm-6">
         <div className="card topic-card">
+          <div
+            style={{
+              width: 100,
+              height: 50,
+              top: 0,
+              right: 0,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              fontWeight: "bold",
+              backgroundColor: "black",
+              position: "absolute"
+            }}
+          >
+            <span style={{ color: "white" }}>
+              {pick.currency} {pick.price}
+            </span>
+          </div>
           <div className="card-header"></div>
           <div className="card-img">
             <Image
@@ -110,19 +107,22 @@ const PickListitem: React.FunctionComponent<PickListitemHeader> = ({
               <div className="feed-card-footer">{profilePicElements}</div>
             </div>
             <div className="user-actions">
-              <Link
-                href={`/communities/${pick.category}/topics/${pick.relatedTopicId}`}
+              <div className="comment-action-link">
+                <FontAwesomeIcon
+                  icon={faHeart}
+                  className="comment-action-icon"
+                />
+                <span className="comment-action-number">
+                  {pick.likeCount || 0}
+                </span>
+              </div>
+              {/* <button
+                style={{ marginLeft: 10 }}
+                className="normalize-button"
+                aria-label="Collect"
               >
-                <a className="comment-action-link">
-                  <FontAwesomeIcon
-                    icon={faComment}
-                    className="comment-action-icon"
-                  />
-                  <span className="comment-action-number">
-                    {topicCommentCount}
-                  </span>
-                </a>
-              </Link>
+                <FontAwesomeIcon icon={faPlusCircle} />
+              </button> */}
             </div>
           </div>
         </div>

@@ -124,7 +124,8 @@ const ViewProfile: React.FunctionComponent<ViewProfileHeader> = ({
               publicId={user.photoId}
               width="80"
               height="80"
-              crop="scale"
+              crop="fit"
+              gravity="faces"
               radius="max"
             />
           </div>

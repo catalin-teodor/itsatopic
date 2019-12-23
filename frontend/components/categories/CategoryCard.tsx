@@ -64,7 +64,7 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
               className="media-photo media-cover"
               width="300"
               height="300"
-              crop="fill"
+              crop="fit"
             />
           </div>
           <div className="card-body"></div>
@@ -87,7 +87,7 @@ const CategoryCard = React.forwardRef<{}, CategoryCardProps>((props, ref) => {
                 className="media-photo media-cover"
                 width="300"
                 height="300"
-                crop="fill"
+                crop="fit"
               />
             </div>
             <div className="card-body"></div>
