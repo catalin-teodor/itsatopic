@@ -64,6 +64,7 @@ const ViewTopic: React.FunctionComponent<ViewTopicHeader> = ({
               publicId={topic.pictures[0]}
               height="300"
               width="300"
+              crop="fit"
             />
           </div>
           <div className="col-md-7 col-sm-12">

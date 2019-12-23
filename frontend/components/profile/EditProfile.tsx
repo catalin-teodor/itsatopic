@@ -210,6 +210,8 @@ const EditProfile: React.FunctionComponent = () => {
               publicId={photoId}
               radius="max"
               height="100"
+              crop="fit"
+              gravity="faces"
               width="100"
             ></Image>
             <button className="btn btn-primary" onClick={selectProfilePicture}>

@@ -752,3 +752,34 @@ footer {
     margin-top: 15px;
   }
 }
+
+// -------------- HOME PAGE -------------
+
+#home-first-header {
+  width: 80%;
+
+  @media screen and (min-width: 768px) {
+    width: 50%;
+  }
+}
+
+#home-second-header {
+  width: 70%;
+
+  @media screen and (min-width: 768px) {
+    width: 40%;
+  }
+}
+
+#home-third-header {
+  width: 80%;
+
+  @media screen and (min-width: 768px) {
+    width: 60%;
+  }
+}
+
+.home-signup-cta {
+  color: $gray-base;
+  text-decoration: underline;
+}

@@ -147,7 +147,8 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({ initialPick }) => {
           height="30"
           width="30"
           radius="max"
-          crop="fill"
+          crop="fit"
+          gravity="faces"
           className="card-avatar"
         />
       </div>
@@ -232,7 +233,7 @@ const ViewPick: React.FunctionComponent<ViewPickHeader> = ({ initialPick }) => {
                 publicId={pick.pictures[0]}
                 height="300"
                 width="300"
-                crop="fill"
+                crop="fit"
               />
             </div>
             <div className="col-md-6 col-sm-12">
