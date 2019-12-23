@@ -20,7 +20,7 @@ export const useCurrentUser = (): [UserModel, boolean, any] => {
   }
 
   const [userDoc, userLoading, userError] = useDocument(
-    firebase.firestore.collection(Collection.Users).doc(user ? user.uid : "1")
+    firebase.firestore.collection(Collection.Users).doc(user ? user.uid : "!")
   );
 
   if (userLoading || !userDoc || userDoc === undefined) {

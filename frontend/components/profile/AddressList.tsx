@@ -109,45 +109,72 @@ const AddressList: React.FunctionComponent<AddressListHeader> = ({
       </RadioGroup>
       {shouldDisplayNewAddress ? (
         <div>
-          <TextField
-            id="country"
-            label="Country"
-            value={country}
-            required
-            onChange={event => setCountry(event.target.value)}
-          ></TextField>
-          <TextField
-            id="locality"
-            label="Locality"
-            value={locality}
-            required
-            onChange={event => setLocality(event.target.value)}
-          ></TextField>
-          <TextField
-            id="region"
-            label="Region"
-            value={region}
-            required
-            onChange={event => setRegion(event.target.value)}
-          ></TextField>
-          <TextField
-            id="postalCode"
-            label="Postal Code"
-            value={postalCode}
-            required
-            onChange={event => setPostalCode(event.target.value)}
-          ></TextField>
-          <TextField
-            id="streetAdress"
-            label="Street Adress"
-            value={streetAddress}
-            required
-            onChange={event => setStreetAdress(event.target.value)}
-          ></TextField>
-          <button onClick={saveAddress}>Save</button>
+          <div className="input-group">
+            <label htmlFor="country">Country</label>
+            <input
+              id="country"
+              className="form-control"
+              value={country}
+              required
+              onChange={event => setCountry(event.target.value)}
+            ></input>
+          </div>
+
+          <div className="input-group">
+            <label htmlFor="locality">Locality</label>
+            <input
+              id="locality"
+              value={locality}
+              className="form-control"
+              required
+              onChange={event => setLocality(event.target.value)}
+            ></input>
+          </div>
+          <div className="input-group">
+            <label htmlFor="region">Region</label>
+            <input
+              id="region"
+              value={region}
+              className="form-control"
+              required
+              onChange={event => setRegion(event.target.value)}
+            ></input>
+          </div>
+          <div className="input-group">
+            <label htmlFor="postalCode">Postal Code</label>
+            <input
+              id="postalCode"
+              value={postalCode}
+              className="form-control"
+              required
+              onChange={event => setPostalCode(event.target.value)}
+            ></input>
+          </div>
+          <div className="input-group">
+            <label htmlFor="streetAddress">Street address</label>
+            <input
+              id="streetAdress"
+              value={streetAddress}
+              required
+              className="form-control"
+              onChange={event => setStreetAdress(event.target.value)}
+            ></input>
+          </div>
+          <button
+            style={{ marginTop: 10 }}
+            className="btn btn-primary"
+            onClick={saveAddress}
+          >
+            Save
+          </button>
         </div>
       ) : (
-        <button onClick={() => displayNewAddress(true)}>New address</button>
+        <button
+          className="btn btn-primary"
+          onClick={() => displayNewAddress(true)}
+        >
+          New address
+        </button>
       )}
     </div>
   );

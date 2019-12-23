@@ -23,6 +23,9 @@ import Collection from "../../Collection";
 import firebaseLib from "firebase/app";
 import "firebase/auth";
 import { useAuthState } from "react-firebase-hooks/auth";
+import { usePermissions } from "../../hooks/usePermissions";
+import { UserRole } from "../../models/user";
+import { useRouter } from "next/router";
 
 enum ConfirmPasswordOperations {
   ChangeEmail,
@@ -31,9 +34,11 @@ enum ConfirmPasswordOperations {
 
 const EditProfile: React.FunctionComponent = () => {
   const firebase = useFirebase();
+  const router = useRouter();
   const [authUser, loadingAuthUser] = useAuthState(firebase.auth);
   const [currentUser, loadingCurrentUser] = useCurrentUser();
   const [privateUser, loadingPrivateUser] = usePrivateUser();
+  const [hasPermissions, loadingPermissions] = usePermissions(UserRole.User);
 
   const [existingPassword, setExistingPassword] = useState("");
   const [password, setPassword] = useState("");
@@ -124,7 +129,7 @@ const EditProfile: React.FunctionComponent = () => {
     }
   }, [authUser, email, existingPassword]);
 
-  const selectProfilePicture = () => {
+  const selectProfilePicture = useCallback(() => {
     const cloudName = process.env.cloudinaryCloudName;
     (window as any).cloudinary.openUploadWidget(
       {
@@ -154,7 +159,22 @@ const EditProfile: React.FunctionComponent = () => {
         }
       }
     );
-  };
+  }, [setPhotoId]);
+
+  if (loadingPermissions || loadingAuthUser) {
+    return (
+      <div className="container">
+        <p>Loading...</p>
+      </div>
+    );
+  }
+
+  if (!hasPermissions || !authUser) {
+    router.replace("/login");
+    return <></>;
+  }
+
+  const isUsingPassword = authUser.providerData[0].providerId === "password";
 
   //#region Focus handlers
   const emailFocusHandler = () => {
@@ -182,80 +202,110 @@ const EditProfile: React.FunctionComponent = () => {
   }
 
   return (
-    <div>
-      <CategoryList></CategoryList>
-      <h2>Addresses:</h2>
-      <AddressList userId={currentUser.id}></AddressList>
+    <div className="container profile-page">
+      <div className="row">
+        <div className="col-md-6 col-sm-12 d-flex profile-image-section">
+          <div className="d-flex profile-image-section">
+            <Image
+              publicId={photoId}
+              radius="max"
+              height="100"
+              width="100"
+            ></Image>
+            <button className="btn btn-primary" onClick={selectProfilePicture}>
+              Change profile picture
+            </button>
+          </div>
 
-      <label htmlFor="firstName">First name</label>
-      <TextField
-        type="text"
-        id="firstName"
-        className={
-          !firstNameHasBeenFocused || isValidName(firstName) ? "" : "error"
-        }
-        onBlur={firstNameFocusHandler}
-        placeholder="First Name"
-        value={firstName}
-        onChange={event => setFirstName(event.target.value)}
-      ></TextField>
-      <label htmlFor="lastName">Last name</label>
-      <TextField
-        type="text"
-        id="lastName"
-        className={
-          !lastNameHasBeenFocused || isValidName(lastName) ? "" : "error"
-        }
-        onBlur={lastNameFocusHandler}
-        placeholder="Last Name"
-        value={lastName}
-        onChange={event => setLastName(event.target.value)}
-      ></TextField>
+          <div className="input-group">
+            <label htmlFor="firstName">First name</label>
+            <input
+              className="form-control"
+              type="text"
+              id="firstName"
+              onBlur={firstNameFocusHandler}
+              value={firstName}
+              onChange={event => setFirstName(event.target.value)}
+            />
+          </div>
 
-      <br />
-      <button onClick={selectProfilePicture}>Profile picture</button>
-      <Image publicId={photoId} height="100" width="100"></Image>
+          <div className="input-group">
+            <label htmlFor="lastName">Last name</label>
+            <input
+              className="form-control"
+              type="text"
+              id="lastName"
+              onBlur={lastNameFocusHandler}
+              value={lastName}
+              onChange={event => setLastName(event.target.value)}
+            />
+          </div>
 
-      <Button onClick={saveUserDetails}>Save user</Button>
+          <button className="btn btn-primary" onClick={saveUserDetails}>
+            Save user
+          </button>
 
-      <h3>Change password</h3>
-      <label htmlFor="newPassword">New password</label>
-      <TextField
-        id="newPassword"
-        type="password"
-        className={
-          !passwordHasBeenFocused || isValidPassword(password) ? "" : "error"
-        }
-        onBlur={passwordFocusHandler}
-        placeholder="New password"
-        value={password}
-        onChange={event => setPassword(event.target.value)}
-      ></TextField>
-      <br />
-      <label htmlFor="confirmPassword">Confirm password</label>
-      <TextField
-        id="confirmPassword"
-        placeholder="Confirm password"
-        type="password"
-        value={confirmedPassword}
-        onChange={event => setConfirmedPassword(event.target.value)}
-      ></TextField>
-      <Button onClick={startChangePasswordFlow} disabled={loadingAuthUser}>
-        Change password
-      </Button>
+          {isUsingPassword ? (
+            <>
+              <div className="input-group">
+                <h4>Change password</h4>
+                <label htmlFor="newPassword">New password</label>
+                <input
+                  id="newPassword"
+                  className="form-control"
+                  type="password"
+                  onBlur={passwordFocusHandler}
+                  placeholder="New password"
+                  value={password}
+                  onChange={event => setPassword(event.target.value)}
+                ></input>
+              </div>
+              <div className="input-group">
+                <label htmlFor="confirmPassword">Confirm password</label>
+                <input
+                  id="confirmPassword"
+                  placeholder="Confirm password"
+                  type="password"
+                  className="form-control"
+                  value={confirmedPassword}
+                  onChange={event => setConfirmedPassword(event.target.value)}
+                ></input>
+              </div>
+              <button
+                className="btn btn-primary"
+                onClick={startChangePasswordFlow}
+                disabled={loadingAuthUser}
+              >
+                Change password
+              </button>
 
-      <h3>Change e-mail address</h3>
-      <label htmlFor="email">Email address</label>
-      <TextField
-        type="email"
-        id="email"
-        onBlur={emailFocusHandler}
-        placeholder="E-mail"
-        className={!emailHasBeenFocused || isValidEmail(email) ? "" : "error"}
-        value={email}
-        onChange={event => setEmail(event.target.value)}
-      ></TextField>
-      <Button onClick={startChangeMailFlow}>Change e-mail address</Button>
+              <h4>Change e-mail address</h4>
+              <div className="input-group">
+                <label htmlFor="email">Email address</label>
+                <input
+                  type="email"
+                  id="email"
+                  className="form-control"
+                  onBlur={emailFocusHandler}
+                  placeholder="E-mail"
+                  value={email}
+                  onChange={event => setEmail(event.target.value)}
+                ></input>
+              </div>
+              <button className="btn btn-primary" onClick={startChangeMailFlow}>
+                Change e-mail address
+              </button>
+            </>
+          ) : (
+            <></>
+          )}
+        </div>
+        <div className="col-md-6 col-sm-12">
+          {" "}
+          <h4>Addresses:</h4>
+          <AddressList userId={currentUser.id}></AddressList>
+        </div>
+      </div>
       <Dialog
         open={confirmPasswordOperation != null}
         onClose={() => setConfirmPasswordOperation(null)}
@@ -267,22 +317,27 @@ const EditProfile: React.FunctionComponent = () => {
             Please confirm your password in order to execute the requested
             opeartion.
           </DialogContentText>
-          <TextField
-            autoFocus
-            margin="dense"
-            id="existingPassword"
-            label="Existing password"
-            type="password"
-            value={existingPassword}
-            onChange={event => setExistingPassword(event.target.value)}
-            fullWidth
-          />
+          <div className="input-group">
+            <label htmlFor="existingPassword">Existing password</label>
+            <input
+              autoFocus
+              id="existingPassword"
+              type="password"
+              value={existingPassword}
+              onChange={event => setExistingPassword(event.target.value)}
+              className="form-control"
+            />
+          </div>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirmPasswordOperation(null)}>
+          <button
+            className="btn btn-default"
+            onClick={() => setConfirmPasswordOperation(null)}
+          >
             Cancel
-          </Button>
-          <Button
+          </button>
+          <button
+            className="btn btn-primary"
             onClick={async () => {
               switch (confirmPasswordOperation) {
                 case ConfirmPasswordOperations.ChangeEmail:
@@ -296,7 +351,7 @@ const EditProfile: React.FunctionComponent = () => {
             }}
           >
             Go
-          </Button>
+          </button>
         </DialogActions>
       </Dialog>
     </div>
