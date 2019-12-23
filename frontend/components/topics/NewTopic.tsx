@@ -100,6 +100,8 @@ const NewTopic: React.FunctionComponent = () => {
           multiple: false,
           clientAllowedFormats: ["png", "jpg"],
           croppingAspectRatio: 1,
+          sources: ["local", "url", "image_search"],
+          googleApiKey: process.env.googleImageSearchApiKey,
           showSkipCropButton: false,
           maxImageWidth: 2048,
           maxImageHeight: 2048,

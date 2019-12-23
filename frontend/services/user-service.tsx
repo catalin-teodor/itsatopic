@@ -8,6 +8,7 @@ const UserContext = createContext(null);
 
 interface UserProviderHeader {
   currentUserQuery: () => any;
+  signOut: () => Promise<void>;
 }
 
 export const UserProvider = props => {
@@ -15,7 +16,8 @@ export const UserProvider = props => {
 
   const value: UserProviderHeader = {
     currentUserQuery:
-      props.currentUserQuery || (() => currentUserQuery(firebase))
+      props.currentUserQuery || (() => currentUserQuery(firebase)),
+    signOut: props.signOut || (() => signOut(firebase))
   };
 
   return (
@@ -25,6 +27,7 @@ export const UserProvider = props => {
 
 UserProvider.propTypes = {
   currentUserQuery: PropType.func,
+  signOut: PropType.func,
   children: PropType.any
 };
 
@@ -45,4 +48,13 @@ const currentUserQuery = (firebase: Firebase) => {
   }
 
   return firebase.firestore.collection(Collection.Users).doc(currentUser.uid);
+};
+
+/**
+ * Signs the user out
+ *
+ * @param {Firebase} firebase
+ */
+const signOut = (firebase: Firebase): Promise<void> => {
+  return firebase.auth.signOut();
 };

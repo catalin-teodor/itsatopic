@@ -18,7 +18,9 @@ export const usePrivateUser = (): [UserPrivate, boolean, any] => {
   }
 
   const [userDoc, userLoading, userError] = useDocument(
-    firebase.firestore.collection(Collection.UserPrivate).doc(user.uid)
+    firebase.firestore
+      .collection(Collection.UserPrivate)
+      .doc(user ? user.uid : "1")
   );
 
   if (userLoading || !userDoc) {

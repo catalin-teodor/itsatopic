@@ -5,10 +5,12 @@ import CssBaseline from "@material-ui/core/CssBaseline";
 import { CloudinaryContext } from "cloudinary-react";
 import Firebase, { FirebaseContext } from "../components/Firebase";
 import Header from "../components/misc/Header";
+import Footer from "../components/misc/Footer";
 import theme from "../utils/theme";
 import { ThemeProvider } from "@material-ui/core/styles";
 
 import "../sass/app.scss";
+import { UserProvider } from "../services/user-service";
 
 class MyApp extends App {
   // Only uncomment this method if you have blocking data requirements for
@@ -42,8 +44,13 @@ class MyApp extends App {
           <ThemeProvider theme={theme}>
             <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
               <CssBaseline />
-              <Header></Header>
+              <UserProvider>
+                <Header></Header>
+              </UserProvider>
               <Component {...pageProps} />
+              <footer>
+                <Footer />
+              </footer>
             </CloudinaryContext>
           </ThemeProvider>
         </FirebaseContext.Provider>

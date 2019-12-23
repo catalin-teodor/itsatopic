@@ -5,6 +5,7 @@ import { InstantSearch, Configure } from "react-instantsearch-dom";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import TopicHomeHits from "./TopicHomeHits";
 import TopicList, { TopicSortOrder } from "./TopicList";
+import NewTopic from "./NewTopic";
 
 const useStyles = makeStyles(theme => ({
   gridContainer: {
@@ -26,7 +27,14 @@ const TabPanel = props => {
         <div className="container">
           <InstantSearch searchClient={searchClient} indexName={indexName}>
             {communityQuery ? <Configure filters={communityQuery} /> : <></>}
-            <TopicHomeHits />
+            <div className="container">
+              <div className="row">
+                <NewTopic />
+              </div>
+              <div className="row">
+                <TopicHomeHits />
+              </div>
+            </div>
           </InstantSearch>
         </div>
       );
@@ -68,7 +76,7 @@ const TopicHome: React.FunctionComponent = () => {
     currentUser && Object.keys(currentUser.communities || {}).length > 0
       ? "categoryId:" +
         Object.keys(currentUser.communities).reduce(
-          (acc, newValue) => acc + `ORcategoryId:${newValue}`
+          (acc, newValue) => acc + ` OR categoryId:${newValue}`
         )
       : null;
 

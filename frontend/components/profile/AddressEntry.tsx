@@ -23,12 +23,18 @@ const AddressEntry: React.FunctionComponent<AddressEntryHeader> = ({
   }, [address, userId, firebase]);
 
   return (
-    <div>
+    <div style={{ marginTop: 10 }}>
       <span>
         {address.streetAddress}, {address.locality}, {address.region},{" "}
         {address.country}, {address.postalCode}
       </span>
-      <button onClick={deleteAddress}>X</button>
+      <button
+        style={{ marginLeft: 10 }}
+        className="btn btn-primary"
+        onClick={deleteAddress}
+      >
+        X
+      </button>
     </div>
   );
 };

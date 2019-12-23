@@ -720,3 +720,35 @@
   margin-top: 20px;
   margin-bottom: 20px;
 }
+
+// ------------- FOOTER ------------
+
+footer {
+  position: relative;
+  bottom: 0;
+  background-color: white;
+}
+
+.footer-icon {
+  color: $gray-base;
+  margin-left: 20px;
+}
+
+// ------------ PROFILE ---------
+
+.profile-image-section {
+  flex-direction: column;
+  align-items: center;
+  margin-top: 15px;
+
+  button {
+    margin-top: 15px;
+    margin-bottom: 15px;
+  }
+}
+
+.profile-page {
+  .input-group {
+    margin-top: 15px;
+  }
+}

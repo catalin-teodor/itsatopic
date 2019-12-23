@@ -90,6 +90,8 @@ const Register = () => {
         showSkipCropButton: false,
         clientAllowedFormats: ["png", "jpg"],
         maxImageWidth: 512,
+        sources: ["local", "url", "image_search", "facebook"],
+        googleApiKey: process.env.googleImageSearchApiKey,
         maxImageHeight: 512,
         thumbnails: ".uploaded",
         theme: "minimal",
