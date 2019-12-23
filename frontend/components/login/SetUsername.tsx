@@ -5,6 +5,7 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import Collection from "../../Collection";
 import axios from "axios";
 import { isValidUsername } from "./validators";
+import { UserRole } from "../../models/user";
 
 const SetUsername = () => {
   const router = useRouter();
@@ -55,7 +56,9 @@ const SetUsername = () => {
           {
             id: user.uid,
             username: username,
-            photoId: imageId
+            photoId: imageId,
+            role: UserRole.User,
+            createDate: firebase.FieldValue.serverTimestamp()
           },
           { merge: true }
         );
