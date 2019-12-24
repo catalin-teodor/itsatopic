@@ -26,42 +26,6 @@
       "dest": "frontend/communities?id=$1"
     },
     {
-      "src": "/login",
-      "dest": "frontend/login.html"
-    },
-    {
-      "src": "/forgotPassword",
-      "dest": "frontend/forgotPassword.html"
-    },
-    {
-      "src": "/topics",
-      "dest": "frontend/topic.html"
-    },
-    {
-      "src": "/picks",
-      "dest": "frontend/pick.html"
-    },
-    {
-      "src": "/profile",
-      "dest": "frontend/profile.html"
-    },
-    {
-      "src": "/terms",
-      "dest": "frontend/terms.html"
-    },
-    {
-      "src": "/return_policy",
-      "dest": "frontend/return_policy.html"
-    },
-    {
-      "src": "/register",
-      "dest": "frontend/register.html"
-    },
-    {
-      "src": "/setUsername",
-      "dest": "frontend/setUsername.html"
-    },
-    {
       "src": "/(.*)",
       "dest": "frontend/$1"
     }
