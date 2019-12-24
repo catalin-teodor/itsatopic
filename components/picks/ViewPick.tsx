@@ -4,7 +4,7 @@ import { useDocument } from "react-firebase-hooks/firestore";
 import { useFirebase } from "../Firebase";
 import Collection from "../../Collection";
 import { ReactElement, useEffect, useState, useCallback } from "react";
-import PickListitem from "../picks/PickListitem";
+import PickListitem from "./PickListitem";
 import { PickModel } from "../../models/pick";
 import JoinPick from "./JoinPick";
 import moment from "moment";

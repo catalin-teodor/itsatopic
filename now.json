@@ -4,66 +4,26 @@
   "scope": "kodingtech",
   "builds": [
     {
-      "src": "frontend/package.json",
+      "src": "package.json",
       "use": "@now/next"
     }
   ],
   "routes": [
     {
       "src": "/communities/([^/]+)/picks/([^/]+)",
-      "dest": "frontend/pick/view?category=$1&id=$2"
+      "dest": "pick/view?category=$1&id=$2"
     },
     {
       "src": "/communities/([^/]+)/topics/([^/]+)",
-      "dest": "frontend/topic/view?category=$1&id=$2"
+      "dest": "topic/view?category=$1&id=$2"
     },
     {
       "src": "/communities/edit",
-      "dest": "frontend/communities?startEdit=true"
+      "dest": "communities?startEdit=true"
     },
     {
       "src": "/communities/([^/]+)",
-      "dest": "frontend/communities?id=$1"
-    },
-    {
-      "src": "/login",
-      "dest": "frontend/login.html"
-    },
-    {
-      "src": "/forgotPassword",
-      "dest": "frontend/forgotPassword.html"
-    },
-    {
-      "src": "/topics",
-      "dest": "frontend/topic.html"
-    },
-    {
-      "src": "/picks",
-      "dest": "frontend/pick.html"
-    },
-    {
-      "src": "/profile",
-      "dest": "frontend/profile.html"
-    },
-    {
-      "src": "/terms",
-      "dest": "frontend/terms.html"
-    },
-    {
-      "src": "/return_policy",
-      "dest": "frontend/return_policy.html"
-    },
-    {
-      "src": "/register",
-      "dest": "frontend/register.html"
-    },
-    {
-      "src": "/setUsername",
-      "dest": "frontend/setUsername.html"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "frontend/$1"
+      "dest": "communities?id=$1"
     }
   ],
   "env": {
