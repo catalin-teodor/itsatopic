@@ -5,7 +5,7 @@ const isProd = process.env.NOW_GITHUB_COMMIT_REF === "master";
 module.exports = withCSS(
   withSass({
     target: "serverless",
-    pageExtensions: ["html", "jsx", "js"],
+    pageExtensions: ["jsx", "js", "html"],
     env: {
       firebaseConfig: isProd
         ? process.env.prodFirebaseConfig
