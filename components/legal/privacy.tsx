@@ -6,7 +6,7 @@ const PrivacyPolicy = () => (
 
     <p>
       It's a topic SRL is located at: <br />
-      It's a topic SRL <br />
+      <strong>It's a topic SRL</strong> <br />
       Samurcasi 1-3 Gulia <br />
       Dâmbovița, Romania <br />
       072230821
