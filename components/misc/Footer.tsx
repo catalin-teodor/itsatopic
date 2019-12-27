@@ -21,7 +21,10 @@ const Footer = () => {
               <a style={{ marginRight: 15 }}>Terms</a>
             </Link>
             <Link href="/return_policy">
-              <a>Return policy</a>
+              <a style={{ marginRight: 15 }}>Return policy</a>
+            </Link>
+            <Link href="/privacy_policy">
+              <a>Privacy policy</a>
             </Link>
           </div>
 
