@@ -19,6 +19,7 @@ export const useCurrentUser = (): [UserModel, boolean, any] => {
     return [null, false, error];
   }
 
+  // If we don't have the user, try to get a document that surely doesn't exist.
   const [userDoc, userLoading, userError] = useDocument(
     firebase.firestore.collection(Collection.Users).doc(user ? user.uid : "!")
   );
