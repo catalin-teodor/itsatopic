@@ -92,14 +92,14 @@ const Header = () => {
           keepMounted
           onClose={() => setUserMenuAnchor(null)}
         >
-          <Link href="/communities/edit">
-            <MenuItem onClick={() => setUserMenuAnchor(null)}>
-              <>
+          <MenuItem onClick={() => setUserMenuAnchor(null)}>
+            <Link href="/communities/edit">
+              <div>
                 <FontAwesomeIcon style={{ marginRight: 10 }} icon={faThList} />
                 Edit communities
-              </>
-            </MenuItem>
-          </Link>
+              </div>
+            </Link>
+          </MenuItem>
           <Link href="/profile">
             <MenuItem onClick={() => setUserMenuAnchor(null)}>
               <>

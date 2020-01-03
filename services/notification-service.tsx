@@ -41,7 +41,7 @@ const prepareCurrentBrowserForNotifications = async (firebase: Firebase) => {
     return null;
   }
 
-  if (localStorage.getItem("didTrySendingKey") === "true") {
+  if (localStorage.getItem("didSendKey") === "true") {
     return;
   }
 
@@ -55,6 +55,6 @@ const prepareCurrentBrowserForNotifications = async (firebase: Firebase) => {
   await firebase.firestore
     .collection(Collection.UserPrivate)
     .doc(currentUser.uid)
-    .update(updateDoc);
+    .set(updateDoc, { merge: true });
   localStorage.setItem("didSendKey", "true");
 };
