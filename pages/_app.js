@@ -11,6 +11,7 @@ import { ThemeProvider } from "@material-ui/core/styles";
 
 import "../sass/app.scss";
 import { UserProvider } from "../services/user-service";
+import { NotificationProvider } from "../services/notification-service";
 
 class MyApp extends App {
   // Only uncomment this method if you have blocking data requirements for
@@ -45,7 +46,9 @@ class MyApp extends App {
             <CloudinaryContext cloudName={process.env.cloudinaryCloudName}>
               <CssBaseline />
               <UserProvider>
-                <Header></Header>
+                <NotificationProvider>
+                  <Header></Header>
+                </NotificationProvider>
               </UserProvider>
               <Component {...pageProps} />
               <footer>

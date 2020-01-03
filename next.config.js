@@ -23,7 +23,8 @@ module.exports = withCSS(
       algoliaCommentIndex: !isProd ? "dev_comments" : "prod_comments",
       algoliaTopicIndex: !isProd ? "dev_topics" : "prod_topics",
       algoliaUserIndex: !isProd ? "dev_users" : "prod_users",
-      googleImageSearchApiKey: process.env.googleimagesearchapikey
+      googleImageSearchApiKey: process.env.googleimagesearchapikey,
+      firebaseWebPushKey: process.env.firebaseWebPushKey
     }
   })
 );

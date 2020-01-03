@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from "react";
 
-import Firebase, { FirebaseContext } from "../components/Firebase";
+import Firebase, { useFirebase } from "../components/Firebase";
 import Collection from "../Collection";
 import PropType from "prop-types";
 
@@ -12,7 +12,7 @@ interface CategoryServiceHeader {
 }
 
 export const CategoryProvider = props => {
-  const firebase = useContext(FirebaseContext);
+  const firebase = useFirebase();
 
   const value: CategoryServiceHeader = {
     subscribeToCategory:

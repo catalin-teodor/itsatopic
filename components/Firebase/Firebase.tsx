@@ -1,6 +1,7 @@
 import app from "firebase/app";
 import "firebase/auth";
 import "firebase/firestore";
+import "firebase/messaging";
 
 // Get the base64 representation of the config from env and parse it to an object
 const base64Config = process.env.firebaseConfig;
@@ -10,6 +11,7 @@ const config = JSON.parse(configBuffer.toString("ascii"));
 class Firebase {
   auth: app.auth.Auth;
   firestore: app.firestore.Firestore;
+  messaging: app.messaging.Messaging;
 
   FacebookAuthProvider: typeof app.auth.FacebookAuthProvider;
   TwitterAuthProvider: typeof app.auth.TwitterAuthProvider;
@@ -28,6 +30,10 @@ class Firebase {
 
     this.firestore = app.firestore();
     this.FieldValue = app.firestore.FieldValue;
+
+    if (process.browser) {
+      this.messaging = app.messaging();
+    }
   }
 }
 

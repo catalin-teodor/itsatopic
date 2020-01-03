@@ -16,6 +16,7 @@ import {
 import { useRouter } from "next/router";
 import { MenuItem, Menu } from "@material-ui/core";
 import { useUser } from "../../services/user-service";
+import { useNotifications } from "../../services/notification-service";
 
 enum HeaderTabs {
   Home,
@@ -30,6 +31,7 @@ const Header = () => {
   const [userMenuAnchor, setUserMenuAnchor] = useState(null);
 
   const router = useRouter();
+  const notificationService = useNotifications();
   const userService = useUser();
 
   const isLoggedIn = !loadingCurrentUser && currentUser;
@@ -52,6 +54,11 @@ const Header = () => {
       setOptionToHighlight(null);
     }
   }, [router.route]);
+
+  useEffect(() => {
+    // Request notificaiton permissions
+    notificationService.prepareCurrentBrowserForNotifications();
+  }, []);
 
   let userElement: ReactElement;
   if (loadingCurrentUser) {
