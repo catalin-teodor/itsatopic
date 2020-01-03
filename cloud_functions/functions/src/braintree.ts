@@ -1,12 +1,11 @@
 import * as braintree from "braintree";
 import * as functions from "firebase-functions";
 import * as moment from "moment";
-import * as sendgrid from "@sendgrid/mail";
 import * as admin from "firebase-admin";
 import * as corsModule from "cors";
 import { Collection } from "./collection";
+import { NotificationModel } from "../models/notification";
 
-sendgrid.setApiKey(functions.config().sendgrid.api_key);
 const gateway = new braintree.BraintreeGateway({
   environment: braintree.Environment.Sandbox,
   merchantId: functions.config().braintree.merchant_id,
@@ -219,14 +218,24 @@ export const attemptPaymentForPick = async (options: {
   pickId: string;
   categoryId: string;
 }) => {
-  const poepleWhoJoinedPick = await admin
-    .firestore()
+  if (!options || !options.pickId || !options.categoryId) {
+    return null;
+  }
+
+  const firestore = admin.firestore();
+  const pickRef = firestore
     .collection(Collection.Categories)
     .doc(options.categoryId)
     .collection(Collection.Picks)
-    .doc(options.pickId)
-    .collection(Collection.Joined)
-    .get();
+    .doc(options.pickId);
+
+  const pickDoc = await pickRef.get();
+  const pickData = pickDoc.data();
+  if (!pickData) {
+    return null;
+  }
+
+  const poepleWhoJoinedPick = await pickRef.collection(Collection.Joined).get();
 
   poepleWhoJoinedPick.forEach(async person => {
     const personDocData = person.data();
@@ -237,8 +246,7 @@ export const attemptPaymentForPick = async (options: {
     const billingAddressId = personDocData.billingAddressId;
     const shippingAddressId = personDocData.shippingAddressId;
 
-    const userPrivateDoc = await admin
-      .firestore()
+    const userPrivateDoc = await firestore
       .collection(Collection.UserPrivate)
       .doc(person.id)
       .get();
@@ -256,8 +264,7 @@ export const attemptPaymentForPick = async (options: {
     };
 
     if (billingAddressId) {
-      const billingAddressDoc = await admin
-        .firestore()
+      const billingAddressDoc = await firestore
         .collection(Collection.Users)
         .doc(person.id)
         .collection(Collection.Addresses)
@@ -271,8 +278,7 @@ export const attemptPaymentForPick = async (options: {
     }
 
     if (shippingAddressId) {
-      const shippinhAddressDoc = await admin
-        .firestore()
+      const shippinhAddressDoc = await firestore
         .collection(Collection.Users)
         .doc(person.id)
         .collection(Collection.Addresses)
@@ -296,13 +302,20 @@ export const attemptPaymentForPick = async (options: {
       }
 
       try {
-        await sendgrid.send({
-          to: userPrivateData.email,
-          // TODO: Change this email address, subject, text
-          from: "team@itsatopic.com",
-          subject: "Purchase successful",
-          text: "Pick purchase is successful!"
-        });
+        const notificationRef = firestore
+          .collection(Collection.Notifications)
+          .doc();
+        const notification: NotificationModel = {
+          title: "Pick purchase successful",
+          body: `The pick ${pickData.name} has just ended, and your purchase was successful. The final payment will be in two days. Congratulations!`,
+          id: notificationRef.id,
+          pictureId: pickData.pictures[0],
+          relatedObjectPath: pickDoc.ref.path,
+          relatedObjectType: "pick",
+          targetUserId: person.id,
+          viewed: false
+        };
+        await notificationRef.set(notification);
       } catch (e) {
         console.error(e);
       }
@@ -322,42 +335,55 @@ export const attemptPaymentForPick = async (options: {
       }
 
       try {
-        await sendgrid.send({
-          to: userPrivateData.email,
-          // TODO: Change this email address, subject, text
-          from: "team@itsatopic.com",
-          subject: "Purchase failed",
-          text:
-            "Pick purchase has failed." + shouldUpdatePaymentDetails
+        const notificationRef = firestore
+          .collection(Collection.Notifications)
+          .doc();
+        const notification: NotificationModel = {
+          title: "Pick purchase failed",
+          body: `The pick ${
+            pickData.name
+          } has just ended, and your purchase has unfortunately failed. ${
+            shouldUpdatePaymentDetails
               ? "Please update your payment settings."
-              : "We will try again in 2 days."
-        });
+              : "We'll try again in 2 days."
+          }`,
+          id: notificationRef.id,
+          pictureId: pickData.pictures[0],
+          relatedObjectPath: pickDoc.ref.path,
+          relatedObjectType: "pick",
+          targetUserId: person.id,
+          viewed: false
+        };
+        await notificationRef.set(notification);
       } catch (e) {
         console.error(e);
       }
     }
   });
+  return null;
 };
 
 export const proceedToFinalPayment = async (options: {
   pickId: string;
   categoryId: string;
 }) => {
-  const poepleWhoJoinedPick = await admin
-    .firestore()
+  const firestore = admin.firestore();
+
+  const pickRef = firestore
     .collection(Collection.Categories)
     .doc(options.categoryId)
     .collection(Collection.Picks)
-    .doc(options.pickId)
-    .collection(Collection.Joined)
-    .get();
+    .doc(options.pickId);
+
+  const pickDoc = await pickRef.get();
+  const pickData = pickDoc.data();
+  if (!pickData) {
+    return null;
+  }
+
+  const poepleWhoJoinedPick = await pickRef.collection(Collection.Joined).get();
 
   poepleWhoJoinedPick.forEach(async person => {
-    const privateUserRef = admin
-      .firestore()
-      .collection(Collection.UserPrivate)
-      .doc(person.id);
-
     const personData = person.data();
     if (!personData) {
       console.error(`No data info for user with id ` + person.id);
@@ -370,29 +396,31 @@ export const proceedToFinalPayment = async (options: {
         transactionId
       );
       if (!transcationResult.success) {
-        const privateUserDoc = await privateUserRef.get();
-        const privateUserData = privateUserDoc.data();
-        if (!privateUserData) {
-          console.error(
-            `No private data info for user with id ` + privateUserDoc.id
-          );
-          return;
-        }
         try {
-          await sendgrid.send({
-            to: privateUserData.email,
-            // TODO: Change this email address, subject, text
-            from: "team@itsatopic.com",
-            subject: "Purchase failed",
-            text: "Pick purchase has failed."
-          });
+          const notificationRef = firestore
+            .collection(Collection.Notifications)
+            .doc();
+          const notification: NotificationModel = {
+            title: "Pick purchase failed",
+            body: `We've just tried making the final payment for ${pickData.name}, but it unfortunately failed.`,
+            id: notificationRef.id,
+            pictureId: pickData.pictures[0],
+            relatedObjectPath: pickDoc.ref.path,
+            relatedObjectType: "pick",
+            targetUserId: person.id,
+            viewed: false
+          };
+          await notificationRef.set(notification);
         } catch (e) {
           console.error(e);
         }
       }
     } else {
       // Previous request was denied
-      const privateUserDoc = await privateUserRef.get();
+      const privateUserDoc = await firestore
+        .collection(Collection.UserPrivate)
+        .doc(person.id)
+        .get();
       const privateUserData = privateUserDoc.data();
       if (!privateUserData) {
         console.error(
@@ -409,29 +437,39 @@ export const proceedToFinalPayment = async (options: {
           submitForSettlement: true
         }
       });
-      let mailSubject = "";
-      let mailText = "";
+      let notificationTitle = "";
+      let notificationBody = "";
 
       if (sale.success) {
-        mailSubject = "Success";
-        mailText = "Success purchasing pick";
+        notificationTitle = "Success purchasing pick";
+        notificationBody =
+          "We've just made the final payment for ${pickData.name}. Congratulations! We will start shipping soon.";
       } else {
-        mailSubject = "Failure";
-        mailText = "Failure purchasing pick";
+        notificationTitle = "Failure purchasing pick";
+        notificationBody =
+          "We've just tried making the final payment for ${pickData.name}, but it unfortunately failed.";
       }
       try {
-        await sendgrid.send({
-          to: privateUserData.email,
-          // TODO: Change this email address, subject, text
-          from: "team@itsatopic.com",
-          subject: mailSubject,
-          text: mailText
-        });
+        const notificationRef = firestore
+          .collection(Collection.Notifications)
+          .doc();
+        const notification: NotificationModel = {
+          title: notificationTitle,
+          body: notificationBody,
+          id: notificationRef.id,
+          pictureId: pickData.pictures[0],
+          relatedObjectPath: pickDoc.ref.path,
+          relatedObjectType: "pick",
+          targetUserId: person.id,
+          viewed: false
+        };
+        await notificationRef.set(notification);
       } catch (e) {
         console.error(e);
       }
     }
   });
+  return null;
 };
 
 export const createCustomerOnBraintree = async (

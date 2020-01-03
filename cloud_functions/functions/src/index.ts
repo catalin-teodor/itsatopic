@@ -15,16 +15,24 @@ import {
   deleteUserFromJoinedObject as deleteUserFromJoinedObjectCallback
 } from "./braintree";
 import { Workers } from "./workers";
-import { syncPickWithAlgolia, updatePickLikeCount } from "./picks";
+import {
+  syncPickWithAlgolia,
+  updatePickLikeCount,
+  removeNotificationsForDeletedPick,
+  createNotificationsForNewPick
+} from "./picks";
 import {
   syncTopicWithAlgolia,
   syncCommentsWithAlgolia,
-  updateParticipantCount,
   incrementCommentCount,
   decrementCommentCount,
   updateCommentLikeCount,
   addChildrenToComment,
-  removeChildrenFromComment
+  removeChildrenFromComment,
+  createNotificationForAssociatedPick,
+  sendNotificationForCommentReply,
+  updateParticipantList,
+  removeNotificationsForDeletedTopic
 } from "./topics";
 
 const workers: Workers = {
@@ -74,45 +82,101 @@ export const taskRunner = functions
     return await Promise.all(jobs);
   });
 
-export const addUsersToAlgolia = functions
+export const processUserWrite = functions
   .region("europe-west1")
   .firestore.document("users/{userId}")
   .onWrite((snapshot, context) => {
-    return syncUserWithAlgolia(snapshot).catch(e => {
-      console.error(
-        "Failed saving user to Algolia. Check logs above for details."
-      );
-    });
+    const promises = [
+      syncUserWithAlgolia(snapshot).catch(e => {
+        console.error(
+          "Failed saving user to Algolia. Check logs above for details."
+        );
+      }),
+      createCustomerOnBraintree(snapshot, context).catch(e => {
+        console.error(
+          "Failed creating customer on Braintree. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
   });
 
-export const updateCommentPhotoIds = functions
+export const processUserUpdate = functions
   .region("europe-west1")
   .firestore.document("users/{userId}")
   .onUpdate((snapshot, context) => {
-    return updateUserPhotoId(snapshot).catch(e => {
-      console.error(
-        "Failed updating comment photos for user with updated profile picture. Check logs above for details."
-      );
-    });
+    const promises = [
+      updateUserPhotoId(snapshot).catch(e => {
+        console.error(
+          "Failed updating comment photos for user with updated profile picture. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
   });
 
-export const addPicksToAlgolia = functions
+export const processPickCreation = functions
+  .region("europe-west1")
+  .firestore.document("categories/{categoryId}/picks/{pickId}")
+  .onCreate((snapshot, context) => {
+    const promises = [
+      createNotificationsForNewPick(snapshot, context).catch(e => {
+        console.error(
+          "Failed sending notification for new pick. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
+  });
+
+export const processPickDeletion = functions
+  .region("europe-west1")
+  .firestore.document("categories/{categoryId}/picks/{pickId}")
+  .onDelete((snapshot, context) => {
+    const promises = [
+      removeNotificationsForDeletedPick(snapshot, context).catch(e => {
+        console.error(
+          "Failed removing notifications for deleted pick. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
+  });
+
+export const processPickWrite = functions
   .region("europe-west1")
   .firestore.document("categories/{categoryId}/picks/{pickId}")
   .onWrite((snapshot, context) => {
-    return syncPickWithAlgolia(snapshot).catch(e => {
-      console.error(
-        "Failed saving pick to Algolia. Check logs above for details."
-      );
-    });
+    const promises = [
+      syncPickWithAlgolia(snapshot).catch(e => {
+        console.error(
+          "Failed saving pick to Algolia. Check logs above for details."
+        );
+      }),
+      addPickTasksCallback(snapshot, context).catch(e => {
+        console.error(
+          "Failed creating scheduled tasks for pick. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
   });
 
-export const updatePickLikeCountFunction = functions
+export const processPickUpdate = functions
   .region("europe-west1")
   .firestore.document("categories/{categoryId}/picks/{pickId}")
-  .onUpdate(updatePickLikeCount);
+  .onUpdate((snapshot, context) => {
+    const promises = [
+      updatePickLikeCount(snapshot, context).catch(e => {
+        console.error(
+          "Failed updating pick like count. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
+  });
 
-export const addTopicsToAlgolia = functions
+export const processTopicWrite = functions
   .region("europe-west1")
   .firestore.document("categories/{categoryId}/topics/{topicId}")
   .onWrite((snapshot, context) => {
@@ -123,80 +187,154 @@ export const addTopicsToAlgolia = functions
     });
   });
 
-export const updateTopicParticipantCount = functions
+export const processTopicUpdates = functions
   .region("europe-west1")
   .firestore.document("categories/{categoryId}/topics/{topicId}")
-  .onWrite(updateParticipantCount);
+  .onUpdate((snapshot, context) => {
+    const promises = [
+      createNotificationForAssociatedPick(snapshot, context).catch(e => {
+        console.error(
+          "Failed creating notificaitons for new associated pick. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
+  });
 
-export const updateTopicCommentLikeCount = functions
+export const processTopicDeletion = functions
+  .region("europe-west1")
+  .firestore.document("categories/{categoryId}/topics/{topicId}")
+  .onDelete((snapshot, context) => {
+    const promises = [
+      removeNotificationsForDeletedTopic(snapshot, context).catch(e => {
+        console.error(
+          "Failed removing notifications for deleted topic. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
+  });
+
+export const processCommentUpdate = functions
   .region("europe-west1")
   .firestore.document(
     "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
   )
-  .onUpdate(updateCommentLikeCount);
+  .onUpdate((snapshot, context) => {
+    const promises = [
+      updateCommentLikeCount(snapshot, context).catch(e => {
+        console.error(
+          "Failed updating comment like count. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
+  });
 
-export const incrementTopicCommentCount = functions
+export const processCommentCreation = functions
   .region("europe-west1")
   .firestore.document(
     "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
   )
-  .onCreate(incrementCommentCount);
+  .onCreate((snapshot, context) => {
+    const promises = [
+      incrementCommentCount(snapshot, context).catch(e => {
+        console.error(
+          "Failed incrementing comment count for topic. Check logs above for details"
+        );
+      }),
+      addChildrenToComment(snapshot, context).catch(e => {
+        console.error(
+          "Failed adding children to comment. Check logs above for details."
+        );
+      }),
+      sendNotificationForCommentReply(snapshot, context).catch(e => {
+        console.error(
+          "Failed sending notificaiton for comment reply. Check logs above for details."
+        );
+      }),
+      updateParticipantList(snapshot, context).catch(e => {
+        console.error(
+          "Failed updating participant list for topic. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
+  });
 
-export const decrementTopicCommentCount = functions
+export const processCommentDeletion = functions
   .region("europe-west1")
   .firestore.document(
     "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
   )
-  .onDelete(decrementCommentCount);
+  .onDelete((snapshot, context) => {
+    const promises = [
+      decrementCommentCount(snapshot, context).catch(e => {
+        console.error(
+          "Failed decrementing comment count for topic. Check logs above for details"
+        );
+      }),
+      removeChildrenFromComment(snapshot, context).catch(e => {
+        console.error(
+          "Failed removing children from comment on topic. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
+  });
 
-export const addChildrenToTopicComments = functions
-  .region("europe-west1")
-  .firestore.document(
-    "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
-  )
-  .onCreate(addChildrenToComment);
-
-export const removeChildrenFromTopicComments = functions
-  .region("europe-west1")
-  .firestore.document(
-    "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
-  )
-  .onDelete(removeChildrenFromComment);
-
-export const addCommentsToAlgolia = functions
+export const processCommentWrite = functions
   .region("europe-west1")
   .firestore.document(
     "categories/{categoryId}/topics/{topicId}/comments/{commentId}"
   )
   .onWrite((snapshot, context) => {
-    return syncCommentsWithAlgolia(snapshot).catch(e => {
-      console.error(
-        "Failed saving comment to Algolia. Check logs above for details."
-      );
-    });
+    const promises = [
+      syncCommentsWithAlgolia(snapshot).catch(e => {
+        console.error(
+          "Failed saving comment to Algolia. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
   });
 
-export const addUsersToBraintree = functions
-  .region("europe-west1")
-  .firestore.document("user_private/{userId}")
-  .onWrite(createCustomerOnBraintree);
-
-export const addAddressToBraintree = functions
+export const processAddressWrite = functions
   .region("europe-west1")
   .firestore.document("users/{userId}/addresses/{addressId}")
-  .onWrite(addAddressToBraintreeCallback);
+  .onWrite((snapshot, context) => {
+    const promises = [
+      addAddressToBraintreeCallback(snapshot, context).catch(e => {
+        console.error(
+          "Failed processing address write for user " +
+            context.params.userId +
+            ". Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
+  });
 
-export const deleteUserFromJoinedObject = functions
+export const processPickJoinedWrite = functions
   .region("europe-west1")
   .firestore.document(
     "categories/{categoryId}/picks/{pickId}/joined/{joinedId}"
   )
-  .onWrite(deleteUserFromJoinedObjectCallback);
+  .onWrite((snapshot, context) => {
+    const promises = [
+      deleteUserFromJoinedObjectCallback(snapshot, context).catch(e => {
+        console.error(
+          "Failed removing user from joined object in pick with id " +
+            context.params.pickId +
+            " in category " +
+            context.params.categoryId +
+            ". Check log above for details."
+        );
+      })
+    ];
 
-export const addPickTasks = functions
-  .region("europe-west1")
-  .firestore.document("categories/{categoryId}/picks/{pickId}")
-  .onWrite(addPickTasksCallback);
+    return Promise.all(promises);
+  });
 
 export const generatePaymenmtKey = functions
   .region("europe-west1")

@@ -1,0 +1,45 @@
+import * as functions from "firebase-functions";
+import * as admin from "firebase-admin";
+import * as sendgrid from "@sendgrid/mail";
+import { Collection } from "./collection";
+import { NotificationModel } from "../models/notification";
+
+sendgrid.setApiKey(functions.config().sendgrid.api_key);
+
+export const sendMailNotifications = async (
+  snapshot: FirebaseFirestore.DocumentSnapshot,
+  _context: functions.EventContext
+) => {
+  const notificationData = snapshot.data() as NotificationModel;
+  if (!notificationData) {
+    return null;
+  }
+
+  try {
+    const targetId = notificationData.targetUserId;
+    const userPrivateDoc = await admin
+      .firestore()
+      .collection(Collection.UserPrivate)
+      .doc(targetId)
+      .get();
+    const userPrivateData = userPrivateDoc.data();
+    if (!userPrivateData) {
+      return null;
+    }
+
+    const userEmail = userPrivateData.email as string;
+    if (!userEmail) {
+      return null;
+    }
+
+    return sendgrid.send({
+      from: "team@itsatopic.com",
+      to: userEmail,
+      subject: notificationData.title,
+      text: notificationData.body
+    });
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+};

@@ -5,6 +5,6 @@ export interface NotificationModel {
   relatedObjectType: string;
   relatedObjectPath: string;
   targetUserId: string;
-  pictureUrl: string;
+  pictureId: string;
   viewed: boolean;
 }
