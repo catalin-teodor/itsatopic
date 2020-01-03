@@ -34,6 +34,7 @@ import {
   updateParticipantList,
   removeNotificationsForDeletedTopic
 } from "./topics";
+import { sendMailNotifications } from "./notification";
 
 const workers: Workers = {
   proceedToFinalPayment: proceedToFinalPayment,
@@ -343,3 +344,17 @@ export const generatePaymenmtKey = functions
 export const joinPick = functions
   .region("europe-west1")
   .https.onRequest(joinPickCallback);
+
+export const processNotificationCreation = functions
+  .region("europe-west1")
+  .firestore.document("notifications/{notificationId}")
+  .onCreate((snapshot, context) => {
+    const promises = [
+      sendMailNotifications(snapshot, context).catch(e => {
+        console.error(
+          "Failed sending notifications. Check logs above for details."
+        );
+      })
+    ];
+    return Promise.all(promises);
+  });

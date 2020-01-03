@@ -17,11 +17,13 @@ export const sendMailNotifications = async (
 
   try {
     const targetId = notificationData.targetUserId;
-    const userPrivateDoc = await admin
+
+    const userPrivateRef = admin
       .firestore()
       .collection(Collection.UserPrivate)
-      .doc(targetId)
-      .get();
+      .doc(targetId);
+
+    const userPrivateDoc = await userPrivateRef.get();
     const userPrivateData = userPrivateDoc.data();
     if (!userPrivateData) {
       return null;
@@ -32,12 +34,41 @@ export const sendMailNotifications = async (
       return null;
     }
 
-    return sendgrid.send({
+    const promises: Promise<any>[] = [];
+    if (userPrivateData.notificationKeys) {
+      const keys = Object.keys(userPrivateData.notificationKeys);
+      keys.forEach(key => {
+        const notificationPromise = admin.messaging().send({
+          notification: {
+            body: notificationData.body,
+            title: notificationData.title,
+            imageUrl: "https://itsatopic.com/apple-touch-icon.png"
+          },
+          webpush: {
+            fcmOptions: {
+              // TODO: Figure out link somehow
+              link: "https://www.google.com"
+            }
+          },
+          token: key,
+          data: {
+            path: notificationData.relatedObjectPath,
+            type: notificationData.relatedObjectType
+          }
+        });
+        promises.push(notificationPromise);
+      });
+    }
+
+    const mailPromise = sendgrid.send({
       from: "team@itsatopic.com",
       to: userEmail,
       subject: notificationData.title,
       text: notificationData.body
     });
+    promises.push(mailPromise);
+
+    return Promise.all(promises);
   } catch (e) {
     console.error(e);
     return null;
