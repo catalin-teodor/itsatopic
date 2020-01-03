@@ -1,24 +1,17 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Image } from "cloudinary-react";
-import { CategoryList } from "./CategoryList";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { usePrivateUser } from "../../hooks/usePrivateUser";
 import { useFirebase } from "../Firebase";
 import AddressList from "./AddressList";
 import {
-  TextField,
-  Button,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogContentText,
-  DialogActions
+  DialogActions,
+  Snackbar
 } from "@material-ui/core";
-import {
-  isValidEmail,
-  isValidPassword,
-  isValidName
-} from "../login/validators";
 import Collection from "../../Collection";
 import firebaseLib from "firebase/app";
 import "firebase/auth";
@@ -52,6 +45,12 @@ const EditProfile: React.FunctionComponent = () => {
   const [lastName, setLastName] = useState("");
   const [photoId, setPhotoId] = useState("");
 
+  const [mailNotifications, setMailNotifications] = useState(true);
+  const [pushNotifications, setPushNotifications] = useState(true);
+  const [notificationSnackbarText, setNotificationSnackbarText] = useState<
+    string
+  >(null);
+
   const [emailHasBeenFocused, didFocusEmail] = useState(false);
   const [passwordHasBeenFocused, didFocusPassword] = useState(false);
   const [firstNameHasBeenFocused, didFocusFirstname] = useState(false);
@@ -62,6 +61,9 @@ const EditProfile: React.FunctionComponent = () => {
       setEmail(privateUser.email);
       setFirstName(privateUser.firstName);
       setLastName(privateUser.lastName);
+
+      setMailNotifications(privateUser.notifications?.email === true);
+      setPushNotifications(privateUser.notifications?.push === true);
     }
 
     if (currentUser && !photoId) {
@@ -89,6 +91,46 @@ const EditProfile: React.FunctionComponent = () => {
 
     await batch.commit();
   }, [currentUser, firebase, photoId, firstName, lastName]);
+
+  const toggleMailNotifications = useCallback(
+    (enable: boolean) => {
+      const currentUserId = currentUser.id;
+      firebase.firestore
+        .collection(Collection.UserPrivate)
+        .doc(currentUserId)
+        .set(
+          {
+            notifications: {
+              email: enable
+            }
+          },
+          { merge: true }
+        );
+      setMailNotifications(enable);
+      setNotificationSnackbarText("Mail notification settings changed.");
+    },
+    [currentUser, firebase, setMailNotifications]
+  );
+
+  const togglePushNotifications = useCallback(
+    (enable: boolean) => {
+      const currentUserId = currentUser.id;
+      firebase.firestore
+        .collection(Collection.UserPrivate)
+        .doc(currentUserId)
+        .set(
+          {
+            notifications: {
+              push: enable
+            }
+          },
+          { merge: true }
+        );
+      setPushNotifications(enable);
+      setNotificationSnackbarText("Push notification settings changed.");
+    },
+    [currentUser, firebase, setPushNotifications]
+  );
 
   const startChangePasswordFlow = useCallback(() => {
     setConfirmPasswordOperation(ConfirmPasswordOperations.ChangePassword);
@@ -203,6 +245,23 @@ const EditProfile: React.FunctionComponent = () => {
 
   return (
     <div className="container profile-page">
+      <Snackbar
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left"
+        }}
+        open={notificationSnackbarText != null}
+        autoHideDuration={5000}
+        onClose={() => setNotificationSnackbarText(null)}
+        ContentProps={{
+          "aria-describedby": "notification-snackbar-message-id"
+        }}
+        message={
+          <span id="notification-snackbar-message-id">
+            {notificationSnackbarText}
+          </span>
+        }
+      />
       <div className="row">
         <div className="col-md-6 col-sm-12 d-flex profile-image-section">
           <div className="d-flex profile-image-section">
@@ -306,6 +365,33 @@ const EditProfile: React.FunctionComponent = () => {
           {" "}
           <h4>Addresses:</h4>
           <AddressList userId={currentUser.id}></AddressList>
+          <h4>Notification settings</h4>
+          <div className="checkbox">
+            <label className="c-input c-checkbox">
+              <input
+                type="checkbox"
+                checked={mailNotifications}
+                onChange={event =>
+                  toggleMailNotifications(event.target.checked)
+                }
+              />
+              <span className="c-indicator"></span>
+              E-mail
+            </label>
+          </div>
+          <div className="checkbox">
+            <label className="c-input c-checkbox">
+              <input
+                type="checkbox"
+                checked={pushNotifications}
+                onChange={event =>
+                  togglePushNotifications(event.target.checked)
+                }
+              />
+              <span className="c-indicator"></span>
+              Web push
+            </label>
+          </div>
         </div>
       </div>
       <Dialog

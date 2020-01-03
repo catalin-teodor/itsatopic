@@ -53,7 +53,12 @@ const Register = () => {
           {
             email,
             firstName,
-            lastName
+            lastName,
+            notifications: {
+              email: true,
+              push: true
+            },
+            notificationTokens: {}
           },
           { merge: true }
         );

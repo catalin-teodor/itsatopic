@@ -16,6 +16,7 @@ export const sendMailNotifications = async (
   }
 
   try {
+    // TODO: Check user settings before sending
     const targetId = notificationData.targetUserId;
 
     const userPrivateRef = admin
@@ -34,6 +35,12 @@ export const sendMailNotifications = async (
       return null;
     }
 
+    const subPath = notificationData.relatedObjectPath.replace(
+      "categories",
+      "communities"
+    );
+    const url = "https://itsatopic.com/" + subPath;
+
     const promises: Promise<any>[] = [];
     if (userPrivateData.notificationKeys) {
       const keys = Object.keys(userPrivateData.notificationKeys);
@@ -46,8 +53,7 @@ export const sendMailNotifications = async (
           },
           webpush: {
             fcmOptions: {
-              // TODO: Figure out link somehow
-              link: "https://www.google.com"
+              link: url
             }
           },
           token: key,
