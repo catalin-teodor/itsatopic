@@ -16,7 +16,6 @@ export const sendMailNotifications = async (
   }
 
   try {
-    // TODO: Check user settings before sending
     const targetId = notificationData.targetUserId;
 
     const userPrivateRef = admin
@@ -30,49 +29,55 @@ export const sendMailNotifications = async (
       return null;
     }
 
-    const userEmail = userPrivateData.email as string;
-    if (!userEmail) {
+    if (!userPrivateData.notifications) {
       return null;
     }
 
-    const subPath = notificationData.relatedObjectPath.replace(
-      "categories",
-      "communities"
-    );
-    const url = "https://itsatopic.com/" + subPath;
-
     const promises: Promise<any>[] = [];
-    if (userPrivateData.notificationKeys) {
-      const keys = Object.keys(userPrivateData.notificationKeys);
-      keys.forEach(key => {
-        const notificationPromise = admin.messaging().send({
-          notification: {
-            body: notificationData.body,
-            title: notificationData.title,
-            imageUrl: "https://itsatopic.com/apple-touch-icon.png"
-          },
-          webpush: {
-            fcmOptions: {
-              link: url
-            }
-          },
-          token: key,
-          data: {
-            path: notificationData.relatedObjectPath,
-            type: notificationData.relatedObjectType
-          }
-        });
-        promises.push(notificationPromise);
+
+    if (userPrivateData.notifications.email) {
+      const userEmail = userPrivateData.email as string;
+
+      const mailPromise = sendgrid.send({
+        from: "team@itsatopic.com",
+        to: userEmail,
+        subject: notificationData.title,
+        text: notificationData.body
       });
+      promises.push(mailPromise);
     }
 
-    const mailPromise = sendgrid.send({
-      from: "team@itsatopic.com",
-      to: userEmail,
-      subject: notificationData.title,
-      text: notificationData.body
-    });
-    promises.push(mailPromise);
+    if (userPrivateData.notifications.push) {
+      const subPath = notificationData.relatedObjectPath.replace(
+        "categories",
+        "communities"
+      );
+      const url = "https://itsatopic.com/" + subPath;
+
+      if (userPrivateData.notificationKeys) {
+        const keys = Object.keys(userPrivateData.notificationKeys);
+        keys.forEach(key => {
+          const notificationPromise = admin.messaging().send({
+            notification: {
+              body: notificationData.body,
+              title: notificationData.title,
+              imageUrl: "https://itsatopic.com/apple-touch-icon.png"
+            },
+            webpush: {
+              fcmOptions: {
+                link: url
+              }
+            },
+            token: key,
+            data: {
+              path: notificationData.relatedObjectPath,
+              type: notificationData.relatedObjectType
+            }
+          });
+          promises.push(notificationPromise);
+        });
+      }
+    }
 
     return Promise.all(promises);
   } catch (e) {
