@@ -31,7 +31,7 @@ class Firebase {
     this.firestore = app.firestore();
     this.FieldValue = app.firestore.FieldValue;
 
-    if (process.browser) {
+    if (process.browser && app.messaging.isSupported()) {
       this.messaging = app.messaging();
     }
   }
