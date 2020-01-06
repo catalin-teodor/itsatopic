@@ -36,6 +36,10 @@ const requestPermissions = async () => {
 };
 
 const prepareCurrentBrowserForNotifications = async (firebase: Firebase) => {
+  if (!firebase.messaging) {
+    return null;
+  }
+
   const currentUser = firebase.auth.currentUser;
   if (!currentUser) {
     return null;

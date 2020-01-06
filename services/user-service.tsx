@@ -56,20 +56,22 @@ const currentUserQuery = (firebase: Firebase) => {
  * @param {Firebase} firebase
  */
 const signOut = async (firebase: Firebase): Promise<void> => {
-  const currentToken = await firebase.messaging.getToken();
-  await firebase.messaging.deleteToken(currentToken);
+  if (firebase.messaging) {
+    const currentToken = await firebase.messaging.getToken();
+    await firebase.messaging.deleteToken(currentToken);
 
-  const updateDoc = {};
-  updateDoc[
-    `notificationTokens.${currentToken}`
-  ] = firebase.FieldValue.delete();
-  firebase.firestore
-    .collection(Collection.UserPrivate)
-    .doc(firebase.auth.currentUser.uid)
-    .update(updateDoc);
+    const updateDoc = {};
+    updateDoc[
+      `notificationTokens.${currentToken}`
+    ] = firebase.FieldValue.delete();
+    firebase.firestore
+      .collection(Collection.UserPrivate)
+      .doc(firebase.auth.currentUser.uid)
+      .update(updateDoc);
 
-  localStorage.removeItem("didTrySendingKey");
-  localStorage.removeItem("didSendKey");
+    localStorage.removeItem("didTrySendingKey");
+    localStorage.removeItem("didSendKey");
+  }
 
   return firebase.auth.signOut();
 };
