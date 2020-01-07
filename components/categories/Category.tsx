@@ -117,7 +117,7 @@ const Category: React.FunctionComponent<CategoryProps> = props => {
         publicId={categoryDoc.data().coverId}
         height="256"
         width="1920"
-        crop="fit"
+        crop="fill"
         gravity="center"
       ></Image>
       <Avatar className={classes.bigAvatar}>
