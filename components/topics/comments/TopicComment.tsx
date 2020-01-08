@@ -118,13 +118,17 @@ const TopicComment: React.FunctionComponent<TopicCommentHeader> = ({
                     />
                     <span>{Object.keys(comment.likes || {}).length}</span>
                   </button>
-                  <button
-                    className="normalize-button comment-reply-button"
-                    onClick={() => setIsWritingReply(!isWritingReply)}
-                  >
-                    <ReplyIcon />
-                    <span className="comment-reply-text">Reply</span>
-                  </button>
+                  {currentUserUid ? (
+                    <button
+                      className="normalize-button comment-reply-button"
+                      onClick={() => setIsWritingReply(!isWritingReply)}
+                    >
+                      <ReplyIcon />
+                      <span className="comment-reply-text">Reply</span>
+                    </button>
+                  ) : (
+                    <></>
+                  )}
                 </div>
                 <div>
                   {isEditing ? (

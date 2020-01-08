@@ -92,12 +92,19 @@ const TopicComments: React.FunctionComponent<TopicCommentsHeader> = ({
             </div>
           </div>
           <div className="topic-comment-filters">
-            <div className="d-flex row justify-content-between">
+            <div style={{ paddingBottom: 20 }}>
               <div className="col-md-6 col-sm-12">
-                <TopicCommentSearchBox />
+                <div style={{ marginBottom: 10 }}>
+                  <TopicCommentSearchBox />
+                </div>
               </div>
               <div className="col-md-6 col-sm-12 d-flex align-items-center row-reverse">
-                <div className="btn-group" role="group" aria-label="Sort by">
+                <div
+                  className="btn-group"
+                  role="group"
+                  aria-label="Sort by"
+                  style={{ marginBottom: 10 }}
+                >
                   <button
                     type="button"
                     onClick={() =>

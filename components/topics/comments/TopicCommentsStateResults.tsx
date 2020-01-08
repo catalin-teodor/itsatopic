@@ -3,6 +3,7 @@ import TopicCommentHits from "./TopicCommentHits";
 import NewComment from "../NewComment";
 import { CommentModel } from "../../../models/comment";
 import TopicCommentsView from "./TopicCommentsView";
+import { useCurrentUser } from "../../../hooks/useCurrentUser";
 
 interface TopicCommentsStateResultsHeader {
   searchState: any;
@@ -19,10 +20,16 @@ const TopicCommentsStateResults: React.FunctionComponent<TopicCommentsStateResul
   category,
   topicId
 }) => {
+  const [currentUser] = useCurrentUser();
   if (!searchState || !searchState.query) {
     return (
       <div className="row">
-        <NewComment topicId={topicId} category={category} />
+        {currentUser ? (
+          <NewComment topicId={topicId} category={category} />
+        ) : (
+          <></>
+        )}
+
         <TopicCommentsView comments={nonSearchItems} />
       </div>
     );
