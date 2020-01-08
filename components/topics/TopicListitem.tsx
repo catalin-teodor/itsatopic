@@ -84,7 +84,10 @@ const TopicListItem: React.FunctionComponent<TopicListitemHeader> = ({
             </div>
           </div>
           <div className="card-footer">
-            <div className="footer-left-side">
+            <div
+              className="footer-left-side"
+              style={{ paddingTop: 10, paddingBottom: 5 }}
+            >
               <div className="feed-card-footer">{profilePicElements}</div>
             </div>
           </div>
