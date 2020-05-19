@@ -7,7 +7,6 @@ import "firebase/messaging";
 const base64Config = process.env.firebaseConfig;
 const configBuffer = Buffer.from(base64Config, "base64");
 const config = JSON.parse(configBuffer.toString("ascii"));
-console.log("config", config);
 class Firebase {
   auth: app.auth.Auth;
   firestore: app.firestore.Firestore;
