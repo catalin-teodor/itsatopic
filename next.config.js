@@ -1,6 +1,7 @@
 const withCSS = require("@zeit/next-css");
 const withSass = require("@zeit/next-sass");
-const isProd = process.env.VERCEL_GITHUB_COMMIT_REF === "master";
+console.log("process.env", process.env);
+const isProd =true;
 
 module.exports = withCSS(
   withSass({
