@@ -6,13 +6,15 @@
     "serve": "npm run build && firebase serve --only functions",
     "shell": "npm run build && firebase functions:shell",
     "start": "npm run shell",
+    "deploy-dev": "firebase deploy --only functions --project itsatopic-dev",
+    "deploy-prod": "firebase deploy --only functions --project itsatopic-prod",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log"
   },
   "engines": {
     "node": "8"
   },
-  "main": "lib/index.js",
+  "main": "./lib/src/index.js",
   "dependencies": {
     "@sendgrid/mail": "^6.4.0",
     "algoliasearch": "^3.35.1",
