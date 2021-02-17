@@ -33,9 +33,9 @@
     "googleimagesearchapikey": "@googleimagesearchapikey",
     "firebaseWebPushKey": "@firebasewebpushkey",
     "devBraintreeUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/generatePaymenmtKey",
-    "prodBraintreeUrl": "https://europe-west1-itsatopic-prod.cloudfunctions.net/generatePaymenmtKey",
+    "prodBraintreeUrl": "https://europe-west1-itsatopic-1544997717520.cloudfunctions.net/generatePaymenmtKey",
     "devJoinPickUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/joinPick",
-    "prodJoinPickUrl": "https://europe-west1-itsatopic-prod.cloudfunctions.net/joinPick"
+    "prodJoinPickUrl": "https://europe-west1-itsatopic-1544997717520.cloudfunctions.net/joinPick"
   },
   "build": {
     "env": {
@@ -45,9 +45,9 @@
       "googleimagesearchapikey": "@googleimagesearchapikey",
       "firebaseWebPushKey": "@firebasewebpushkey",
       "devBraintreeUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/generatePaymenmtKey",
-      "prodBraintreeUrl": "https://europe-west1-itsatopic-prod.cloudfunctions.net/generatePaymenmtKey",
+      "prodBraintreeUrl": "https://europe-west1-itsatopic-1544997717520.cloudfunctions.net/generatePaymenmtKey",
       "devJoinPickUrl": "https://europe-west1-itsatopic-dev.cloudfunctions.net/joinPick",
-      "prodJoinPickUrl": "https://europe-west1-itsatopic-prod.cloudfunctions.net/joinPick"
+      "prodJoinPickUrl": "https://europe-west1-itsatopic-1544997717520.cloudfunctions.net/joinPick"
     }
   }
 }
