@@ -8,7 +8,7 @@ const ALGOLIA_ID = functions.config().algolia.app_id;
 const ALGOLIA_ADMIN_KEY = functions.config().algolia.api_key;
 const algoliaClient = algoliasearch(ALGOLIA_ID, ALGOLIA_ADMIN_KEY);
 
-const isProd = admin.instanceId().app.options.projectId === "itsatopic-prod";
+const isProd = true;
 const topicIndex = algoliaClient.initIndex(
   isProd ? "prod_topics" : "dev_topics"
 );
