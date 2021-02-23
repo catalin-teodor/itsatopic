@@ -4,7 +4,7 @@ import "firebase/firestore";
 import "firebase/messaging";
 
 // Get the base64 representation of the config from env and parse it to an object
-const base64Config = process.env.firebaseConfig;
+const base64Config = "ewogICJhcGlLZXkiOiAiQUl6YVN5QThRLWxfUE1Rdmg4UG1ybXowSWV1R2hHSl8zSXlXV05BIiwKICAiYXV0aERvbWFpbiI6ICJpdHNhdG9waWMtMTU0NDk5NzcxNzUyMC5maXJlYmFzZWFwcC5jb20iLAogICJwcm9qZWN0SWQiOiAiaXRzYXRvcGljLTE1NDQ5OTc3MTc1MjAiLAogICJzdG9yYWdlQnVja2V0IjogIml0c2F0b3BpYy0xNTQ0OTk3NzE3NTIwLmFwcHNwb3QuY29tIiwKICAibWVzc2FnaW5nU2VuZGVySWQiOiAiNTQ0MTg4NDE1MDI2IiwKICAiYXBwSWQiOiAiMTo1NDQxODg0MTUwMjY6d2ViOmU3Nzk0OTJmYzliZjBmZTExZTUwMmIiCn0="; // process.env.firebaseConfig ||
 const configBuffer = Buffer.from(base64Config, "base64");
 const config = JSON.parse(configBuffer.toString("ascii"));
 class Firebase {
