@@ -45,7 +45,7 @@ const Categories: React.FunctionComponent<CategoriesHeader> = ({
         <div className="container">
           <div className="row">
             <div className="col-md-8 col-md-offset-2 text-center">
-              <h1 className="text-contrast">What are you into?</h1>
+              <h1 className="text-contrast">Ce iti doresti?</h1>
               <h2 className="h3 text-contrast">
                 Select a few topics that interest you and we&apos;ll build you a
                 custom feed.
