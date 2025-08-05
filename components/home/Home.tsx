@@ -55,7 +55,7 @@ const Home: React.FunctionComponent = () => {
         </Grid>
         <Grid item>
           <Typography variant="subtitle1" component="h3" color="textSecondary">
-            Most popular
+            Cele mai populare
           </Typography>
         </Grid>
       </Grid>
